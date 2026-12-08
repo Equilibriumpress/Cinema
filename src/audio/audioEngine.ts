@@ -53,6 +53,11 @@ export class StudioAudioPlayer {
     return this.buffer;
   }
 
+  loadBuffer(buffer: AudioBuffer | null): void {
+    this.stop();
+    this.buffer = buffer;
+  }
+
   getBuffer(): AudioBuffer | null {
     return this.buffer;
   }

@@ -30,6 +30,7 @@ export interface ExportOptions {
   bitrate?: number;
   createRenderer: () => Promise<ProductionRenderer> | ProductionRenderer;
   loadAudio?: (() => Promise<ProductionAudioTrack>) | null;
+  preRenderedAudioBuffer?: AudioBuffer | null;
   signal?: AbortSignal;
   onProgress?: (progress: ExportProgress) => void;
 }
@@ -129,6 +130,7 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
     bitrate = 6_000_000,
     createRenderer,
     loadAudio,
+    preRenderedAudioBuffer,
     signal,
     onProgress,
   } = options;
@@ -164,9 +166,11 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
 
   if (signal?.aborted) throw new DOMException('Export cancelled', 'AbortError');
 
-  // Render offline audio first if available and browser supports AAC encoding
+  // Use pre-rendered/mixed audio buffer (e.g. AI voice-over + soundtrack) or synthesize offline soundtrack
   let audioBuffer: AudioBuffer | null = null;
-  if (loadAudio && caps.aacSupported) {
+  if (preRenderedAudioBuffer && caps.aacSupported) {
+    audioBuffer = preRenderedAudioBuffer;
+  } else if (loadAudio && caps.aacSupported) {
     report('audio', 0, 'Synthesizing synchronized stereo soundtrack…');
     try {
       const track = await loadAudio();

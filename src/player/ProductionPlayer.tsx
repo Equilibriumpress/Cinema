@@ -9,6 +9,7 @@ import {
   Film,
   Image as ImageIcon,
   Maximize2,
+  Mic,
   Minimize2,
   Pause,
   Play,
@@ -28,6 +29,19 @@ import type {
 import { createUpstreamIframeRenderer } from '../adapters/upstreamIframeAdapter';
 import { StudioAudioPlayer } from '../audio/audioEngine';
 import {
+  audioBufferToWavBlob,
+  discoverProductionVoiceScript,
+  discoverShowcaseVoiceScript,
+  formatCuesToScriptText,
+  mixSoundtrackAndVoiceOver,
+  parseScriptTextToCues,
+  synthesizeVoiceOverTrack,
+  type DiscoveredVoiceScript,
+  type KokoroVoiceId,
+  type SynthesizedVoiceOver,
+  type VoiceOverProgress,
+} from '../audio/voiceOverEngine';
+import {
   exportProductionToMp4,
   probeMp4ExportCapabilities,
   triggerFileDownload,
@@ -36,6 +50,7 @@ import {
 } from '../export/mp4Exporter';
 import { formatDuration, formatTimecode, parseSrt } from '../renderer/math';
 import { MarkdownView } from '../components/MarkdownView';
+import { VoiceOverPanel } from './VoiceOverPanel';
 
 interface ProductionPlayerProps {
   kind: 'production' | 'showcase';
@@ -45,7 +60,7 @@ interface ProductionPlayerProps {
   onOpenSeries?: (seriesId: string) => void;
 }
 
-type DetailTab = 'treatment' | 'review' | 'metadata' | 'technical';
+type DetailTab = 'treatment' | 'review' | 'metadata' | 'technical' | 'voiceover';
 
 export function ProductionPlayer({
   kind,
@@ -99,6 +114,21 @@ export function ProductionPlayer({
   const [exportError, setExportError] = useState<string | null>(null);
   const [exportDoneMessage, setExportDoneMessage] = useState<string | null>(null);
   const exportAbortRef = useRef<AbortController | null>(null);
+
+  // Local Browser AI Voice-Over (Kokoro-82M) state
+  const [discoveredScript, setDiscoveredScript] = useState<DiscoveredVoiceScript | null>(null);
+  const [voScriptText, setVoScriptText] = useState('');
+  const [voVoice, setVoVoice] = useState<KokoroVoiceId>('bm_george');
+  const [voSpeed, setVoSpeed] = useState(1.0);
+  const [voDuckMusic, setVoDuckMusic] = useState(true);
+  const [voEnabled, setVoEnabled] = useState(true);
+  const [voProgress, setVoProgress] = useState<VoiceOverProgress | null>(null);
+  const [voError, setVoError] = useState<string | null>(null);
+  const [voSynthesized, setVoSynthesized] = useState<SynthesizedVoiceOver | null>(null);
+  const [musicBuffer, setMusicBuffer] = useState<AudioBuffer | null>(null);
+  const mixedAudioBufferRef = useRef<AudioBuffer | null>(null);
+  const voAbortRef = useRef<AbortController | null>(null);
+  const dossierRef = useRef<HTMLDivElement | null>(null);
 
   const timeRef = useRef(0);
   const playingRef = useRef(false);
@@ -162,6 +192,13 @@ export function ProductionPlayer({
     setExportError(null);
     setExportDoneMessage(null);
     setAudioReady(false);
+    setMusicBuffer(null);
+    setVoSynthesized(null);
+    setVoProgress(null);
+    setVoError(null);
+    mixedAudioBufferRef.current = null;
+    voAbortRef.current?.abort();
+    voAbortRef.current = null;
 
     const audioPlayer = new StudioAudioPlayer();
     audioRef.current = audioPlayer;
@@ -251,8 +288,12 @@ export function ProductionPlayer({
         if (isProduction && production?.loadAudio) {
           const track = await production.loadAudio();
           if (!cancelled) {
-            await audioPlayer.load(track, duration, production.manifest.audio.sampleRate || 48000);
-            if (!cancelled) setAudioReady(true);
+            const rendered = await audioPlayer.load(track, duration, production.manifest.audio.sampleRate || 48000);
+            if (!cancelled) {
+              setMusicBuffer(rendered);
+              mixedAudioBufferRef.current = rendered;
+              setAudioReady(true);
+            }
           }
         }
       } catch (err) {
@@ -275,6 +316,7 @@ export function ProductionPlayer({
       window.removeEventListener('resize', onResize);
       cancelAnimationFrame(rafRef.current);
       exportAbortRef.current?.abort();
+      voAbortRef.current?.abort();
       try {
         rendererRef.current?.dispose();
       } catch {
@@ -286,6 +328,51 @@ export function ProductionPlayer({
       audioRef.current = null;
     };
   }, [isProduction, production, showcase, width, height, fps, duration, captureCurrentThumbnail]);
+
+  // Auto-discover narration script for the active production or upstream showcase
+  useEffect(() => {
+    let active = true;
+    const loadScript = async () => {
+      const discovered = isProduction && production
+        ? discoverProductionVoiceScript(production.subtitlesSrt, title, description)
+        : await discoverShowcaseVoiceScript(showcase?.demoEntryUrl, duration, title, description);
+      if (!active) return;
+      setDiscoveredScript(discovered);
+      setVoScriptText(formatCuesToScriptText(discovered.cues));
+      setVoVoice(discovered.defaultVoice);
+      setVoSpeed(discovered.defaultSpeed);
+    };
+    void loadScript();
+    return () => {
+      active = false;
+    };
+  }, [isProduction, production, showcase, duration, title, description]);
+
+  // Re-mix soundtrack + active AI voice-over buffer whenever audio inputs change
+  useEffect(() => {
+    let cancelled = false;
+    const activeVoice = voEnabled && voSynthesized ? voSynthesized : null;
+    const updateMix = async () => {
+      const mixed = await mixSoundtrackAndVoiceOver({
+        musicBuffer,
+        voiceBuffer: activeVoice?.buffer ?? null,
+        voiceSpans: activeVoice?.spans,
+        duration,
+        duckMusic: voDuckMusic,
+      });
+      if (cancelled) return;
+      mixedAudioBufferRef.current = mixed;
+      audioRef.current?.loadBuffer(mixed);
+      setAudioReady(Boolean(mixed));
+      if (playingRef.current && mixed) {
+        void audioRef.current?.play(timeRef.current);
+      }
+    };
+    void updateMix();
+    return () => {
+      cancelled = true;
+    };
+  }, [musicBuffer, voSynthesized, voEnabled, voDuckMusic, duration]);
 
   // Deterministic playback loop anchored to elapsed wall clock (never frame-delta drift)
   const stopPlayback = useCallback(() => {
@@ -434,6 +521,7 @@ export function ProductionPlayer({
           throw new Error('No exportable renderer available for this item.');
         },
         loadAudio: isProduction ? production!.loadAudio : null,
+        preRenderedAudioBuffer: mixedAudioBufferRef.current,
         signal: controller.signal,
         onProgress: (p) => setExportProgress(p),
       });
@@ -458,6 +546,59 @@ export function ProductionPlayer({
 
   const handleCancelExport = () => {
     exportAbortRef.current?.abort();
+  };
+
+  const isGeneratingVoice = Boolean(voProgress && voProgress.phase !== 'done');
+
+  const handleGenerateVoiceOver = async () => {
+    if (isGeneratingVoice) return;
+    setVoError(null);
+    const controller = new AbortController();
+    voAbortRef.current = controller;
+    try {
+      const cues = parseScriptTextToCues(voScriptText);
+      const result = await synthesizeVoiceOverTrack({
+        cues,
+        duration,
+        voice: voVoice,
+        speed: voSpeed,
+        signal: controller.signal,
+        onProgress: (p) => setVoProgress(p),
+      });
+      setVoSynthesized(result);
+      setVoEnabled(true);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setVoError('Voice-over generation cancelled.');
+      } else {
+        setVoError(err instanceof Error ? err.message : 'Failed to generate local AI voice-over.');
+      }
+      setVoProgress(null);
+    } finally {
+      voAbortRef.current = null;
+    }
+  };
+
+  const handleCancelVoiceOver = () => {
+    voAbortRef.current?.abort();
+  };
+
+  const handleClearVoiceOver = () => {
+    setVoSynthesized(null);
+    setVoProgress(null);
+    setVoError(null);
+  };
+
+  const handleDownloadVoiceWav = () => {
+    if (!voSynthesized) return;
+    const slug = isProduction ? production!.manifest.id : showcase?.id ?? 'voiceover';
+    const blob = audioBufferToWavBlob(voSynthesized.buffer);
+    triggerFileDownload(blob, `${slug}-voiceover.wav`);
+  };
+
+  const handleOpenVoiceOverTab = () => {
+    setActiveTab('voiceover');
+    dossierRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const activeSubtitle = useMemo(() => {
@@ -528,6 +669,18 @@ export function ProductionPlayer({
               <span>Subtitles .srt</span>
             </button>
           )}
+          <button
+            onClick={handleOpenVoiceOverTab}
+            disabled={isLoading || Boolean(loadError)}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 ${
+              voSynthesized && voEnabled
+                ? 'text-[#E5A93B] bg-[#E5A93B]/10 border-[#E5A93B]/40 hover:bg-[#E5A93B]/15'
+                : 'text-[#D4D4D8] bg-[#17171D] border-white/[0.09] hover:bg-[#202028]'
+            }`}
+          >
+            <Mic className="w-3.5 h-3.5" />
+            <span>{voSynthesized && voEnabled ? 'AI Voice-Over On' : 'AI Voice-Over'}</span>
+          </button>
           <button
             onClick={isExporting ? handleCancelExport : handleStartMp4Export}
             disabled={isLoading || Boolean(loadError) || (exportCaps !== null && !exportCaps.h264Supported)}
@@ -780,9 +933,9 @@ export function ProductionPlayer({
       )}
 
       {/* Production Dossier & Technical Metadata Tabs */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
+      <div ref={dossierRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
         <div className="lg:col-span-8 space-y-5">
-          <div className="flex items-center gap-1 p-1 bg-[#121216] border border-white/[0.07] rounded-lg w-fit">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#121216] border border-white/[0.07] rounded-lg w-fit">
             {isProduction && (
               <>
                 <button
@@ -812,6 +965,19 @@ export function ProductionPlayer({
               </>
             )}
             <button
+              onClick={() => setActiveTab('voiceover')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'voiceover'
+                  ? 'bg-[#22222A] text-[#F4F4F0]'
+                  : voSynthesized && voEnabled
+                    ? 'text-[#E5A93B] hover:text-[#F4F4F0]'
+                    : 'text-[#A1A1AA] hover:text-[#F4F4F0]'
+              }`}
+            >
+              <Mic className="w-3.5 h-3.5" />
+              <span>AI Voice-Over</span>
+            </button>
+            <button
               onClick={() => setActiveTab('technical')}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'technical' ? 'bg-[#22222A] text-[#F4F4F0]' : 'text-[#A1A1AA] hover:text-[#F4F4F0]'
@@ -822,6 +988,40 @@ export function ProductionPlayer({
           </div>
 
           <div className="rounded-xl bg-[#121216] border border-white/[0.07] p-6">
+            {activeTab === 'voiceover' && (
+              <VoiceOverPanel
+                scriptText={voScriptText}
+                onScriptChange={setVoScriptText}
+                scriptSourceLabel={discoveredScript?.sourceLabel ?? 'Loading script…'}
+                onResetScript={() => {
+                  if (!discoveredScript) return;
+                  setVoScriptText(formatCuesToScriptText(discoveredScript.cues));
+                  setVoVoice(discoveredScript.defaultVoice);
+                  setVoSpeed(discoveredScript.defaultSpeed);
+                }}
+                voice={voVoice}
+                onVoiceChange={setVoVoice}
+                speed={voSpeed}
+                onSpeedChange={setVoSpeed}
+                hasMusicBed={Boolean(musicBuffer)}
+                duckMusic={voDuckMusic}
+                onDuckMusicChange={setVoDuckMusic}
+                voiceEnabled={voEnabled}
+                onVoiceEnabledChange={setVoEnabled}
+                isGenerating={isGeneratingVoice}
+                progress={voProgress}
+                error={voError}
+                synthesized={voSynthesized}
+                onGenerate={handleGenerateVoiceOver}
+                onCancel={handleCancelVoiceOver}
+                onClear={handleClearVoiceOver}
+                onDownloadWav={handleDownloadVoiceWav}
+                onSeekTo={(sec) => {
+                  seekTo(sec);
+                  if (!playingRef.current) startPlayback();
+                }}
+              />
+            )}
             {activeTab === 'treatment' && isProduction && <MarkdownView content={production!.treatment} />}
             {activeTab === 'review' && isProduction && <MarkdownView content={production!.review} />}
 
