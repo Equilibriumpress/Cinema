@@ -2,10 +2,105 @@
 import { rough, piece, pathPoly, S, g } from './paper.js';
 import { hash } from '../../core/lib.js';
 
+function buildFallbackGothicFont() {
+  const ot = window.opentype;
+  const W = 440, H = 740, T = 108;
+  function rect(p, x, y, w, h) {
+    p.moveTo(x, y); p.lineTo(x + w, y); p.lineTo(x + w, y + h); p.lineTo(x, y + h); p.close();
+  }
+  function makeGlyph(ch) {
+    const p = new ot.Path();
+    const u = ch.toUpperCase();
+    if (ch === ' ') {
+      return new ot.Glyph({ name: 'space', unicode: 32, advanceWidth: 220, path: p });
+    }
+    const bar = (x0, y0, x1, y1) => rect(p, x0, y0, x1 - x0, y1 - y0);
+    const L = 30, R = W - 30, M = W / 2, B = 0, TOP = H, MID = H * 0.48;
+    switch (u) {
+      case 'I': case '1': bar(M - T * 0.55, B, M + T * 0.55, TOP); break;
+      case 'L': bar(L, B, L + T, TOP); bar(L, B, R, B + T); break;
+      case 'T': bar(L, TOP - T, R, TOP); bar(M - T * 0.5, B, M + T * 0.5, TOP); break;
+      case 'F': bar(L, B, L + T, TOP); bar(L, TOP - T, R, TOP); bar(L, MID, R - 40, MID + T); break;
+      case 'E': bar(L, B, L + T, TOP); bar(L, TOP - T, R, TOP); bar(L, MID, R - 40, MID + T); bar(L, B, R, B + T); break;
+      case 'H': bar(L, B, L + T, TOP); bar(R - T, B, R, TOP); bar(L, MID, R, MID + T); break;
+      case 'U': case 'V': bar(L, B, L + T, TOP); bar(R - T, B, R, TOP); bar(L, B, R, B + T); break;
+      case 'C': bar(L, B, L + T, TOP); bar(L, TOP - T, R, TOP); bar(L, B, R, B + T); break;
+      case 'O': case '0': case 'D': case 'Q':
+        bar(L, B, L + T, TOP); bar(R - T, B, R, TOP); bar(L, TOP - T, R, TOP); bar(L, B, R, B + T); break;
+      case 'P':
+        bar(L, B, L + T, TOP); bar(L, TOP - T, R, TOP); bar(R - T, MID, R, TOP); bar(L, MID, R, MID + T); break;
+      case 'R':
+        bar(L, B, L + T, TOP); bar(L, TOP - T, R, TOP); bar(R - T, MID, R, TOP); bar(L, MID, R, MID + T);
+        p.moveTo(M - 10, MID); p.lineTo(M + T - 10, MID); p.lineTo(R, B); p.lineTo(R - T, B); p.close(); break;
+      case 'B': case '8':
+        bar(L, B, L + T, TOP); bar(R - T, B, R, TOP); bar(L, TOP - T, R, TOP); bar(L, MID, R, MID + T); bar(L, B, R, B + T); break;
+      case 'A':
+        bar(L, B, L + T, TOP); bar(R - T, B, R, TOP); bar(L, TOP - T, R, TOP); bar(L, MID - 40, R, MID - 40 + T); break;
+      case 'N':
+        bar(L, B, L + T, TOP); bar(R - T, B, R, TOP);
+        p.moveTo(L + 20, TOP); p.lineTo(L + T + 20, TOP); p.lineTo(R - 20, B); p.lineTo(R - T - 20, B); p.close(); break;
+      case 'M':
+        bar(L, B, L + T * 0.85, TOP); bar(R - T * 0.85, B, R, TOP);
+        bar(M - T * 0.4, TOP * 0.35, M + T * 0.4, TOP); bar(L, TOP - T, R, TOP); break;
+      case 'W':
+        bar(L, B, L + T * 0.85, TOP); bar(R - T * 0.85, B, R, TOP);
+        bar(M - T * 0.4, B, M + T * 0.4, TOP * 0.65); bar(L, B, R, B + T); break;
+      case 'S': case '5':
+        bar(L, TOP - T, R, TOP); bar(L, MID, L + T, TOP); bar(L, MID, R, MID + T); bar(R - T, B, R, MID + T); bar(L, B, R, B + T); break;
+      case 'Z': case '2':
+        bar(L, TOP - T, R, TOP); bar(L, B, R, B + T);
+        p.moveTo(R - T, TOP); p.lineTo(R, TOP); p.lineTo(L + T, B); p.lineTo(L, B); p.close(); break;
+      case 'K': case 'X':
+        bar(L, B, L + T, TOP);
+        p.moveTo(R - T, TOP); p.lineTo(R, TOP); p.lineTo(L + T, MID); p.lineTo(L + 20, MID); p.close();
+        p.moveTo(L + T, MID + 20); p.lineTo(L + 20, MID + 20); p.lineTo(R - T, B); p.lineTo(R, B); p.close(); break;
+      case 'Y':
+        bar(L, MID, L + T, TOP); bar(R - T, MID, R, TOP); bar(L, MID, R, MID + T); bar(M - T * 0.5, B, M + T * 0.5, MID + T); break;
+      case 'G': case '6':
+        bar(L, B, L + T, TOP); bar(L, TOP - T, R, TOP); bar(L, B, R, B + T); bar(R - T, B, R, MID + T); bar(M, MID, R, MID + T); break;
+      case 'J':
+        bar(R - T, B, R, TOP); bar(L, B, R, B + T); bar(L, B, L + T, TOP * 0.35); break;
+      case '3':
+        bar(R - T, B, R, TOP); bar(L, TOP - T, R, TOP); bar(L + 30, MID, R, MID + T); bar(L, B, R, B + T); break;
+      case '4':
+        bar(L, MID, L + T, TOP); bar(R - T, B, R, TOP); bar(L, MID, R, MID + T); break;
+      case '7':
+        bar(L, TOP - T, R, TOP); bar(R - T, B, R, TOP); break;
+      case '9':
+        bar(L, MID, L + T, TOP); bar(R - T, B, R, TOP); bar(L, TOP - T, R, TOP); bar(L, MID, R, MID + T); bar(L, B, R, B + T); break;
+      case '-': case '—': case '–':
+        bar(L + 20, MID, R - 20, MID + T * 0.85); break;
+      case '.': case ',':
+        bar(M - T * 0.5, B, M + T * 0.5, B + T); break;
+      case ':':
+        bar(M - T * 0.45, B + 60, M + T * 0.45, B + 60 + T);
+        bar(M - T * 0.45, MID + 80, M + T * 0.45, MID + 80 + T); break;
+      default:
+        bar(L, B, L + T, TOP); bar(R - T, B, R, TOP); bar(L, TOP - T, R, TOP); bar(L, B, R, B + T);
+    }
+    return new ot.Glyph({ name: ch, unicode: ch.charCodeAt(0), advanceWidth: W, path: p });
+  }
+  const notdef = new ot.Glyph({ name: '.notdef', unicode: 0, advanceWidth: W, path: new ot.Path() });
+  const chars = ' ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:-—–!?\'\"/()&+';
+  const glyphs = [notdef, ...Array.from(chars).map(makeGlyph)];
+  return new ot.Font({
+    familyName: 'LeagueGothicFallback',
+    styleName: 'Regular',
+    unitsPerEm: 1000,
+    ascender: 800,
+    descender: -200,
+    glyphs
+  });
+}
+
 const FONTS = {};
 export async function loadFonts() {
   const load = (u) => new Promise((res, rej) => window.opentype.load(u, (e, f) => e ? rej(e) : res(f)));
-  FONTS.gothic = await load('fonts/LeagueGothic.ttf');
+  try {
+    FONTS.gothic = await load('fonts/LeagueGothic.ttf');
+  } catch {
+    FONTS.gothic = buildFallbackGothicFont();
+  }
 }
 
 function flatten(cmds) {

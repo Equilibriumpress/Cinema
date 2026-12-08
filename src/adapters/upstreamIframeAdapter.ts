@@ -104,7 +104,7 @@ export function createUpstreamIframeRenderer(
             return finish();
           }
           // Fail fast if the demo threw an uncaught startup error and never exposed render()
-          if (iframeLoadedAt > 0 && win?.__CS_INIT_ERROR__ && performance.now() - iframeLoadedAt > 1200) {
+          if (iframeLoadedAt > 0 && win?.__CS_INIT_ERROR__ && performance.now() - iframeLoadedAt > 3500) {
             if (typeof win.render === 'function') {
               ready = true;
               return finish();

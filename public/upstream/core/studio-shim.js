@@ -10,19 +10,34 @@
   if (window.__CINEMA_STUDIO_SHIM__) return;
   window.__CINEMA_STUDIO_SHIM__ = true;
 
-  // Capture fatal startup errors (including failed script/module loads) so the host player fails fast
+  // Capture ONLY genuine fatal JS/script startup errors (never resource/font 404 events or FontFace NetworkError rejections)
   window.addEventListener('error', function (ev) {
     if (!window.READY && !window.__CS_INIT_ERROR__) {
       if (ev && ev.target && ev.target.tagName === 'SCRIPT') {
         window.__CS_INIT_ERROR__ = 'Failed to load script: ' + (ev.target.getAttribute('src') || 'module');
-      } else {
-        window.__CS_INIT_ERROR__ = ev && ev.message ? String(ev.message) : 'Demo runtime error';
+      } else if (typeof ErrorEvent !== 'undefined' && ev instanceof ErrorEvent && ev.message) {
+        window.__CS_INIT_ERROR__ = String(ev.message);
       }
     }
   }, true);
+
+  function isNonFatalFontRejection(reason) {
+    if (!reason) return false;
+    const name = reason.name ? String(reason.name) : '';
+    const msg = reason.message ? String(reason.message) : String(reason);
+    return (
+      name === 'NetworkError' ||
+      /NetworkError|A network error occurred|Failed to load font|FontFace/i.test(msg)
+    );
+  }
+
   window.addEventListener('unhandledrejection', function (ev) {
+    const r = ev && ev.reason;
+    if (isNonFatalFontRejection(r)) {
+      if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+      return;
+    }
     if (!window.READY && !window.__CS_INIT_ERROR__) {
-      const r = ev && ev.reason;
       window.__CS_INIT_ERROR__ = r && r.message ? String(r.message) : String(r || 'Unhandled promise rejection');
     }
   });
@@ -36,58 +51,162 @@
     return origGetContext.call(this, type, attrs);
   };
 
-  // 2. Non-blocking, error-proof document.fonts.load and FontFace.prototype.load
-  if (document.fonts && typeof document.fonts.load === 'function') {
-    const origFontsLoad = document.fonts.load.bind(document.fonts);
-    document.fonts.load = function () {
+  // 2. Non-blocking, error-proof CSS Font Loading API (Chrome, Firefox, Safari)
+  // Attach .catch() to every FontFace.loaded promise in document.fonts so 404'd @font-face rules
+  // NEVER emit unhandled NetworkError rejections when loaded via document.fonts.load() or canvas draw.
+  function silenceFontFaces() {
+    try {
+      if (!document.fonts || typeof document.fonts.forEach !== 'function') return;
+      document.fonts.forEach(function (ff) {
+        if (ff && !ff.__csLoadedSilenced) {
+          ff.__csLoadedSilenced = true;
+          try {
+            if (ff.loaded && typeof ff.loaded.catch === 'function') {
+              ff.loaded.catch(function () { ff.__csFontFailed = true; });
+            }
+          } catch { /* ignore */ }
+        }
+      });
+    } catch { /* ignore */ }
+  }
+  document.addEventListener('DOMContentLoaded', silenceFontFaces, { once: true });
+  if (document.fonts && typeof document.fonts.addEventListener === 'function') {
+    document.fonts.addEventListener('loading', silenceFontFaces);
+    document.fonts.addEventListener('loadingerror', silenceFontFaces);
+  }
+
+  function wrapFontsLoad(origFn) {
+    return function () {
+      silenceFontFaces();
+      const self = this || document.fonts;
       const args = arguments;
       let p;
       try {
-        p = origFontsLoad.apply(document.fonts, args);
+        p = origFn.apply(self, args);
       } catch {
         return Promise.resolve([]);
       }
+      // Also silence any newly-triggered FontFace.loaded promises on the next microtask
+      Promise.resolve().then(silenceFontFaces);
       return Promise.race([
         Promise.resolve(p).catch(function () { return []; }),
-        new Promise(function (resolve) { setTimeout(function () { resolve([]); }, 250); })
+        new Promise(function (resolve) { setTimeout(function () { resolve([]); }, 220); })
       ]);
     };
   }
-  if (typeof window.FontFace === 'function' && window.FontFace.prototype && typeof window.FontFace.prototype.load === 'function') {
-    const origFFLoad = window.FontFace.prototype.load;
-    window.FontFace.prototype.load = function () {
-      const self = this;
-      let p;
-      try {
-        p = origFFLoad.call(self);
-      } catch {
-        self.__csFontFailed = true;
-        return Promise.resolve(self);
-      }
-      return Promise.race([
-        Promise.resolve(p).catch(function () {
-          self.__csFontFailed = true;
-          return self;
-        }),
-        new Promise(function (resolve) {
-          setTimeout(function () {
-            self.__csFontFailed = true;
-            resolve(self);
-          }, 350);
-        })
-      ]);
-    };
+
+  // Patch FontFaceSet.prototype.load (required on Firefox/Safari) AND document.fonts.load
+  const FFSProto = (typeof window.FontFaceSet === 'function' && window.FontFaceSet.prototype)
+    || (document.fonts && Object.getPrototypeOf(document.fonts));
+  let safeProtoLoad = null;
+  if (FFSProto && typeof FFSProto.load === 'function') {
+    const origProtoLoad = FFSProto.load;
+    safeProtoLoad = wrapFontsLoad(origProtoLoad);
+    try {
+      Object.defineProperty(FFSProto, 'load', {
+        configurable: true,
+        writable: true,
+        value: safeProtoLoad
+      });
+    } catch {
+      try { FFSProto.load = safeProtoLoad; } catch { /* ignore */ }
+    }
   }
-  if (document.fonts && typeof document.fonts.add === 'function') {
-    const origFontsAdd = document.fonts.add.bind(document.fonts);
-    document.fonts.add = function (ff) {
-      if (!ff || ff.__csFontFailed) return document.fonts;
+  if (document.fonts && typeof document.fonts.load === 'function' && document.fonts.load !== safeProtoLoad) {
+    const origInstLoad = document.fonts.load.bind(document.fonts);
+    const safeInstLoad = wrapFontsLoad(origInstLoad);
+    try {
+      Object.defineProperty(document.fonts, 'load', {
+        configurable: true,
+        writable: true,
+        value: safeInstLoad
+      });
+    } catch {
+      try { document.fonts.load = safeInstLoad; } catch { /* ignore */ }
+    }
+  }
+
+  // Patch FontFace constructor & FontFace.prototype.load so missing local font files never reject
+  if (typeof window.FontFace === 'function' && window.FontFace.prototype) {
+    const OrigFontFace = window.FontFace;
+    if (typeof OrigFontFace.prototype.load === 'function') {
+      const origFFLoad = OrigFontFace.prototype.load;
+      const safeFFLoad = function () {
+        const self = this;
+        try {
+          if (self && self.loaded && typeof self.loaded.catch === 'function') {
+            self.loaded.catch(function () { self.__csFontFailed = true; });
+          }
+        } catch { /* ignore */ }
+        let p;
+        try {
+          p = origFFLoad.call(self);
+        } catch {
+          if (self) self.__csFontFailed = true;
+          return Promise.resolve(self);
+        }
+        return Promise.race([
+          Promise.resolve(p).catch(function () {
+            if (self) self.__csFontFailed = true;
+            return self;
+          }),
+          new Promise(function (resolve) {
+            setTimeout(function () {
+              if (self) self.__csFontFailed = true;
+              resolve(self);
+            }, 300);
+          })
+        ]);
+      };
       try {
-        return origFontsAdd(ff);
+        Object.defineProperty(OrigFontFace.prototype, 'load', {
+          configurable: true,
+          writable: true,
+          value: safeFFLoad
+        });
       } catch {
-        return document.fonts;
+        try { OrigFontFace.prototype.load = safeFFLoad; } catch { /* ignore */ }
+      }
+    }
+    const WrappedFontFace = function (family, source, descriptors) {
+      const ff = descriptors !== undefined
+        ? new OrigFontFace(family, source, descriptors)
+        : new OrigFontFace(family, source);
+      try {
+        ff.__csLoadedSilenced = true;
+        if (ff.loaded && typeof ff.loaded.catch === 'function') {
+          ff.loaded.catch(function () { ff.__csFontFailed = true; });
+        }
+      } catch { /* ignore */ }
+      return ff;
+    };
+    WrappedFontFace.prototype = OrigFontFace.prototype;
+    try { Object.setPrototypeOf(WrappedFontFace, OrigFontFace); } catch { /* ignore */ }
+    window.FontFace = WrappedFontFace;
+  }
+
+  if (FFSProto && typeof FFSProto.add === 'function') {
+    const origProtoAdd = FFSProto.add;
+    const safeProtoAdd = function (ff) {
+      if (!ff || ff.__csFontFailed) return this;
+      try {
+        if (ff.loaded && typeof ff.loaded.catch === 'function') {
+          ff.loaded.catch(function () { ff.__csFontFailed = true; });
+        }
+        return origProtoAdd.call(this, ff);
+      } catch {
+        return this;
       }
     };
+    try {
+      Object.defineProperty(FFSProto, 'add', {
+        configurable: true,
+        writable: true,
+        value: safeProtoAdd
+      });
+    } catch {
+      try { FFSProto.add = safeProtoAdd; } catch { /* ignore */ }
+    }
   }
 
   // Deterministic PRNG seeded by string
@@ -403,6 +522,8 @@
       img.__csFallbackApplied = true;
       const d = dirOf(src);
       if (d && /\d{3,4}\.(?:jpg|jpeg|png|webp)$/i.test(src)) missingDirs.add(d);
+      ev.preventDefault();
+      ev.stopPropagation();
       ev.stopImmediatePropagation();
       img.src = fallbackFor(src);
     }, true);
@@ -477,8 +598,36 @@
     return out;
   }
 
-  // 3. Patch window.fetch for graceful 404 AND SPA HTML-fallback handling on unbundled plates/SVGs/JSON/HDR
+  // 3. Patch window.fetch for graceful 404, network error, AND SPA HTML-fallback handling on unbundled plates/SVGs/JSON/HDR
   const origFetch = window.fetch.bind(window);
+  function synthFetchFallback(urlStr, low) {
+    if (low.endsWith('.hdr')) {
+      return new Response(buildHdrFallback(urlStr), {
+        status: 200,
+        headers: { 'Content-Type': 'application/octet-stream' }
+      });
+    }
+    if (low.endsWith('.svg')) {
+      const svg = (low.includes('font') || low.includes('ems')) ? buildSvgFontFallback() : buildSvgFallback(urlStr);
+      return new Response(svg, {
+        status: 200,
+        headers: { 'Content-Type': 'image/svg+xml' }
+      });
+    }
+    if (/\.(png|jpg|jpeg|webp)$/.test(low)) {
+      return origFetch(buildPlateDataUrl(urlStr));
+    }
+    if (low.endsWith('cues.json')) {
+      return new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    if (low.endsWith('.json')) {
+      return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    if (low.endsWith('.txt')) {
+      return new Response('', { status: 200, headers: { 'Content-Type': 'text/plain' } });
+    }
+    return null;
+  }
   window.fetch = function (input, init) {
     const urlStr = typeof input === 'string' ? input : (input && input.url) || '';
     const low = urlStr.toLowerCase().split('?')[0];
@@ -486,32 +635,11 @@
       const ct = (resp.headers && resp.headers.get && resp.headers.get('content-type') || '').toLowerCase();
       const isSpaHtmlFallback = resp.ok && ct.includes('text/html') && /\.(svg|png|jpg|jpeg|webp|json|txt|csv|bin|hdr|gltf|glb)$/.test(low);
       if (resp.ok && !isSpaHtmlFallback) return resp;
-      if (low.endsWith('.hdr')) {
-        return new Response(buildHdrFallback(urlStr), {
-          status: 200,
-          headers: { 'Content-Type': 'application/octet-stream' }
-        });
-      }
-      if (low.endsWith('.svg')) {
-        const svg = (low.includes('font') || low.includes('ems')) ? buildSvgFontFallback() : buildSvgFallback(urlStr);
-        return new Response(svg, {
-          status: 200,
-          headers: { 'Content-Type': 'image/svg+xml' }
-        });
-      }
-      if (/\.(png|jpg|jpeg|webp)$/.test(low)) {
-        return origFetch(buildPlateDataUrl(urlStr));
-      }
-      if (low.endsWith('cues.json')) {
-        return new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } });
-      }
-      if (low.endsWith('.json')) {
-        return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
-      }
-      if (low.endsWith('.txt')) {
-        return new Response('', { status: 200, headers: { 'Content-Type': 'text/plain' } });
-      }
-      return resp;
+      return synthFetchFallback(urlStr, low) || resp;
+    }, function (err) {
+      const fb = synthFetchFallback(urlStr, low);
+      if (fb) return fb;
+      throw err;
     });
   };
 })();
