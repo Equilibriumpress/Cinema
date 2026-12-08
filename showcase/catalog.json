@@ -5,8 +5,8 @@
   "upstreamCommitDate": "2026-11-26",
   "counts": {
     "total": 99,
-    "browserAdapted": 15,
-    "requiresFutureAdaptation": 83,
+    "browserAdapted": 25,
+    "requiresFutureAdaptation": 73,
     "referenceOnly": 0,
     "licensingRestricted": 1
   },
@@ -477,7 +477,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "ipad-sketch",
@@ -539,9 +539,9 @@
       "styleName": "Chinese Ink Wash",
       "category": "Traditional Crafts",
       "description": "A swordsman crosses the river on the water and splits the current with a single stroke.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ink-wash/poster.jpg",
+      "poster": "upstream/posters/ink-wash.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ink-wash/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/ink-wash/index.html",
       "duration": 48,
       "width": 1920,
       "height": 1080,
@@ -550,12 +550,12 @@
       "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "shadow-puppet",
@@ -669,9 +669,9 @@
       "styleName": "Stained Glass",
       "category": "Traditional Crafts",
       "description": "Sunlight crosses a cathedral window from dawn to dusk, waking each pane of a knight-and-dragon tale.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stained-glass/poster.jpg",
+      "poster": "upstream/posters/stained-glass.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stained-glass/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/stained-glass/index.html",
       "duration": 56.5,
       "width": 1920,
       "height": 1080,
@@ -680,12 +680,12 @@
       "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "gilded-illumination",
@@ -737,7 +737,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "halftone-dossier",
@@ -763,7 +763,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "woodcut",
@@ -893,7 +893,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "vintage-collage",
@@ -945,7 +945,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "spy-titles",
@@ -981,9 +981,9 @@
       "styleName": "Art Deco",
       "category": "Graphic & Type",
       "description": "A grand hotel, 1930: a bellboy races lifts and revolving doors to deliver one letter before midnight.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/art-deco/poster.jpg",
+      "poster": "upstream/posters/art-deco.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/art-deco/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/art-deco/index.html",
       "duration": 58.4,
       "width": 1920,
       "height": 1080,
@@ -992,12 +992,12 @@
       "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "pictogram-motion",
@@ -1049,7 +1049,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "flat-space-explainer",
@@ -1075,7 +1075,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "text-flash-cuts",
@@ -1127,7 +1127,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "blueprint",
@@ -1137,9 +1137,9 @@
       "styleName": "Blueprint",
       "category": "Line Diagrams",
       "description": "An inventor's blueprint draws, explodes and assembles a cloud-catching machine, and its revision cloud starts to rain.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/blueprint/poster.jpg",
+      "poster": "upstream/posters/blueprint.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/blueprint/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/blueprint/index.html",
       "duration": 46.7,
       "width": 1920,
       "height": 1080,
@@ -1148,12 +1148,12 @@
       "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
       "rendererId": "webgl",
       "relevantSkill": "animation",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "iso-infographic",
@@ -1345,9 +1345,9 @@
       "styleName": "1930s Rubber Hose Cartoon",
       "category": "Cartoons",
       "description": "A coffee cup chases a runaway sugar cube around the kitchen, 1930s-cartoon style.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/rubber-hose/poster.jpg",
+      "poster": "upstream/posters/rubber-hose.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/rubber-hose/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/rubber-hose/index.html",
       "duration": 50,
       "width": 1920,
       "height": 1080,
@@ -1356,12 +1356,12 @@
       "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "cel-anime-80s",
@@ -1501,9 +1501,9 @@
       "styleName": "16-bit Pixel RPG",
       "category": "Games",
       "description": "At the final boss door a hero saves the game, and the save screen replays the whole journey.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pixel-rpg/poster.jpg",
+      "poster": "upstream/posters/pixel-rpg.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pixel-rpg/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/pixel-rpg/index.html",
       "duration": 54.5,
       "width": 1920,
       "height": 1080,
@@ -1512,12 +1512,12 @@
       "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "hd-2d",
@@ -1621,7 +1621,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "silent-film",
@@ -1657,9 +1657,9 @@
       "styleName": "Liminal Found Footage",
       "category": "Film & Tape",
       "description": "A new night-shift hire films their first night in an endless yellow office, following the rules on the wall.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/backrooms/poster.jpg",
+      "poster": "upstream/posters/backrooms.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/backrooms/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/backrooms/index.html",
       "duration": 59.7,
       "width": 1920,
       "height": 1080,
@@ -1668,12 +1668,12 @@
       "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "scratch-film",
@@ -1837,9 +1837,9 @@
       "styleName": "Spreadsheet Film",
       "category": "Screens & Interfaces",
       "description": "The total says treatment B; unhide the stone-size columns and A wins every group. Simpson's paradox told in one sheet, 1 cell = 1 patient.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spreadsheet/poster.jpg",
+      "poster": "upstream/posters/spreadsheet.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spreadsheet/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/spreadsheet/index.html",
       "duration": 52,
       "width": 1920,
       "height": 1080,
@@ -1848,12 +1848,12 @@
       "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "one-bit-dither",
@@ -1927,11 +1927,11 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (faithful Canvas 2D port of MIT Python source)",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Faithful deterministic HTML5 Canvas 2D browser port of the upstream MIT Python engine driven by upstream timeline.json."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "flow-field",
@@ -1979,11 +1979,11 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (faithful Canvas 2D port of MIT Python source)",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Faithful deterministic HTML5 Canvas 2D browser port of the upstream MIT Python engine driven by upstream timeline.json."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "neon-tubes",
@@ -1993,9 +1993,9 @@
       "styleName": "Neon Tubes",
       "category": "Light & Lines",
       "description": "A neon cat goes out for the goldfish on the sign at the end of the street, cracks its bowl, and runs the fading fish home through the rain to the goblet on its own sign.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/neon-tubes/poster.jpg",
+      "poster": "upstream/posters/neon-tubes.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/neon-tubes/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/neon-tubes/index.html",
       "duration": 48,
       "width": 1920,
       "height": 1080,
@@ -2004,12 +2004,12 @@
       "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "brick-toy",
@@ -2113,7 +2113,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "glass-product",
@@ -2139,7 +2139,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "memphis-diorama",
@@ -2165,7 +2165,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Memphis Diorama by EianLu, in Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "isometric-picture-book",
@@ -2217,7 +2217,7 @@
       "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Crayon World 3D by 2nd1st, in Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim with relative local paths and preserveDrawingBuffer enabled for deterministic WebCodecs MP4 export."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "satellite-briefing",
@@ -2513,9 +2513,9 @@
       "styleName": "Transit Map",
       "category": "Data & Maps",
       "description": "A printed metro map grows from one 6 km line in 1993 to 21 lines and 906 km.",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/transit-map/poster.jpg",
+      "poster": "upstream/posters/transit-map.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/transit-map/demo",
-      "demoEntryUrl": null,
+      "demoEntryUrl": "upstream/demos/transit-map/index.html",
       "duration": 44.5,
       "width": 1920,
       "height": 1080,
@@ -2524,12 +2524,12 @@
       "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
       "rendererId": "webgl",
       "relevantSkill": "director",
-      "status": "requires-future-adaptation",
-      "browserCompatibility": "Cataloged upstream MIT reference (omitted from compact repo bundle for fast GitHub sync)",
-      "exportCompatibility": "Available once adapted or synced locally from upstream Lemo-Opuscar",
+      "status": "browser-adapted",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Cataloged from upstream Lemo-Opuscar with full provenance and poster reference. Kept out of the local static demo bundle to keep the repository lightweight for GitHub sync."
+      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
     },
     {
       "id": "map-explainer",
