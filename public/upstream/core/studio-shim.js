@@ -429,7 +429,55 @@
     return el;
   };
 
-  // 3. Patch window.fetch for graceful 404 AND SPA HTML-fallback handling on unbundled plates/SVGs/JSON
+  function buildHdrFallback(url) {
+    const low = String(url || '').toLowerCase();
+    const warmLounge = low.includes('lounge') || low.includes('wood') || low.includes('warm');
+    const W = 64, H = 32;
+    const header = '#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y ' + H + ' +X ' + W + '\n';
+    const out = new Uint8Array(header.length + W * H * 4);
+    for (let i = 0; i < header.length; i++) out[i] = header.charCodeAt(i);
+    let p = header.length;
+    for (let y = 0; y < H; y++) {
+      const v = (y + 0.5) / H; // 0 = zenith, 1 = nadir
+      const phi = (0.5 - v) * Math.PI;
+      for (let x = 0; x < W; x++) {
+        const u = (x + 0.5) / W;
+        const theta = (u - 0.5) * Math.PI * 2;
+        const dirY = Math.sin(phi);
+        const dirX = Math.cos(phi) * Math.cos(theta);
+        const dirZ = Math.cos(phi) * Math.sin(theta);
+        // Base studio sky/ground gradient
+        const up = Math.max(0, dirY);
+        const dn = Math.max(0, -dirY);
+        let r = (warmLounge ? 0.42 : 0.34) + up * (warmLounge ? 0.55 : 0.62) - dn * 0.16;
+        let g = (warmLounge ? 0.38 : 0.36) + up * (warmLounge ? 0.48 : 0.64) - dn * 0.16;
+        let b = (warmLounge ? 0.32 : 0.40) + up * (warmLounge ? 0.38 : 0.68) - dn * 0.14;
+        // Key overhead softbox
+        const keyDot = Math.max(0, dirX * 0.45 + dirY * 0.82 + dirZ * 0.35);
+        const key = Math.pow(keyDot, 10) * 3.8;
+        // Cool fill softbox
+        const fillDot = Math.max(0, -dirX * 0.72 + dirY * 0.48 - dirZ * 0.5);
+        const fill = Math.pow(fillDot, 8) * 1.9;
+        r += key * (warmLounge ? 1.15 : 1.04) + fill * 0.82;
+        g += key * (warmLounge ? 1.02 : 1.01) + fill * 0.94;
+        b += key * (warmLounge ? 0.86 : 0.96) + fill * 1.12;
+        const maxC = Math.max(r, g, b);
+        if (maxC < 1e-32) {
+          out[p++] = 0; out[p++] = 0; out[p++] = 0; out[p++] = 0;
+        } else {
+          const e = Math.floor(Math.log2(maxC)) + 1;
+          const sc = Math.pow(2, -e) * 256.0;
+          out[p++] = Math.min(255, Math.max(0, Math.floor(r * sc)));
+          out[p++] = Math.min(255, Math.max(0, Math.floor(g * sc)));
+          out[p++] = Math.min(255, Math.max(0, Math.floor(b * sc)));
+          out[p++] = Math.min(255, Math.max(0, e + 128));
+        }
+      }
+    }
+    return out;
+  }
+
+  // 3. Patch window.fetch for graceful 404 AND SPA HTML-fallback handling on unbundled plates/SVGs/JSON/HDR
   const origFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
     const urlStr = typeof input === 'string' ? input : (input && input.url) || '';
@@ -438,6 +486,12 @@
       const ct = (resp.headers && resp.headers.get && resp.headers.get('content-type') || '').toLowerCase();
       const isSpaHtmlFallback = resp.ok && ct.includes('text/html') && /\.(svg|png|jpg|jpeg|webp|json|txt|csv|bin|hdr|gltf|glb)$/.test(low);
       if (resp.ok && !isSpaHtmlFallback) return resp;
+      if (low.endsWith('.hdr')) {
+        return new Response(buildHdrFallback(urlStr), {
+          status: 200,
+          headers: { 'Content-Type': 'application/octet-stream' }
+        });
+      }
       if (low.endsWith('.svg')) {
         const svg = (low.includes('font') || low.includes('ems')) ? buildSvgFontFallback() : buildSvgFallback(urlStr);
         return new Response(svg, {

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../core/studio-shim.js"></script>
+<meta charset="utf-8">
+<title>One Day in New York — City Symphony</title>
+<style>html,body{margin:0;background:#0a0a09;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+(async () => {
+  const cv = document.getElementById("c");
+  const g = cv.getContext("2d");
+  const W = 1920, H = 1080;
+  const m = await (await fetch("texts.json")).json();
+  const FPS = m.fps || 30;
+  window.DUR = m.dur || 52.0;
+  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+
+  function drawSkyline(t, phase, flip) {
+    g.save();
+    if (flip) { g.translate(W, 0); g.scale(-1, 1); }
+    const count = 26;
+    for (let i = 0; i < count; i++) {
+      const bw = 55 + hash(i * 3.1) * 95;
+      const bx = (i / count) * (W + 220) - 110 + Math.sin(t * 0.25 + i) * 6;
+      const bh = 220 + hash(i * 7.3) * 560;
+      const lum = 18 + Math.floor(hash(i * 11.7) * 38);
+      g.fillStyle = "rgb(" + lum + "," + (lum - 1) + "," + (lum - 3) + ")";
+      g.fillRect(bx, H - bh, bw - 4, bh);
+      g.fillStyle = "rgba(226,219,204," + (0.08 + 0.14 * phase) + ")";
+      g.fillRect(bx, H - bh, 5, bh);
+      const cols = Math.max(2, Math.floor((bw - 16) / 16)), rows = Math.floor((bh - 30) / 22);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (hash(i * 97 + r * 31 + c * 13 + Math.floor(t * 0.8)) > (0.58 - phase * 0.22)) {
+          g.fillStyle = "rgba(235,228,210," + (0.18 + 0.35 * hash(r * 19 + c)) + ")";
+          g.fillRect(bx + 10 + c * 14, H - bh + 18 + r * 20, 7, 11);
+        }
+      }
+    }
+    g.restore();
+  }
+
+  function drawBridge(t) {
+    g.save();
+    const horizon = H * 0.68;
+    for (const tx of [460, 1460]) {
+      g.fillStyle = "#22201d"; g.fillRect(tx - 64, 170, 128, horizon - 140);
+      g.fillStyle = "#0e0d0c";
+      for (const ox of [-28, 28]) {
+        g.beginPath(); g.moveTo(tx + ox - 18, 480); g.lineTo(tx + ox - 18, 290);
+        g.quadraticCurveTo(tx + ox, 235, tx + ox + 18, 290); g.lineTo(tx + ox + 18, 480); g.closePath(); g.fill();
+      }
+    }
+    g.strokeStyle = "rgba(225,218,204,0.62)"; g.lineWidth = 4; g.beginPath();
+    for (let x = 0; x <= W; x += 16) {
+      let y;
+      if (x < 460) y = lerp(520, 185, Math.pow(x / 460, 1.5));
+      else if (x > 1460) y = lerp(185, 520, Math.pow((x - 1460) / (W - 1460), 1.5));
+      else { const u = (x - 960) / 500; y = 185 + (1 - u * u) * 290; }
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+    g.lineWidth = 1.2; g.strokeStyle = "rgba(220,214,200,0.28)";
+    for (let x = 40; x < W; x += 28) {
+      g.beginPath(); g.moveTo(x, horizon);
+      g.lineTo(Math.abs(x - 460) < Math.abs(x - 1460) ? 460 : 1460, 200); g.stroke();
+    }
+    g.fillStyle = "#181614"; g.fillRect(0, horizon - 12, W, 28);
+    for (let i = 0; i < 42; i++) {
+      const dir = i % 2 === 0 ? 1 : -1, speed = 130 + (i % 5) * 35;
+      const px = ((i * 89 + t * speed * dir) % (W + 120) + (W + 120)) % (W + 120) - 60;
+      g.fillStyle = dir > 0 ? "rgba(242,235,216,0.75)" : "rgba(190,182,168,0.55)";
+      g.fillRect(px, horizon - 5 + (dir > 0 ? 0 : 7), 18, 4);
+    }
+    g.restore();
+  }
+
+  function drawSubwayGears(t) {
+    g.save();
+    g.strokeStyle = "rgba(218,210,196,0.16)"; g.lineWidth = 3;
+    const shift = (t * 260) % 160;
+    for (let x = -160; x < W + 160; x += 160) { g.beginPath(); g.moveTo(x - shift, 0); g.lineTo(x - shift + 220, H); g.stroke(); }
+    for (let row = 0; row < 2; row++) {
+      const y = row === 0 ? 220 : 560, spd = row === 0 ? 520 : -460, off = ((t * spd) % 320 + 320) % 320;
+      g.fillStyle = "rgba(24,22,20,0.88)"; g.fillRect(0, y, W, 170);
+      for (let x = -320; x < W + 320; x += 80) { g.fillStyle = "rgba(232,224,208,0.42)"; g.fillRect(x + off, y + 36, 52, 86); }
+    }
+    g.restore();
+  }
+
+  function drawFilmOverlay(t) {
+    const vg = g.createRadialGradient(W/2, H/2, H * 0.25, W/2, H/2, W * 0.68);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.68)");
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    const f = Math.floor(t * FPS);
+    g.strokeStyle = "rgba(235,228,212,0.14)"; g.lineWidth = 1;
+    for (let i = 0; i < 3; i++) if (hash(f * 13 + i) > 0.65) {
+      const sx = hash(f * 29 + i * 7) * W;
+      g.beginPath(); g.moveTo(sx, 0); g.lineTo(sx + (hash(f + i) - 0.5) * 8, H); g.stroke();
+    }
+    g.strokeStyle = "rgba(220,212,196,0.22)"; g.lineWidth = 2; g.strokeRect(36, 32, W - 72, H - 64);
+  }
+
+  window.render = function(t) {
+    const u = clamp(t / window.DUR), f = Math.round(t * FPS);
+    const skyLum = Math.round(18 + 34 * Math.sin(u * Math.PI));
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "rgb(" + Math.round(skyLum*0.7) + "," + Math.round(skyLum*0.68) + "," + Math.round(skyLum*0.64) + ")");
+    bg.addColorStop(1, "#0b0a09");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    if (t < 15.5) drawSkyline(t, ease(t / 14), false);
+    else if (t < 26.5) { drawSubwayGears(t); drawSkyline(t * 0.5, 0.7, true); }
+    else if (t < 39.5) drawBridge(t);
+    else {
+      drawSkyline(t, 1 - ease((t - 39.5) / 12), false);
+      g.save();
+      for (let i = 0; i < 4; i++) {
+        const ang = -0.35 + Math.sin(t * 0.6 + i * 1.4) * 0.28, ox = 320 + i * 420;
+        g.fillStyle = "rgba(235,228,210,0.06)";
+        g.beginPath(); g.moveTo(ox, H); g.lineTo(ox + Math.tan(ang - 0.06) * H, 0); g.lineTo(ox + Math.tan(ang + 0.06) * H, 0); g.closePath(); g.fill();
+      }
+      g.restore();
+    }
+
+    for (const sp of (m.spans || [])) {
+      if (f < sp.f0 || f > sp.f1) continue;
+      const alpha = Math.min(clamp((f - sp.f0) / 8), clamp((sp.f1 - f) / 8));
+      const [x0, y0, x1, y1] = sp.box, bh = Math.max(14, y1 - y0);
+      g.save(); g.globalAlpha = alpha;
+      g.fillStyle = "rgba(10,10,9,0.52)"; g.fillRect(x0 - 10, y0 - 6, (x1 - x0) + 20, bh + 12);
+      const isNum = /^[0-9,.:%+\-\s]+$/.test(sp.text), isEn = /^[\x00-\x7F]+$/.test(sp.text);
+      g.fillStyle = isNum ? "#f4eee2" : (isEn ? "rgba(222,214,198,0.88)" : "#efe8da");
+      g.font = (isNum ? "700 " : (bh > 42 ? "700 " : "500 ")) + Math.round(bh * 0.92) + "px " + (isEn ? "Georgia, serif" : "system-ui, sans-serif");
+      g.textBaseline = "top";
+      g.fillText(sp.text, x0, y0, Math.max(40, (x1 - x0) * 1.15));
+      g.restore();
+    }
+    drawFilmOverlay(t);
+  };
+
+  window.TEXTS = t => {
+    const f = Math.round(t * FPS);
+    return (m.spans || []).filter(s => f >= s.f0 && f <= s.f1).map(s => ({ id: s.id, text: s.text, x0: s.box[0], y0: s.box[1], x1: s.box[2], y1: s.box[3] }));
+  };
+  window.render(0);
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
