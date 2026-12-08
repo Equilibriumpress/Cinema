@@ -33,12 +33,14 @@
 
   window.addEventListener('unhandledrejection', function (ev) {
     const r = ev && ev.reason;
+    const msg = r && r.message ? String(r.message) : String(r || 'Unhandled promise rejection');
     if (isNonFatalFontRejection(r)) {
+      window.__CS_LAST_WARNING__ = msg;
       if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
       return;
     }
     if (!window.READY && !window.__CS_INIT_ERROR__) {
-      window.__CS_INIT_ERROR__ = r && r.message ? String(r.message) : String(r || 'Unhandled promise rejection');
+      window.__CS_INIT_ERROR__ = msg;
     }
   });
 
@@ -505,6 +507,7 @@
         img.__csFallbackApplied = true;
         const d = dirOf(src);
         if (d && /\d{3,4}\.(?:jpg|jpeg|png|webp)$/i.test(src)) missingDirs.add(d);
+        try { img.removeAttribute('crossorigin'); } catch { /* ignore */ }
         img.src = fallbackFor(src);
       }
       // Whether we just swapped src or armImg()'s error listener already swapped src to a data: URL,
@@ -525,6 +528,7 @@
       ev.preventDefault();
       ev.stopPropagation();
       ev.stopImmediatePropagation();
+      try { img.removeAttribute('crossorigin'); } catch { /* ignore */ }
       img.src = fallbackFor(src);
     }, true);
     return img;
@@ -539,13 +543,13 @@
 
   const origCreateEl = document.createElement.bind(document);
   document.createElement = function (tag, opts) {
-    const el = origCreateEl(tag, opts);
+    const el = arguments.length > 1 ? origCreateEl(tag, opts) : origCreateEl(tag);
     if (String(tag).toLowerCase() === 'img') armImg(el);
     return el;
   };
   const origCreateElNS = document.createElementNS.bind(document);
   document.createElementNS = function (ns, tag, opts) {
-    const el = origCreateElNS(ns, tag, opts);
+    const el = arguments.length > 2 ? origCreateElNS(ns, tag, opts) : origCreateElNS(ns, tag);
     if (String(tag).toLowerCase() === 'img') armImg(el);
     return el;
   };
@@ -598,13 +602,21 @@
     return out;
   }
 
-  // 3. Patch window.fetch for graceful 404, network error, AND SPA HTML-fallback handling on unbundled plates/SVGs/JSON/HDR
+  // 3. Patch window.fetch for graceful 404, network error, AND SPA HTML-fallback handling on unbundled plates/SVGs/JSON/HDR/glTF
   const origFetch = window.fetch.bind(window);
+  const pendingFetches = new Set();
+  window.__CS_PENDING_FETCHES__ = pendingFetches;
   function synthFetchFallback(urlStr, low) {
     if (low.endsWith('.hdr')) {
       return new Response(buildHdrFallback(urlStr), {
         status: 200,
         headers: { 'Content-Type': 'application/octet-stream' }
+      });
+    }
+    if (low.endsWith('.gltf')) {
+      return new Response('{"asset":{"version":"2.0"},"scene":0,"scenes":[{"nodes":[]}]}', {
+        status: 200,
+        headers: { 'Content-Type': 'model/gltf+json' }
       });
     }
     if (low.endsWith('.svg')) {
@@ -631,12 +643,17 @@
   window.fetch = function (input, init) {
     const urlStr = typeof input === 'string' ? input : (input && input.url) || '';
     const low = urlStr.toLowerCase().split('?')[0];
+    const trackKey = urlStr || low;
+    pendingFetches.add(trackKey);
+    const done = function () { pendingFetches.delete(trackKey); };
     return origFetch(input, init).then(function (resp) {
+      done();
       const ct = (resp.headers && resp.headers.get && resp.headers.get('content-type') || '').toLowerCase();
       const isSpaHtmlFallback = resp.ok && ct.includes('text/html') && /\.(svg|png|jpg|jpeg|webp|json|txt|csv|bin|hdr|gltf|glb)$/.test(low);
       if (resp.ok && !isSpaHtmlFallback) return resp;
       return synthFetchFallback(urlStr, low) || resp;
     }, function (err) {
+      done();
       const fb = synthFetchFallback(urlStr, low);
       if (fb) return fb;
       throw err;

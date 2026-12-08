@@ -5,6 +5,9 @@ interface UpstreamWindow extends Window {
   READY?: boolean;
   DUR?: number;
   render?: (t: number) => void | Promise<void>;
+  __CS_INIT_ERROR__?: string;
+  __CS_LAST_WARNING__?: string;
+  __CS_PENDING_FETCHES__?: Set<string>;
 }
 
 /**
@@ -87,9 +90,9 @@ export function createUpstreamIframeRenderer(
 
         const poll = () => {
           if (settled || disposed || !iframe) return finish();
-          let win: (UpstreamWindow & { __CS_INIT_ERROR__?: string }) | null = null;
+          let win: UpstreamWindow | null = null;
           try {
-            win = iframe.contentWindow as (UpstreamWindow & { __CS_INIT_ERROR__?: string }) | null;
+            win = iframe.contentWindow as UpstreamWindow | null;
           } catch {
             // iframe still navigating
           }
@@ -98,7 +101,7 @@ export function createUpstreamIframeRenderer(
             return finish();
           }
           const elapsed = performance.now() - startedAt;
-          // If document finished loading and render() already exists, don't wait 20s for optional READY
+          // If document finished loading and render() already exists, don't wait for optional READY
           if (iframeLoadedAt > 0 && win && typeof win.render === 'function' && performance.now() - iframeLoadedAt > 1800) {
             ready = true;
             return finish();
@@ -111,18 +114,20 @@ export function createUpstreamIframeRenderer(
             }
             return finish(new Error(`Upstream demo initialization error: ${win.__CS_INIT_ERROR__}`));
           }
-          if (elapsed > 15000) {
+          if (elapsed > 25000) {
             if (win && typeof win.render === 'function') {
               ready = true;
               return finish();
             }
-            return finish(
-              new Error(
-                win?.__CS_INIT_ERROR__
-                  ? `Upstream demo error: ${win.__CS_INIT_ERROR__}`
-                  : 'Upstream demo timed out before signaling READY',
-              ),
-            );
+            const pending = win?.__CS_PENDING_FETCHES__ ? Array.from(win.__CS_PENDING_FETCHES__).slice(0, 2) : [];
+            const detail = win?.__CS_INIT_ERROR__
+              ? `Upstream demo error: ${win.__CS_INIT_ERROR__}`
+              : win?.__CS_LAST_WARNING__
+                ? `Upstream demo timed out (${win.__CS_LAST_WARNING__})`
+                : pending.length > 0
+                  ? `Upstream demo timed out waiting for: ${pending.join(', ')}`
+                  : 'Upstream demo timed out before signaling READY';
+            return finish(new Error(detail));
           }
           window.setTimeout(poll, 35);
         };

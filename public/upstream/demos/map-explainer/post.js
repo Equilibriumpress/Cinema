@@ -52,7 +52,7 @@ const gatherShader = {
 class DofScenePass extends Pass {
   constructor(scene, camera, w, h, o = {}) {
     super(); this.scene = scene; this.camera = camera; this.needsSwap = true; this.s = o.ssaa || 1;
-    this.rt = new THREE.WebGLRenderTarget(w, h, { samples: 4, type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(w, h, THREE.FloatType) });
+    this.rt = new THREE.WebGLRenderTarget(w, h, { samples: 0, type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) });
     this.rtC = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType });
     this.coc = new FullScreenQuad(new THREE.ShaderMaterial(cocShader));
     this.gat = new FullScreenQuad(new THREE.ShaderMaterial(gatherShader));

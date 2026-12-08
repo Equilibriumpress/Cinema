@@ -10,11 +10,11 @@
 }
 </script>
 <style>
-@font-face{font-family:NotoSC;src:url(fonts/NotoSansSC-500-sub.woff2) format('woff2');font-weight:500}
-@font-face{font-family:NotoSC;src:url(fonts/NotoSansSC-700-sub.woff2) format('woff2');font-weight:700}
-@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Regular.ttf);font-weight:400}
-@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Medium.ttf);font-weight:500}
-@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-SemiBold.ttf);font-weight:600}
+@font-face{font-family:NotoSC;src:local('PingFang SC'),local('Hiragino Sans GB'),local('Microsoft YaHei'),local('Noto Sans CJK SC'),local('sans-serif');font-weight:500}
+@font-face{font-family:NotoSC;src:local('PingFang SC'),local('Hiragino Sans GB'),local('Microsoft YaHei'),local('Noto Sans CJK SC'),local('sans-serif');font-weight:700}
+@font-face{font-family:Barlow;src:local('Arial Narrow'),local('Helvetica Neue'),local('Roboto Condensed'),local('Arial'),local('sans-serif');font-weight:400}
+@font-face{font-family:Barlow;src:local('Arial Narrow'),local('Helvetica Neue'),local('Roboto Condensed'),local('Arial'),local('sans-serif');font-weight:500}
+@font-face{font-family:Barlow;src:local('Arial Narrow'),local('Helvetica Neue'),local('Roboto Condensed'),local('Arial'),local('sans-serif');font-weight:600}
 html,body{margin:0;background:#05080c;overflow:hidden}
 canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
 </style></head>
@@ -59,8 +59,8 @@ function geo(lon, lat, lift = 0) { const [X, Z] = xz(lon, lat); return new THREE
 function sea(lon, lat, y = .06) { const [X, Z] = xz(lon, lat); return new THREE.Vector3(X, y, Z); }
 
 // ---------- renderer, two worlds: the map (km, flat) and the globe (km, sphere R = 6371) ----------
-const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
-renderer.setPixelRatio(2); renderer.setSize(Wd, Ht);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(Wd, Ht);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
 document.body.appendChild(renderer.domElement);
 if (Q.has('dbg')) renderer.debug.onShaderError = (gl, prog, vs, fs) => { const l = gl.getShaderInfoLog(fs) || ''; for (let i = 0; i < Math.min(l.length, 1200); i += 250) console.error('SH ' + l.slice(i, i + 250)); const src = gl.getShaderSource(fs).split('\n'); for (let k = 58; k < 66; k++) console.error('L' + (k + 1) + ' ' + (src[k] || '').slice(0, 200)); };
@@ -72,9 +72,9 @@ scene.fog = new THREE.Fog(HAZE, 300, 900);
 const tl = new THREE.TextureLoader();
 const load = u => new Promise((r, e) => tl.load(u, r, undefined, e));
 const [albedo, waterTex, shadowTex, walbedo, wwaterTex, wshadowTex, worldTex] = await Promise.all(
-  ['assets/albedo.jpg', 'assets/water.png', 'assets/shadow.png', 'assets/wide_albedo.jpg', 'assets/wide_water.png', 'assets/wide_shadow.png', 'assets/world.jpg'].map(load));
-for (const t of [albedo, walbedo, worldTex]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; }
-for (const t of [shadowTex, wshadowTex]) t.anisotropy = 8;
+  ['assets/albedo.png', 'assets/water.png', 'assets/shadow.png', 'assets/wide_albedo.png', 'assets/wide_water.png', 'assets/wide_shadow.png', 'assets/world.png'].map(load));
+for (const t of [albedo, walbedo, worldTex]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; }
+for (const t of [shadowTex, wshadowTex]) t.anisotropy = 4;
 
 // the cross-section cut: everything on the camera side of the section line is removed (S4)
 const CUT = { p: new THREE.Vector4(0, 0, 0, 0), d: { value: 0 } };
@@ -457,17 +457,17 @@ GCAM = track(GCAM_KEYS.map(([t, v]) => [t, v || mapToGlobe(t)]));
 GCAM2 = track(GCAM2_KEYS.map(([t, v]) => [t, v || mapToGlobe(t)]));
 
 // ---------- post ----------
-const post = makePost(renderer, scene, camera, Wd, Ht, { ssaa: 2, ao: false });
+const post = makePost(renderer, scene, camera, Wd, Ht, { ssaa: 1, ao: false });
 post.dof.maxCoc = 7; post.bloom.strength = .55; post.bloom.radius = .55; post.bloom.threshold = .95;
 const VU = post.vig.uniforms; VU.amt.value = .42; VU.warm.value = .25; VU.sat.value = .92; VU.contrast.value = .12;
-const gpost = makePost(renderer, gscene, gcam, Wd, Ht, { ssaa: 2, ao: false });
+const gpost = makePost(renderer, gscene, gcam, Wd, Ht, { ssaa: 1, ao: false });
 gpost.dof.maxCoc = 0; gpost.bloom.strength = .7; gpost.bloom.radius = .6; gpost.bloom.threshold = .9;
 const GU = gpost.vig.uniforms; GU.amt.value = .5; GU.warm.value = .2; GU.sat.value = .95; GU.contrast.value = .1;
 
 // ---------- overlay ----------
-const ov = document.createElement('canvas'); ov.width = Wd * 2; ov.height = Ht * 2; ov.style.width = Wd + 'px'; ov.style.height = Ht + 'px'; document.body.appendChild(ov);
+const ov = document.createElement('canvas'); ov.width = Wd; ov.height = Ht; ov.style.width = Wd + 'px'; ov.style.height = Ht + 'px'; document.body.appendChild(ov);
 const g = ov.getContext('2d');
-const snap = document.createElement('canvas'); snap.width = Wd * 2; snap.height = Ht * 2; const sg = snap.getContext('2d');
+const snap = document.createElement('canvas'); snap.width = Wd; snap.height = Ht; const sg = snap.getContext('2d');
 await Promise.all(['400 20px Barlow', '500 20px Barlow', '600 20px Barlow', '500 20px NotoSC', '700 20px NotoSC'].map(f => document.fonts.load(f, '霍尔木兹海峡ABC')));
 const scrW = (v, cam) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * Wd, (1 - p.y) / 2 * Ht, p.z]; };
 const scr = v => scrW(v, camera);
@@ -760,14 +760,14 @@ function frame(t) {
   // how much globe is on screen: S1 hands over to the map 5.6 → 6.4, S7 takes back 40.0 → 40.8
   const gW = t < 5.6 ? 1 : t < 6.4 ? 1 - ss(seg(t, 5.6, 6.4)) : t < 40.0 ? 0 : t < 40.8 ? ss(seg(t, 40.0, 40.8)) : 1;
   const dist = gW < 1 ? setCamera(t) : 0;
-  g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, Wd, Ht);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, Wd, Ht);
   if (gW > 0 && gW < 1) {
-    globeFrame(t); g.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, Wd * 2, Ht * 2); sg.drawImage(renderer.domElement, 0, 0);
+    globeFrame(t); g.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, Wd, Ht); sg.drawImage(renderer.domElement, 0, 0, Wd, Ht);
     mapFrame(t, dist);
     g.globalAlpha = gW; g.drawImage(snap, 0, 0); g.globalAlpha = 1;
     // a warm flash of atmosphere as we pass through it
-    g.fillStyle = `rgba(232,214,180,${.22 * Math.sin(Math.PI * gW)})`; g.fillRect(0, 0, Wd * 2, Ht * 2);
-    g.setTransform(2, 0, 0, 2, 0, 0);
+    g.fillStyle = `rgba(232,214,180,${.22 * Math.sin(Math.PI * gW)})`; g.fillRect(0, 0, Wd, Ht);
+    g.setTransform(1, 0, 0, 1, 0, 0);
   } else if (gW >= 1) globeFrame(t);
   else mapFrame(t, dist);
   // overlay, in order: map text, data text, subtitles, credits
