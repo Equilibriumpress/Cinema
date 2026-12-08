@@ -4,8 +4,8 @@
   "upstreamCommitSha": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
   "upstreamCommitDate": "2026-11-26",
   "totalStyles": 99,
-  "implementedCount": 25,
-  "catalogedOnlyCount": 73,
+  "implementedCount": 35,
+  "catalogedOnlyCount": 63,
   "restrictedCount": 1,
   "styles": [
     {
@@ -315,10 +315,10 @@
         "animation",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/crayon-book/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/crayon-book.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/crayon-book",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -385,10 +385,10 @@
         "animation",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/impasto/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/impasto.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/impasto",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -771,10 +771,10 @@
         "cinematography",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/shadow-puppet/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/shadow-puppet.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/shadow-puppet",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -806,10 +806,10 @@
         "cinematography",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ukiyoe/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/ukiyoe.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ukiyoe",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -841,10 +841,10 @@
         "cinematography",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/papercut-red/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/papercut-red.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/papercut-red",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -1578,10 +1578,10 @@
         "animation",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/iso-infographic/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/iso-infographic.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/iso-infographic",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -1862,10 +1862,10 @@
         "animation",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/cel-anime-80s/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/cel-anime-80s.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/cel-anime-80s",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -1932,10 +1932,10 @@
         "animation",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/midcentury-toon/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/midcentury-toon.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/midcentury-toon",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -2566,10 +2566,10 @@
         "cinematography",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/circuit-board/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/circuit-board.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/circuit-board",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
@@ -3315,10 +3315,10 @@
         "director",
         "production-review"
       ],
-      "implementationStatus": "cataloged",
-      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
-      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
-      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dataviz/poster.jpg",
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/dataviz.jpg",
       "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dataviz",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
       "license": "MIT (demo code); CC BY 4.0 (poster)"
