@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "inside-the-human-mind",
+  "code": "CIN-04",
+  "title": "Inside the Human Mind",
+  "subtitle": "Four Chambers of Thought · Double Exposure",
+  "description": "A cinematic psychology explainer exploring perception, memory, imagination, and clarity through double-exposure human silhouettes filled with refracted light, drifting tidewaters, and synaptic constellations.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "double-exposure",
+  "styleName": "Double Exposure",
+  "rendererId": "canvas2d",
+  "duration": 45,
+  "width": 1280,
+  "height": 720,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 26.5,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "perception",
+      "title": "01 · Perception",
+      "start": 0,
+      "end": 11,
+      "summary": "Sensory light waves enter a human profile silhouette and refract into structured geometry."
+    },
+    {
+      "id": "memory",
+      "title": "02 · Memory",
+      "start": 11,
+      "end": 22,
+      "summary": "Layered pine silhouettes and drifting ocean tides double-expose inside the mind."
+    },
+    {
+      "id": "imagination",
+      "title": "03 · Imagination",
+      "start": 22,
+      "end": 35,
+      "summary": "Luminous synaptic pathways ignite into an expanding golden constellation of novel connections."
+    },
+    {
+      "id": "clarity",
+      "title": "04 · Clarity",
+      "start": 35,
+      "end": 45,
+      "summary": "Competing layers harmonize into a calm amber horizon line and final psychology thesis."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Warm ambient synthesizer chords, crystalline synaptic bell harmonics, and subtle slow breathing pulse."
+  },
+  "assets": [
+    {
+      "path": "procedural://double-exposure-compositor",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6500000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural double-exposure compositing and Web Audio synthesis",
+    "attribution": "Cinema Studio Original Production"
+  }
+}

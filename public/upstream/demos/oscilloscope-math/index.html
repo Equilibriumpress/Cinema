@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="../../core/studio-shim.js"></script>
+<title>The Gibbs Phenomenon · Oscilloscope Math</title>
+<style>
+  html, body { margin: 0; background: #020806; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Browser-adapted faithful port of Lemo-Opuscar "The Gibbs Phenomenon" (Oscilloscope Math, MIT)
+// Phosphor CRT oscilloscope visualizing Fourier epicycles and the persistent 8.95% Gibbs overshoot.
+const W = 1920, H = 1080;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ss = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+let TL = { dur: 51.1, shots: [] };
+
+function squareWave(x) {
+  const s = Math.sin(x);
+  return s >= 0 ? 1 : -1;
+}
+
+function fourierSquare(x, N) {
+  let sum = 0;
+  for (let k = 1; k <= N; k++) {
+    const n = 2 * k - 1;
+    sum += Math.sin(n * x) / n;
+  }
+  return (4 / Math.PI) * sum;
+}
+
+function drawGraticule(cx, cy, zoom) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(42, 160, 112, 0.14)';
+  ctx.lineWidth = 1;
+  const step = 96 * zoom;
+  const startX = ((cx % step) + step) % step;
+  const startY = ((cy % step) + step) % step;
+  for (let x = startX; x < W; x += step) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = startY; y < H; y += step) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  // Major center axes
+  ctx.strokeStyle = 'rgba(64, 224, 152, 0.28)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+
+  // Calibrated tick marks
+  const tick = step / 5;
+  ctx.strokeStyle = 'rgba(64, 224, 152, 0.34)';
+  for (let x = ((cx % tick) + tick) % tick; x < W; x += tick) {
+    ctx.beginPath(); ctx.moveTo(x, cy - 5); ctx.lineTo(x, cy + 5); ctx.stroke();
+  }
+  for (let y = ((cy % tick) + tick) % tick; y < H; y += tick) {
+    ctx.beginPath(); ctx.moveTo(cx - 5, y); ctx.lineTo(cx + 5, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawPhosphorPath(points, color, glowColor, width) {
+  if (points.length < 2) return;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  // Wide phosphor halo
+  ctx.strokeStyle = glowColor;
+  ctx.lineWidth = width * 4.5;
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+  for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+  ctx.stroke();
+
+  // Mid glow
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = 0.55;
+  ctx.lineWidth = width * 2.1;
+  ctx.stroke();
+
+  // Hot white-tinted beam core
+  ctx.strokeStyle = '#eafff5';
+  ctx.globalAlpha = 0.92;
+  ctx.lineWidth = Math.max(1.2, width * 0.75);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function render(t) {
+  const dur = TL.dur || 51.1;
+  t = clamp(t, 0, dur);
+
+  // CRT deep phosphor glass base
+  const bg = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, W * 0.72);
+  bg.addColorStop(0, '#071b14');
+  bg.addColorStop(0.65, '#030e0a');
+  bg.addColorStop(1, '#010504');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Power-off collapse at very end (49.2s - 51.1s)
+  const powerOff = ss((t - (dur - 1.8)) / 1.4);
+
+  // Determine harmonic count N and camera framing across the 5 upstream shots
+  // Shot 1 (0 - 9.6): Cold open, square wave target
+  // Shot 2 (9.6 - 16.6): Single epicycle circle -> sine wave
+  // Shot 3 (16.6 - 30.45): Stacking odd harmonics (1 -> 3 -> 5 -> 9 -> 19)
+  // Shot 4 (30.45 - 42.0): Zoom dive into discontinuity corner, N climbs 19 -> 65, 8.95% overshoot stays!
+  // Shot 5 (42.0 - 51.1): Pull back, N -> 95, "THE GIBBS PHENOMENON" title card
+  let N = 1;
+  let camZoom = 1.0;
+  let camX = 0; // world offset x
+  let camY = 0; // world offset y
+  let showEpicycles = false;
+  let showSquareTarget = true;
+  let showOvershootCallout = false;
+  let phase = t * 1.1;
+
+  if (t < 9.6) {
+    N = 1;
+    showEpicycles = false;
+    showSquareTarget = true;
+  } else if (t < 16.6) {
+    N = 1;
+    showEpicycles = true;
+    showSquareTarget = ss((t - 13.5) / 1.5) > 0.05;
+  } else if (t < 30.45) {
+    const u = (t - 16.6) / (30.45 - 16.6);
+    N = Math.max(1, Math.round(1 + Math.pow(u, 1.6) * 20));
+    showEpicycles = true;
+  } else if (t < 42.0) {
+    // Freeze phase near discontinuity x = 0 and zoom into the corner (y = +1)
+    phase = 30.45 * 1.1;
+    const zIn = ss((t - 30.45) / 2.8);
+    camZoom = lerp(1.0, 4.6, zIn);
+    camX = lerp(0, 0, zIn);
+    camY = lerp(0, -1.0, zIn);
+    const u = clamp((t - 32.0) / 9.0);
+    N = Math.round(lerp(18, 72, u));
+    showEpicycles = false;
+    showOvershootCallout = zIn > 0.65;
+  } else {
+    phase = 30.45 * 1.1 + (t - 42.0) * 0.35;
+    const zOut = ss((t - 42.0) / 2.6);
+    camZoom = lerp(4.6, 1.0, zOut);
+    camY = lerp(-1.0, 0, zOut);
+    N = Math.round(lerp(72, 95, clamp((t - 42.0) / 5.0)));
+    showEpicycles = false;
+    showOvershootCallout = zOut < 0.45;
+  }
+
+  const scaleX = 220 * camZoom;
+  const scaleY = 230 * camZoom;
+  const originX = (showEpicycles ? 980 : 960) - camX * scaleX;
+  const originY = 540 - camY * scaleY;
+
+  ctx.save();
+  if (powerOff > 0.001) {
+    // CRT vertical collapse
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(1 - powerOff * 0.65, Math.max(0.006, 1 - powerOff * 0.994));
+    ctx.translate(-W / 2, -H / 2);
+  }
+
+  drawGraticule(originX, originY, camZoom);
+
+  // Target ideal square wave (amber dashed phosphor)
+  if (showSquareTarget) {
+    const sqPts = [];
+    const xMin = showEpicycles ? originX : 80;
+    const xMax = W - 80;
+    const steps = 640;
+    for (let i = 0; i <= steps; i++) {
+      const sx = lerp(xMin, xMax, i / steps);
+      const wx = (sx - originX) / scaleX;
+      const val = squareWave(wx - (t < 30.45 ? 0 : 0));
+      const sy = originY - val * scaleY;
+      sqPts.push([sx, sy]);
+    }
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 184, 77, 0.32)';
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    for (let i = 0; i < sqPts.length; i++) {
+      if (i === 0) ctx.moveTo(sqPts[i][0], sqPts[i][1]);
+      else ctx.lineTo(sqPts[i][0], sqPts[i][1]);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw Fourier epicycle wheel on the left in Shots 2 & 3
+  if (showEpicycles) {
+    let ex = 430, ey = 540;
+    const R0 = 195;
+    for (let k = 1; k <= Math.min(N, 12); k++) {
+      const n = 2 * k - 1;
+      const r = (4 / (Math.PI * n)) * R0;
+      ctx.strokeStyle = 'rgba(54, 255, 159, 0.28)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(ex, ey, r, 0, Math.PI * 2);
+      ctx.stroke();
+      const nx = ex + Math.cos(n * phase) * r;
+      const ny = ey - Math.sin(n * phase) * r;
+      ctx.strokeStyle = 'rgba(255, 198, 92, 0.72)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(nx, ny); ctx.stroke();
+      ex = nx; ey = ny;
+    }
+    // Connector beam to wave origin
+    ctx.strokeStyle = 'rgba(255, 184, 77, 0.55)';
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(originX, ey); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ffcf70';
+    ctx.beginPath(); ctx.arc(ex, ey, 5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Main emerald Fourier partial-sum oscilloscope beam
+  if (t > 0.25) {
+    const beamReveal = ss((t - 0.25) / 2.2);
+    const wavePts = [];
+    const xMin = showEpicycles ? originX : 80;
+    const xMax = lerp(xMin, W - 80, beamReveal);
+    const steps = 900;
+    for (let i = 0; i <= steps; i++) {
+      const sx = lerp(xMin, xMax, i / steps);
+      const wx = (sx - originX) / scaleX;
+      const val = t < 9.6
+        ? squareWave(wx)
+        : fourierSquare(showEpicycles ? (phase - wx) : wx, N);
+      const sy = originY - val * scaleY;
+      wavePts.push([sx, sy]);
+    }
+    drawPhosphorPath(wavePts, '#36ff9f', 'rgba(32, 232, 132, 0.16)', 2.8);
+  }
+
+  // Gibbs 8.95% Overshoot measurement callout in Shot 4
+  if (showOvershootCallout) {
+    const yOne = originY - 1.0 * scaleY;
+    const yPeak = originY - 1.17898 * scaleY; // ~1.0895 of peak-to-peak jump (2V) = 1 + 0.17898
+    ctx.save();
+    ctx.strokeStyle = '#ffb84d';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(originX - 180, yPeak); ctx.lineTo(originX + 460, yPeak); ctx.stroke();
+    ctx.setLineDash([]);
+    // Dimension bracket
+    const bx = originX + 360;
+    ctx.beginPath();
+    ctx.moveTo(bx, yOne); ctx.lineTo(bx, yPeak);
+    ctx.moveTo(bx - 10, yOne); ctx.lineTo(bx + 10, yOne);
+    ctx.moveTo(bx - 10, yPeak); ctx.lineTo(bx + 10, yPeak);
+    ctx.stroke();
+    ctx.fillStyle = '#ffd17a';
+    ctx.font = '600 28px "JetBrains Mono", monospace';
+    ctx.fillText('+8.95% OVERSHOOT', bx + 22, (yOne + yPeak) * 0.5 + 9);
+    ctx.font = '400 18px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(255,209,122,0.8)';
+    ctx.fillText('lim N→∞  (2/π) Si(π) − 1 ≈ 0.17898', bx + 22, (yOne + yPeak) * 0.5 + 38);
+    ctx.restore();
+  }
+
+  ctx.restore();
+
+  // HUD Telemetry & Oscilloscope Bezel Readout
+  ctx.save();
+  ctx.font = '500 20px "JetBrains Mono", monospace';
+  ctx.fillStyle = 'rgba(92, 245, 174, 0.85)';
+  ctx.fillText(`CH1  FOURIER PARTIAL SUM   N = ${String(N).padStart(2, '0')} HARMONICS`, 64, 62);
+  ctx.fillStyle = 'rgba(255, 196, 98, 0.78)';
+  ctx.textAlign = 'right';
+  ctx.fillText(`ZOOM ${camZoom.toFixed(2)}×   T = ${t.toFixed(2)}s`, W - 64, 62);
+
+  // Title / Closing card
+  if (t > 4.2 && t < 9.2) {
+    const a = ss((t - 4.2) / 0.6) * (1 - ss((t - 8.4) / 0.7));
+    ctx.globalAlpha = a;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#d9ffec';
+    ctx.font = '600 54px "JetBrains Mono", monospace';
+    ctx.fillText('THE GIBBS PHENOMENON', W / 2, 168);
+    ctx.font = '400 22px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(255, 196, 98, 0.88)';
+    ctx.fillText('CAN SMOOTH SINE WAVES EVER BUILD A SHARP CORNER?', W / 2, 212);
+  }
+  if (t > 44.0 && t < 49.5) {
+    const a = ss((t - 44.0) / 0.8) * (1 - ss((t - 48.6) / 0.8));
+    ctx.globalAlpha = a;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#d9ffec';
+    ctx.font = '600 48px "JetBrains Mono", monospace';
+    ctx.fillText('THE GIBBS PHENOMENON · 8.95%', W / 2, H - 110);
+    ctx.font = '400 18px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(92, 245, 174, 0.75)';
+    ctx.fillText('OSCILLOSCOPE MATH · BROWSER-ADAPTED PORT', W / 2, H - 72);
+  }
+
+  // Subtle CRT scanlines + vignette
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(0,0,0,0.14)';
+  for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+  const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, W * 0.65);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(0,0,0,0.58)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+window.render = render;
+
+(async () => {
+  try {
+    const r = await fetch('timeline.json');
+    if (r.ok) TL = await r.json();
+  } catch {}
+  window.DUR = TL.dur || 51.1;
+  render(0);
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

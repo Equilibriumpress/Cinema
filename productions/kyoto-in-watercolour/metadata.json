@@ -1,0 +1,14 @@
+{
+  "publishTitle": "Kyoto in Watercolour — Higashiyama After Rain",
+  "shortDescription": "A vertical Kyoto street paints itself across cold-press watercolor paper with animated pigment blooms and sumi ink.",
+  "longDescription": "Shot in 9:16 vertical cinema framing, Kyoto in Watercolour renders wet-on-wet pigment blooms, feathered mountain washes, five-tiered Yasaka Pagoda brushwork, drifting cherry petals, and glowing twilight paper lanterns deterministically inside the browser.",
+  "tags": ["kyoto", "watercolour", "watercolor", "sumi-e", "vertical film", "cinema studio"],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    { "time": "00:00", "title": "First Wash & Distant Hills" },
+    { "time": "00:09", "title": "Yasaka Pagoda in Sumi Ink" },
+    { "time": "00:20", "title": "Stone Steps & Drifting Petals" },
+    { "time": "00:32", "title": "Lanterns at Twilight" }
+  ]
+}

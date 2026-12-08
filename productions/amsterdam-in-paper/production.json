@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "amsterdam-in-paper",
+  "code": "CIN-01",
+  "title": "Amsterdam in Paper",
+  "subtitle": "Paper Journeys · Episode 01",
+  "description": "A three-dimensional folded-paper journey along the Herengracht canal—stepped Dutch gables, an arched bridge, a passing bicycle, and warm twilight windows unfolding inside a linen-bound pop-up book.",
+  "seriesId": "paper-journeys",
+  "episodeNumber": 1,
+  "styleId": "paper-popup",
+  "styleName": "Paper Pop-up Book",
+  "rendererId": "threejs",
+  "duration": 42,
+  "width": 1280,
+  "height": 720,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 23.5,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "opening-folio",
+      "title": "Opening the Linen Folio",
+      "start": 0,
+      "end": 8,
+      "summary": "The cloth-bound book opens on a warm studio desk, revealing the calm blue paper canal."
+    },
+    {
+      "id": "canal-gables",
+      "title": "Stepped Gables Unfold",
+      "start": 8,
+      "end": 20,
+      "summary": "Seven distinct Amsterdam canal houses spring upward along hinged cardstock creases."
+    },
+    {
+      "id": "bridge-and-canal",
+      "title": "Evening Over the Canal",
+      "start": 20,
+      "end": 34,
+      "summary": "A paper canal boat glides under the arched bridge as a Dutch cyclist rides into golden hour."
+    },
+    {
+      "id": "closing-spread",
+      "title": "Twilight & Closing Folio",
+      "start": 34,
+      "end": 42,
+      "summary": "Warm amber light glows through cutout windows before the pop-up book folds cleanly closed."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Procedural plucked lute arpeggios, crisp paper-crease foley, bicycle bell chime, and soft canal twilight pad."
+  },
+  "assets": [
+    {
+      "path": "procedural://cotton-paper-texture",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6500000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural Three.js geometry and Web Audio synthesis",
+    "attribution": "Cinema Studio · Paper Journeys Series"
+  }
+}

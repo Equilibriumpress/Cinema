@@ -1,0 +1,14 @@
+{
+  "publishTitle": "The Cat at Work — Classic Rubber-Hose Cartoon Short",
+  "shortDescription": "Follow Barnaby the office cat through inbox chaos, a coffee mug crisis, and a 5 PM nap.",
+  "longDescription": "Animated in 1:1 square format with squash-and-stretch kinematics, pie-cut eyes, curving rubber-hose limbs, and vintage cel warmth, The Cat at Work delivers 36 seconds of classic physical comedy built entirely in deterministic browser code.",
+  "tags": ["cartoon", "rubber hose", "cat animation", "character animation", "square film", "cinema studio"],
+  "category": "Comedy",
+  "language": "en",
+  "chapters": [
+    { "time": "00:00", "title": "09:00 · Ready for Business" },
+    { "time": "00:08", "title": "11:15 · Inbox Frenzy" },
+    { "time": "00:17", "title": "14:40 · The Red Dot & Mug Crisis" },
+    { "time": "00:27", "title": "17:00 · Executive Nap" }
+  ]
+}

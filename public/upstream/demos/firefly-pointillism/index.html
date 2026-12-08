@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="../../core/studio-shim.js"></script>
+<title>Shine Back · Firefly Pointillism</title>
+<style>
+  html, body { margin: 0; background: #040712; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Browser-adapted faithful port of Lemo-Opuscar "Shine Back" (Firefly Pointillism, MIT)
+// Conserved bioluminescent particle pool morphing across 5 poetic summer-night acts.
+const W = 1920, H = 1080;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ss = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// Deterministic PRNG
+let seed = 4219;
+const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+// Conserved particle pool (720 bioluminescent fireflies in 5 groups)
+const N = 720;
+const P = [];
+for (let i = 0; i < N; i++) {
+  const group = i < 160 ? 0 : i < 320 ? 1 : i < 480 ? 2 : i < 610 ? 3 : 4;
+  const u = (i % 160) / 160;
+  const ang = rand() * Math.PI * 2;
+  const rad = Math.sqrt(rand());
+  // Precompute deterministic target coordinates for each of the 5 narrative acts
+  // Act 0 (0-10s): Solo question & meadow answer (scattered fireflies + focal pair)
+  const a0x = group === 0 && i < 12 ? 960 + Math.cos(ang) * 48 : 140 + rand() * 1640;
+  const a0y = group === 0 && i < 12 ? 520 + Math.sin(ang) * 42 : 220 + rand() * 680;
+
+  // Act 1 (10-20s): Synchronized swarm wave across summer reeds
+  const col = (i / N);
+  const a1x = 120 + col * 1680 + (rand() - 0.5) * 90;
+  const a1y = 540 + Math.sin(col * Math.PI * 3.5) * 190 + (rand() - 0.5) * 160;
+
+  // Act 2 (20-30s): Child silhouette with glass jar & rising constellation
+  let a2x, a2y;
+  if (group === 0) {
+    // Glowing jar silhouette at center-right
+    const jx = 1120 + (rand() - 0.5) * 150;
+    const jy = 560 + (rand() - 0.5) * 210;
+    a2x = jx; a2y = jy;
+  } else if (group === 1) {
+    // Child profile / silhouette facing jar
+    const t2 = u * Math.PI * 2;
+    const isHead = i % 3 === 0;
+    a2x = isHead ? 740 + Math.cos(t2) * 58 * rad : 725 + (rand() - 0.5) * 140;
+    a2y = isHead ? 450 + Math.sin(t2) * 64 * rad : 620 + rand() * 240;
+  } else {
+    // Rising constellation arc
+    const arc = (i - 320) / (N - 320);
+    a2x = 240 + arc * 1440;
+    a2y = 320 - Math.sin(arc * Math.PI) * 180 + (rand() - 0.5) * 150;
+  }
+
+  // Act 3 (30-41s): Dual spiral galaxy / rhythmic phase-locked pulse rings
+  const ringIdx = i % 5;
+  const r3 = 95 + ringIdx * 82 + (rand() - 0.5) * 26;
+  const th3 = (i / N) * Math.PI * 14 + ringIdx * 0.7;
+  const a3x = 960 + Math.cos(th3) * r3 * 1.45;
+  const a3y = 520 + Math.sin(th3) * r3 * 0.88;
+
+  // Act 4 (41-50.6s): Ascending lantern river into starfield
+  const a4x = 960 + (rand() - 0.5) * 1520 * (0.35 + 0.65 * (1 - rand() * 0.5));
+  const a4y = 140 + rand() * 780;
+
+  P.push({
+    id: i,
+    group,
+    stagger: rand(),
+    phase: rand() * Math.PI * 2,
+    freq: 0.7 + rand() * 1.1,
+    size: 1.8 + Math.pow(rand(), 2) * 5.2,
+    warmth: rand(),
+    driftX: (rand() - 0.5) * 32,
+    driftY: (rand() - 0.5) * 26,
+    acts: [[a0x, a0y], [a1x, a1y], [a2x, a2y], [a3x, a3y], [a4x, a4y]]
+  });
+}
+
+// Background stars
+const STARS = Array.from({ length: 140 }, () => ({
+  x: rand() * W,
+  y: rand() * (H * 0.68),
+  r: 0.6 + rand() * 1.6,
+  a: 0.15 + rand() * 0.45,
+  p: rand() * Math.PI * 2
+}));
+
+// Pre-render soft radial glow sprites for speed & richness
+function makeGlowSprite(inner, mid, outer) {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  rg.addColorStop(0, inner);
+  rg.addColorStop(0.26, mid);
+  rg.addColorStop(1, outer);
+  g.fillStyle = rg;
+  g.fillRect(0, 0, 64, 64);
+  return c;
+}
+const GLOW_GOLD = makeGlowSprite('rgba(255,252,225,1)', 'rgba(255,212,92,0.52)', 'rgba(255,168,42,0)');
+const GLOW_MINT = makeGlowSprite('rgba(235,255,244,1)', 'rgba(132,238,186,0.46)', 'rgba(64,190,136,0)');
+const GLOW_AMBER = makeGlowSprite('rgba(255,240,210,1)', 'rgba(255,152,66,0.48)', 'rgba(220,88,24,0)');
+
+let TL = { dur: 50.6, cues: [] };
+const ACT_TIMES = [0, 10.0, 20.5, 30.5, 41.0, 50.6];
+
+function drawReeds(t) {
+  ctx.save();
+  ctx.fillStyle = '#03060f';
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 40) {
+    const hill = H - 95 - Math.sin(x * 0.0024 + 0.5) * 42 - Math.cos(x * 0.006) * 18;
+    ctx.lineTo(x, hill);
+  }
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(10,18,32,0.85)';
+  ctx.lineWidth = 2.4;
+  for (let i = 0; i < 64; i++) {
+    const bx = (i / 64) * W + Math.sin(i * 17.3) * 18;
+    const h = 70 + (i * 37 % 115);
+    const sway = Math.sin(t * 0.85 + i * 0.7) * 14;
+    ctx.beginPath();
+    ctx.moveTo(bx, H);
+    ctx.quadraticCurveTo(bx + sway * 0.5, H - h * 0.55, bx + sway, H - h);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function render(t) {
+  t = clamp(t, 0, TL.dur || 50.6);
+
+  // Night sky gradient shifting gently across acts
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+  const progress = t / (TL.dur || 50.6);
+  skyGrad.addColorStop(0, '#030612');
+  skyGrad.addColorStop(0.55, progress > 0.6 ? '#091426' : '#071122');
+  skyGrad.addColorStop(1, '#0b1824');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle moonlight aura
+  const moonX = lerp(340, 1520, progress);
+  const moonY = 230 + Math.sin(progress * Math.PI) * -60;
+  const mg = ctx.createRadialGradient(moonX, moonY, 12, moonX, moonY, 540);
+  mg.addColorStop(0, 'rgba(130,175,220,0.09)');
+  mg.addColorStop(1, 'rgba(10,18,34,0)');
+  ctx.fillStyle = mg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Twinkling starfield
+  for (const s of STARS) {
+    const tw = 0.6 + 0.4 * Math.sin(t * 1.4 + s.p);
+    ctx.fillStyle = `rgba(210,228,255,${(s.a * tw).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Determine current act & transition window
+  let act = 0;
+  for (let a = 0; a < 4; a++) {
+    if (t >= ACT_TIMES[a + 1]) act = a + 1;
+  }
+  const nextAct = Math.min(4, act + 1);
+  const transDur = 3.2;
+  const tNext = ACT_TIMES[act + 1];
+  const rawMix = act < 4 ? clamp((t - (tNext - transDur)) / transDur) : 0;
+
+  // Global synchronization pulse (fireflies synchronize in acts 1-4)
+  const syncFactor = ss((t - 5.0) / 7.0);
+  const masterPulse = 0.5 + 0.5 * Math.sin(t * 2.4);
+
+  // Draw conserved firefly pointillism pool with additive blending
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < N; i++) {
+    const p = P[i];
+    // Per-particle staggered transition
+    const localMix = ss((rawMix * 1.45) - p.stagger * 0.45);
+    const [x0, y0] = p.acts[act];
+    const [x1, y1] = p.acts[nextAct];
+
+    // Swirl arc during transition
+    const arc = Math.sin(localMix * Math.PI) * 55 * (p.stagger - 0.5);
+    let x = lerp(x0, x1, localMix) + Math.sin(t * 0.65 + p.phase) * p.driftX + arc;
+    let y = lerp(y0, y1, localMix) + Math.cos(t * 0.55 + p.phase) * p.driftY - Math.abs(arc) * 0.4;
+
+    if (act === 3 && localMix < 0.8) {
+      // Gentle orbital rotation in spiral act
+      const rot = (t - ACT_TIMES[3]) * 0.14;
+      const dx = x - 960, dy = y - 520;
+      const c = Math.cos(rot), s = Math.sin(rot);
+      x = 960 + dx * c - dy * s;
+      y = 520 + dx * s + dy * c;
+    }
+
+    // Bioluminescent blink: solo blink early, synchronized chorus later
+    const soloBlink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * p.freq * 2.1 + p.phase), 2.2);
+    const waveBlink = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.4 - x * 0.0022), 2.6);
+    let glow = lerp(soloBlink, lerp(waveBlink, masterPulse, 0.45), syncFactor);
+
+    // Cold-open spotlight on first fireflies
+    if (t < 4.5 && p.group > 0) {
+      glow *= lerp(0.08, 1.0, ss((t - 1.5) / 3.0));
+    }
+    // Gentle fade-out at finale
+    const fadeOut = 1 - ss((t - (TL.dur - 2.2)) / 2.2);
+    glow *= fadeOut;
+    if (glow < 0.02) continue;
+
+    const r = p.size * (2.6 + glow * 3.8);
+    const sprite = p.warmth > 0.72 ? GLOW_AMBER : p.warmth < 0.22 ? GLOW_MINT : GLOW_GOLD;
+    ctx.globalAlpha = clamp(0.18 + glow * 0.82);
+    ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+  }
+  ctx.restore();
+
+  drawReeds(t);
+
+  // Subtle opening title card & bilingual poetic cues from timeline.json
+  const titleA = ss(t / 1.1) * (1 - ss((t - 4.0) / 1.1));
+  if (titleA > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = titleA;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f6eed9';
+    ctx.font = '300 54px Georgia, "Times New Roman", serif';
+    ctx.fillText('你亮，我就亮', W / 2, 165);
+    ctx.font = '400 20px "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = 'rgba(245,214,132,0.82)';
+    ctx.fillText('SHINE BACK · FIREFLY POINTILLISM', W / 2, 208);
+    ctx.restore();
+  }
+
+  for (const cue of TL.cues || []) {
+    if (t >= cue.t0 && t <= cue.t1) {
+      const a = ss((t - cue.t0) / 0.35) * (1 - ss((t - (cue.t1 - 0.35)) / 0.35));
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(248,243,228,0.95)';
+      ctx.font = '400 32px Georgia, serif';
+      ctx.fillText(cue.zh || '', W / 2, H - 102);
+      ctx.fillStyle = 'rgba(224,210,174,0.82)';
+      ctx.font = '400 20px "Helvetica Neue", Arial, sans-serif';
+      ctx.fillText(cue.en || '', W / 2, H - 64);
+      ctx.restore();
+    }
+  }
+}
+
+window.render = render;
+
+(async () => {
+  try {
+    const r = await fetch('timeline.json');
+    if (r.ok) TL = await r.json();
+  } catch {}
+  window.DUR = TL.dur || 50.6;
+  render(0);
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

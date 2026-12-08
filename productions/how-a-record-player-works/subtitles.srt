@@ -1,0 +1,20 @@
+1
+00:00:01,000 --> 00:00:05,500
+HOW A RECORD PLAYER WORKS
+Precision Analog Teardown
+
+2
+00:00:10,000 --> 00:00:16,500
+A heavy walnut plinth and isolation feet absorb external vibration before it reaches the needle.
+
+3
+00:00:17,000 --> 00:00:24,000
+A belt-driven aluminum platter turns the 12-inch vinyl record at exactly 33⅓ revolutions per minute.
+
+4
+00:00:26,000 --> 00:00:34,000
+Counterweighted to two grams, the S-shaped tonearm glides smoothly onto the outer microgroove.
+
+5
+00:00:35,500 --> 00:00:42,500
+Microscopic groove walls vibrate the diamond stylus, inducing an electrical voltage—pure analog sound.

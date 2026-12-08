@@ -1,0 +1,14 @@
+{
+  "publishTitle": "The Scottish Highlands — Silkscreen Travel Poster Film",
+  "shortDescription": "A vintage 1930s British railway travel poster brought to life through animated silkscreen plates.",
+  "longDescription": "Built in 4:5 poster proportions, The Scottish Highlands builds layer by layer like a hand-pulled silkscreen print—complete with subtle plate misregistration, halftone ink texture, the Glenfinnan Viaduct, a steam locomotive crossing the valley, and bold Art Deco railway lettering.",
+  "tags": ["scottish highlands", "silkscreen", "travel poster", "vintage poster", "canvas2d", "cinema studio"],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    { "time": "00:00", "title": "Printing the Ochre Sky & Peaks" },
+    { "time": "00:09", "title": "The Arched Viaduct" },
+    { "time": "00:18", "title": "The Highland Steam Express" },
+    { "time": "00:30", "title": "Stag Ridge & Railway Typography" }
+  ]
+}

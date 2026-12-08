@@ -1,11 +1,82 @@
-<div align="center">
+# Cinema Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A standalone, browser-based cinematic production studio built on React, TypeScript, Vite, Canvas 2D, SVG, WebGL, and Three.js—modeled on the deterministic code-driven filmmaking architecture of [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar).
 
-  <h1>Built with AI Studio</h2>
+## How Cinema Studio Works
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Cinema Studio separates **filmmaking** from **presentation and rendering**:
+- **ChatGPT + GitHub** create new films, series episodes, and custom Style Packages by reading `AGENTS.md` and the studio's Agent Skills (`skills/*/SKILL.md`) and committing self-contained Production Packages under `productions/<slug>/`.
+- **Automatic Discovery** uses Vite's build-time `import.meta.glob` registry to discover new productions, series, custom styles, and documentation automatically—with zero edits to core application files.
+- **Browser Rendering & MP4 Export** execute deterministically inside the browser using shared `renderFrame(time, context)` adapters (Canvas 2D, Three.js, WebGL/GLSL, SVG, HTML/CSS, and Upstream Lemo-Opuscar iframe adapters) and WebCodecs H.264/AAC MP4 muxing (`mp4-muxer`).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Zero integrated LLM APIs, zero mandatory backend, zero database, and zero API keys are required.
 
-</div>
+---
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Build the static production bundle:
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Connecting to GitHub & Deploying via GitHub Pages
+
+1. **Create a GitHub repository** (e.g. `cinema-studio`) and push this codebase to the `main` branch:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initialize Cinema Studio"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git push -u origin main
+   ```
+2. **Enable GitHub Pages**:
+   - Open **Settings -> Pages** in your GitHub repository.
+   - Under **Build and deployment -> Source**, select **GitHub Actions**.
+3. **Automatic Publishing**:
+   - Pushing to `main` runs `.github/workflows/deploy-pages.yml`, building `dist/` with relative asset paths (`VITE_BASE_PATH="./"`) and publishing to `https://<your-username>.github.io/<your-repo>/`.
+   - Direct links use hash routing (e.g. `#/watch/production/amsterdam-in-paper`, `#/series/paper-journeys`, `#/watch/showcase/lowpoly-island`) so deep links work reliably on GitHub Pages without server rewrites.
+4. **Connect ChatGPT to the Repository**:
+   - Point ChatGPT to your GitHub repository and instruct it: *"Read `AGENTS.md` and create a new film in Cinema Studio."*
+   - When ChatGPT commits a new folder under `productions/<slug>/` and pushes to `main`, GitHub Pages rebuilds and publishes the new film automatically.
+
+---
+
+## Repository Structure
+
+```text
+cinema-studio/
+  .github/workflows/deploy-pages.yml
+  public/upstream/          # MIT core helpers, vendored Three.js ESM, 14 adapted demos, 98 CC BY 4.0 posters
+  skills/                   # Agent Skills (director, cinematography, animation, sound-design, production-review, style-development, series-director)
+  styles/upstream/          # Full 99-style upstream Lemo-Opuscar catalog
+  styles/custom/            # Independently authored reusable Style Packages
+  showcase/                 # Categorized 99-example upstream showcase catalog
+  productions/              # Self-contained original Production Packages (CIN-01 through CIN-06)
+  series/                   # Film series manifests & series director guides (Paper Journeys)
+  src/
+    adapters/               # Canvas 2D, Three.js, WebGL, SVG, HTML/CSS, Upstream iframe adapters
+    audio/                  # Procedural Web Audio live & offline PCM synthesis engine
+    export/                 # Browser-side WebCodecs H.264/AAC MP4 exporter
+    player/                 # Dedicated screening room player & transport controls
+    registry/               # Vite glob auto-discovery registry
+    renderer/               # Shared deterministic renderer contract & thumbnail generator
+    studio/                 # Studio navigation views (Dashboard, Showcase, Styles, Custom Styles, Series, Productions, Skills)
+  AGENTS.md
+  DIRECTOR.md
+  PRODUCTION.md
+  STYLE-PACKAGE.md
+  LICENSES.md
+```
+
+See `LICENSES.md` for full upstream commit provenance (`439b98af08b04400f8fd8a8dd19cd773c0c96532`) and licensing attribution.

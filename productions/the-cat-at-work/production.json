@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-cat-at-work",
+  "code": "CIN-06",
+  "title": "The Cat at Work",
+  "subtitle": "Episode 01 · Nine to Five",
+  "description": "Episode 1 of The Cat at Work: an expressive classic cartoon short following Barnaby the office cat through a heroic workday—proud punch-in, frantic typing smears, a slow-motion coffee mug rescue, a red laser dot ambush, and an executive keyboard nap.",
+  "seriesId": "the-cat-at-work",
+  "episodeNumber": 1,
+  "styleId": "rubber-hose",
+  "styleName": "1930s Rubber Hose Cartoon",
+  "rendererId": "canvas2d",
+  "duration": 36,
+  "width": 1080,
+  "height": 1080,
+  "aspectRatio": "1:1",
+  "fps": 30,
+  "thumbnailTime": 14.5,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "punch-in",
+      "title": "09:00 · Ready for Business",
+      "start": 0,
+      "end": 8,
+      "summary": "Barnaby adjusts his polka-dot necktie, bounces proudly at his desk, and cracks his paws."
+    },
+    {
+      "id": "inbox-frenzy",
+      "title": "11:15 · Inbox Frenzy",
+      "start": 8,
+      "end": 17,
+      "summary": "Rubber-hose arms blur into smear frames as urgent memo sheets rocket out of the desk."
+    },
+    {
+      "id": "laser-and-mug",
+      "title": "14:40 · The Red Dot & Mug Crisis",
+      "start": 17,
+      "end": 27,
+      "summary": "A mysterious red laser dot lures a paw swipe, tipping the coffee mug before a dramatic catch."
+    },
+    {
+      "id": "executive-nap",
+      "title": "17:00 · Executive Nap",
+      "start": 27,
+      "end": 36,
+      "summary": "Mission accomplished—Barnaby curls blissfully atop the warm keyboard as Zzz bubbles float skyward."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Jaunty pizzicato bassline, rapid typewriter clacks, cartoon slide-whistle mug wobble, and gentle purr."
+  },
+  "assets": [
+    {
+      "path": "procedural://vintage-cel-grain",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural classic cartoon animation and Web Audio synthesis",
+    "attribution": "Cinema Studio Original Production"
+  }
+}

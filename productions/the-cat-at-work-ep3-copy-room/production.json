@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-cat-at-work-ep3-copy-room",
+  "code": "CIN-08",
+  "title": "The Cat at Work: Copy Room Chaos",
+  "subtitle": "Episode 03 · 999 Copies",
+  "description": "Episode 3 of The Cat at Work: Barnaby enters the retro copy room to print one neat memo, accidentally bumps the counter dial to 999 with his tail, survives a hilarious paw-print paper avalanche, and claims ultimate cat victory inside the empty cardboard A4 box.",
+  "seriesId": "the-cat-at-work",
+  "episodeNumber": 3,
+  "styleId": "rubber-hose",
+  "styleName": "1930s Rubber Hose Cartoon",
+  "rendererId": "canvas2d",
+  "duration": 36,
+  "width": 1080,
+  "height": 1080,
+  "aspectRatio": "1:1",
+  "fps": 30,
+  "thumbnailTime": 14.2,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "one-simple-copy",
+      "title": "13:30 · One Simple Copy",
+      "start": 0,
+      "end": 8,
+      "summary": "Barnaby places a single memo onto the vintage photocopier glass and cheerfully presses the big red START button."
+    },
+    {
+      "id": "runaway-999",
+      "title": "13:32 · Dial Stuck on 999",
+      "start": 8,
+      "end": 17,
+      "summary": "A playful tail flick spins the counter to 999 as the copier puffs like a locomotive and blasts paw-print copies everywhere."
+    },
+    {
+      "id": "lever-rescue",
+      "title": "13:35 · The Great Paper Avalanche",
+      "start": 17,
+      "end": 26.5,
+      "summary": "Paper piles climb waist-high until Barnaby stretches across the room and yanks the emergency STOP lever amid steam puffs."
+    },
+    {
+      "id": "cardboard-victory",
+      "title": "13:45 · Box Fort Executive",
+      "start": 26.5,
+      "end": 36,
+      "summary": "Ignoring the freshly stacked memos, Barnaby hops straight into the empty A4 Paper shipping box and purrs in triumph."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Jaunty swing bassline, photocopier scan-bar sweeps, rapid paper-feed clatter, comedic alarm pips, steam-release hiss, and cozy finale chord."
+  },
+  "assets": [
+    {
+      "path": "procedural://vintage-cel-grain",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural classic cartoon animation and Web Audio synthesis",
+    "attribution": "Cinema Studio Original Production"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "publishTitle": "Inside the Human Mind — Double Exposure Psychology Film",
+  "shortDescription": "Perception, memory, imagination, and clarity visualized inside a double-exposure human silhouette.",
+  "longDescription": "Inside the Human Mind combines editorial documentary typography with real-time offscreen double-exposure compositing. Four chapters reveal how raw sensory input becomes layered memory, fires across imaginative neural constellations, and settles into quiet focus.",
+  "tags": ["psychology", "double exposure", "neuroscience", "explainer", "cinema studio", "editorial"],
+  "category": "Education",
+  "language": "en",
+  "chapters": [
+    { "time": "00:00", "title": "01 · Perception" },
+    { "time": "00:11", "title": "02 · Memory" },
+    { "time": "00:22", "title": "03 · Imagination" },
+    { "time": "00:35", "title": "04 · Clarity" }
+  ]
+}

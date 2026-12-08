@@ -1,0 +1,3506 @@
+{
+  "schemaVersion": "1.0.0",
+  "upstreamRepository": "https://github.com/lemomo-ai/lemo-opuscar",
+  "upstreamCommitSha": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "upstreamCommitDate": "2026-11-26",
+  "totalStyles": 99,
+  "implementedCount": 15,
+  "catalogedOnlyCount": 83,
+  "restrictedCount": 1,
+  "styles": [
+    {
+      "id": "caption-news",
+      "number": 1,
+      "name": "Caption News",
+      "originalNameZh": "字幕新闻",
+      "category": "Edit & Documentary",
+      "description": "America lost 1.3 million bee colonies, yet the count rose 6 %: a news short that works with the sound off.",
+      "uses": [
+        "Social news",
+        "Report explainers",
+        "Data shorts"
+      ],
+      "exampleFilmTitle": "The Bee Ledger",
+      "duration": 59.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/caption-news/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/caption-news",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "newsreel",
+      "number": 2,
+      "name": "1920s Newsreel",
+      "originalNameZh": "1920s 新闻影片",
+      "category": "Edit & Documentary",
+      "description": "1926: the papers say the Charleston will ruin America's knees; at Ford's own picnic the kids dance it anyway.",
+      "uses": [
+        "History stories",
+        "Fads & eras",
+        "Anniversaries"
+      ],
+      "exampleFilmTitle": "Knock-Knee Alert",
+      "duration": 54.6,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/newsreel/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/newsreel",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "countdown",
+      "number": 3,
+      "name": "Live Countdown Split-screen",
+      "originalNameZh": "实时倒计时分屏",
+      "category": "Edit & Documentary",
+      "description": "The last minute of the Artemis II launch, uncut: one cell opens to nine, and they merge into one at ignition.",
+      "uses": [
+        "Launches",
+        "Countdowns",
+        "Live events"
+      ],
+      "exampleFilmTitle": "Counting Itself Down",
+      "duration": 59.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/countdown/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/countdown",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "city-symphony",
+      "number": 4,
+      "name": "City Symphony",
+      "originalNameZh": "城市交响曲",
+      "category": "Edit & Documentary",
+      "description": "One day in New York in time-lapse: rivers of light, a grid on the sixteenths, 1899 beside today.",
+      "uses": [
+        "City films",
+        "Music montages",
+        "Openers"
+      ],
+      "exampleFilmTitle": "One Day in New York",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser Port of MIT Python Engine)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "DOM / CSS Transforms",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/city-symphony/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/city-symphony",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "visual-investigation",
+      "number": 5,
+      "name": "Visual Investigation",
+      "originalNameZh": "视觉调查",
+      "category": "Edit & Documentary",
+      "description": "Newsreel, photos, testimony and the 1937 inquiry on one clock: five sources point to the same spot.",
+      "uses": [
+        "Reconstructions",
+        "Fact-checks",
+        "Incident reports"
+      ],
+      "exampleFilmTitle": "The Hindenburg: Four Minutes, 32 Seconds",
+      "duration": 60,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/visual-investigation/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/visual-investigation",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "kino-montage",
+      "number": 6,
+      "name": "Constructivist Montage",
+      "originalNameZh": "构成主义蒙太奇",
+      "category": "Edit & Documentary",
+      "description": "The Empire State's 1931 brochure credits its builders; the site film and Hine's photos answer: 2,500 a day.",
+      "uses": [
+        "Industry histories",
+        "Milestones",
+        "Collective effort"
+      ],
+      "exampleFilmTitle": "410 Days",
+      "duration": 60,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/kino-montage/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/kino-montage",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "telestrator",
+      "number": 7,
+      "name": "Sports Telestrator",
+      "originalNameZh": "体育战术板",
+      "category": "Edit & Documentary",
+      "description": "Down 3–0 at half-time, Fenerbahçe scored three in 12 minutes: freeze, draw, split screen, shot map.",
+      "uses": [
+        "Sports analysis",
+        "Match recaps",
+        "Coaching"
+      ],
+      "exampleFilmTitle": "Freeze Frame",
+      "duration": 54.4,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/telestrator/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/telestrator",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "news-package",
+      "number": 8,
+      "name": "Broadcast News Package",
+      "originalNameZh": "电视新闻包装",
+      "category": "Edit & Documentary",
+      "description": "Four AI stories from one week in a full on-air package: rundown, headline strap, price board, spec card.",
+      "uses": [
+        "News round-ups",
+        "Bulletins",
+        "Market updates"
+      ],
+      "exampleFilmTitle": "The Week in AI",
+      "duration": 53.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/news-package/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/news-package",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "crayon-book",
+      "number": 9,
+      "name": "Crayon Picture Book",
+      "originalNameZh": "蜡笔儿童绘本",
+      "category": "Painting & Illustration",
+      "description": "The moon can't sleep, so a little girl climbs onto the roof to sing it a lullaby.",
+      "uses": [
+        "Picture books",
+        "Bedtime stories",
+        "Kids' learning"
+      ],
+      "exampleFilmTitle": "The Moon Can't Sleep",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/crayon-book/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/crayon-book",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "watercolor",
+      "number": 10,
+      "name": "Watercolor Brush",
+      "originalNameZh": "水彩笔刷",
+      "category": "Painting & Illustration",
+      "description": "Follow the rain from Australia's red desert heart to its green coast in one unbroken painted walk.",
+      "uses": [
+        "Nature documentary",
+        "Travel",
+        "Science explainers"
+      ],
+      "exampleFilmTitle": "Follow the Rain",
+      "duration": 113.6,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/watercolor/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/watercolor",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "impasto",
+      "number": 11,
+      "name": "Impasto Oil Painting",
+      "originalNameZh": "油画厚涂",
+      "category": "Painting & Illustration",
+      "description": "In a grey, rainy square one red umbrella opens, and a waltz paints the whole plaza in colour.",
+      "uses": [
+        "Music videos",
+        "Art & culture",
+        "Emotional ads"
+      ],
+      "exampleFilmTitle": "The Colour of Rain",
+      "duration": 39.7,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "DOM / CSS Transforms",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/impasto/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/impasto",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "urban-sketch",
+      "number": 12,
+      "name": "Urban Sketch · Pen & Wash",
+      "originalNameZh": "钢笔淡彩",
+      "category": "Painting & Illustration",
+      "description": "A park that is only a pen sketch; wherever the wind carries her straw hat, colour follows.",
+      "uses": [
+        "City & travel",
+        "Architecture",
+        "Lifestyle brands"
+      ],
+      "exampleFilmTitle": "Where the Wind Went",
+      "duration": 33.4,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/urban-sketch/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/urban-sketch",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "colored-pencil",
+      "number": 13,
+      "name": "Colored-Pencil Science Illustration",
+      "originalNameZh": "彩铅科普插画",
+      "category": "Painting & Illustration",
+      "description": "Do trees feed each other? A pencil drawing sinks below the grass, follows one grain of sugar along a fungal thread to the next tree, and pulls back over a whole wood joined underground.",
+      "uses": [
+        "Natural-science cutaways",
+        "Picture-book explainers",
+        "Hidden structures and processes"
+      ],
+      "exampleFilmTitle": "The Other Half",
+      "duration": 50.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/colored-pencil/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/colored-pencil",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "one-line",
+      "number": 14,
+      "name": "One-line Drawing",
+      "originalNameZh": "一笔画",
+      "category": "Sketch & Board",
+      "description": "One unbroken line draws a whole life, then the pen passes to a child.",
+      "uses": [
+        "Brand stories",
+        "Life milestones",
+        "Minimal ads"
+      ],
+      "exampleFilmTitle": "The Line That Never Lifted",
+      "duration": 47.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/one-line/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/one-line",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "whiteboard",
+      "number": 15,
+      "name": "Whiteboard Explainer",
+      "originalNameZh": "白板讲解",
+      "category": "Sketch & Board",
+      "description": "How your phone knows where you are: GPS, atomic clocks, and the 38 microseconds relativity adds every day.",
+      "uses": [
+        "Explainers",
+        "Online courses",
+        "Science"
+      ],
+      "exampleFilmTitle": "Einstein in Your Pocket",
+      "duration": 111,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/whiteboard/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/whiteboard",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "chalkboard",
+      "number": 16,
+      "name": "Chalkboard",
+      "originalNameZh": "黑板粉笔",
+      "category": "Sketch & Board",
+      "description": "Chalk writes a popular claim about two characters, wipes it, and traces 射 back three thousand years.",
+      "uses": [
+        "Word origins",
+        "Myth-busting",
+        "Lessons"
+      ],
+      "exampleFilmTitle": "The Story of Chinese Characters",
+      "duration": 49.3,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "DOM / CSS Transforms",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/chalkboard/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/chalkboard",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "sketchnote",
+      "number": 17,
+      "name": "Sketchnote",
+      "originalNameZh": "视觉笔记",
+      "category": "Sketch & Board",
+      "description": "One bee makes 1/12 of a teaspoon of honey in her life; the pen follows one yellow drop from flower to jar until the whole page is a poster.",
+      "uses": [
+        "Lecture notes",
+        "Science explainers",
+        "One-page summaries"
+      ],
+      "exampleFilmTitle": "How Bees Make Honey",
+      "duration": 51,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/sketchnote/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/sketchnote",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "stick-explainer",
+      "number": 18,
+      "name": "Stick-figure Explainer",
+      "originalNameZh": "火柴人讲解",
+      "category": "Sketch & Board",
+      "description": "A chain of hands from you to a stranger: tested with letters in 1967, explained by rings that outgrow the Earth, closed around the globe.",
+      "uses": [
+        "Science explainers",
+        "Networks & social ideas",
+        "Data comparisons"
+      ],
+      "exampleFilmTitle": "Six Hands Away",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/stick-explainer.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stick-explainer",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "ipad-sketch",
+      "number": 19,
+      "name": "Tablet Sketch Explainer",
+      "originalNameZh": "平板速写讲解",
+      "category": "Sketch & Board",
+      "description": "The coffee in your cup turns into a red cherry, then walks back to the cup: ripening, drying, roasting and grinding, one colour change at a time on a single pencil page.",
+      "uses": [
+        "Food & drink explainers",
+        "Craft and how-to",
+        "Lifestyle science"
+      ],
+      "exampleFilmTitle": "From Cherry to Cup",
+      "duration": 51,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ipad-sketch/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ipad-sketch",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "marker-paper",
+      "number": 20,
+      "name": "Marker on Paper",
+      "originalNameZh": "马克笔白纸速写",
+      "category": "Sketch & Board",
+      "description": "A felt-tip marker works out how far the horizon is from a beach, then shows that climbing a hundred times higher only lets you see ten times farther.",
+      "uses": [
+        "Worked problems",
+        "Science explainers",
+        "Lessons"
+      ],
+      "exampleFilmTitle": "How Far Can You See?",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/marker-paper/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/marker-paper",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "ink-wash",
+      "number": 21,
+      "name": "Chinese Ink Wash",
+      "originalNameZh": "中国水墨",
+      "category": "Traditional Crafts",
+      "description": "A swordsman crosses the river on the water and splits the current with a single stroke.",
+      "uses": [
+        "Wuxia",
+        "Cultural brands",
+        "Poetry"
+      ],
+      "exampleFilmTitle": "The Swordsman and the River",
+      "duration": 48,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ink-wash/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ink-wash",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "shadow-puppet",
+      "number": 22,
+      "name": "Shadow Puppetry",
+      "originalNameZh": "皮影戏",
+      "category": "Traditional Crafts",
+      "description": "Ten suns scorch the earth until the archer Hou Yi draws his bow, told with leather puppets on a lit screen.",
+      "uses": [
+        "Myths & folklore",
+        "Heritage",
+        "Festivals"
+      ],
+      "exampleFilmTitle": "Hou Yi Shoots the Suns",
+      "duration": 54.4,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/shadow-puppet/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/shadow-puppet",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "ukiyoe",
+      "number": 23,
+      "name": "Ukiyo-e",
+      "originalNameZh": "浮世绘",
+      "category": "Traditional Crafts",
+      "description": "A traveller walks toward a distant mountain; every shot is a woodblock print, a great wave at the climax, the mountain and the whole scroll at the end.",
+      "uses": [
+        "Travel",
+        "Japanese culture",
+        "Poetry"
+      ],
+      "exampleFilmTitle": "Toward the Mountain",
+      "duration": 44,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ukiyoe/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ukiyoe",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "papercut-red",
+      "number": 24,
+      "name": "Red Paper-cut",
+      "originalNameZh": "红色窗花剪纸",
+      "category": "Traditional Crafts",
+      "description": "On New Year's Eve the beast Nian comes to town, and one girl's giant paper-cut lights up the village to scare it off.",
+      "uses": [
+        "Lunar New Year",
+        "Festive greetings",
+        "Folk tales"
+      ],
+      "exampleFilmTitle": "Nian Comes to Town",
+      "duration": 49,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/papercut-red/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/papercut-red",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "paper-lantern",
+      "number": 25,
+      "name": "Paper-cut Lightbox",
+      "originalNameZh": "纸雕灯影",
+      "category": "Traditional Crafts",
+      "description": "An old night train makes its last run, from a snowy mountain halt through a long tunnel to the sea, its lit windows going out one by one at the end of the line.",
+      "uses": [
+        "Journeys and travel",
+        "Farewells and anniversaries",
+        "Places and their stories"
+      ],
+      "exampleFilmTitle": "The Last Night Train",
+      "duration": 51,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/paper-lantern/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/paper-lantern",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "stained-glass",
+      "number": 26,
+      "name": "Stained Glass",
+      "originalNameZh": "彩色玻璃窗",
+      "category": "Traditional Crafts",
+      "description": "Sunlight crosses a cathedral window from dawn to dusk, waking each pane of a knight-and-dragon tale.",
+      "uses": [
+        "Legends",
+        "Heritage",
+        "Holiday stories"
+      ],
+      "exampleFilmTitle": "The Dragon of the East Window",
+      "duration": 56.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stained-glass/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stained-glass",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "gilded-illumination",
+      "number": 27,
+      "name": "Gilded Illumination",
+      "originalNameZh": "金箔彩绘",
+      "category": "Traditional Crafts",
+      "description": "In a painted world where only gold shines, the sun goes out; a girl carries the last lamp up the mountain and gives it its light back.",
+      "uses": [
+        "Fables and picture-book stories",
+        "Holiday and festival shorts",
+        "Brand and origin stories"
+      ],
+      "exampleFilmTitle": "Borrowed Light",
+      "duration": 46.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/gilded-illumination/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/gilded-illumination",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "risograph",
+      "number": 28,
+      "name": "Risograph Print",
+      "originalNameZh": "孔版印刷",
+      "category": "Print & Printmaking",
+      "description": "A Sunday-morning bike ride through the city — bakery, park, riverside — each stop adding an ink until three misregistered plates overprint.",
+      "uses": [
+        "Indie brands",
+        "Zines",
+        "Lifestyle"
+      ],
+      "exampleFilmTitle": "Sunday Ride",
+      "duration": 40,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/risograph.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/risograph",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "halftone-dossier",
+      "number": 29,
+      "name": "Halftone Dossier",
+      "originalNameZh": "网点档案",
+      "category": "Print & Printmaking",
+      "description": "A chubby orange cat stands trial for testing gravity and 4 a.m. parkour, and walks free.",
+      "uses": [
+        "Humour",
+        "Pet content",
+        "Social shorts"
+      ],
+      "exampleFilmTitle": "Case File: Chubby",
+      "duration": 30,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/halftone-dossier.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/halftone-dossier",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "woodcut",
+      "number": 30,
+      "name": "Woodcut Print",
+      "originalNameZh": "木刻版画",
+      "category": "Print & Printmaking",
+      "description": "A village spends a whole winter casting one bell; the first time it rings, the snow stops.",
+      "uses": [
+        "Folk tales",
+        "Craft brands",
+        "Book trailers"
+      ],
+      "exampleFilmTitle": "The Bell Founder",
+      "duration": 58.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/woodcut/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/woodcut",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "engraving",
+      "number": 31,
+      "name": "Copperplate Engraving",
+      "originalNameZh": "铜版画",
+      "category": "Print & Printmaking",
+      "description": "A natural-history plate engraves itself: the burin cuts the copper, the bee builds up line by line, and a watercolour wash brings it to life.",
+      "uses": [
+        "Museum labels",
+        "Science explainers",
+        "Brand heritage"
+      ],
+      "exampleFilmTitle": "The Honeybee, Plate VII",
+      "duration": 40,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/engraving/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/engraving",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "silkscreen-poster",
+      "number": 32,
+      "name": "Silkscreen Travel Poster",
+      "originalNameZh": "丝印旅行海报",
+      "category": "Print & Printmaking",
+      "description": "A traveller crosses the world one full-bleed screen print at a time, a ticket stub counting the distance from home, until the far side turns into the way back.",
+      "uses": [
+        "Destination guides",
+        "Tourism",
+        "Event posters"
+      ],
+      "exampleFilmTitle": "The Long Way Home",
+      "duration": 50,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silkscreen-poster/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silkscreen-poster",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "printed-long-take",
+      "number": 33,
+      "name": "Scratchboard Long Take",
+      "originalNameZh": "刮版画长镜头",
+      "category": "Print & Printmaking",
+      "description": "Red-crowned cranes in a Hokkaido valley, one scratchboard take, counted back from 33 to 1,927.",
+      "uses": [
+        "Journeys",
+        "Wildlife",
+        "Landscapes"
+      ],
+      "exampleFilmTitle": "Thirty-Three Cranes",
+      "duration": 60,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/printed-long-take/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/printed-long-take",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "pop-art",
+      "number": 34,
+      "name": "Pop Art",
+      "originalNameZh": "波普艺术",
+      "category": "Print & Printmaking",
+      "description": "Almost every banana in the shops is one plant, copied: a wall of identical prints, an old banana eaten black by dots, and a wave of colour that turns into many bananas.",
+      "uses": [
+        "Everyday-object explainers",
+        "Brand and product posters",
+        "Small data stories"
+      ],
+      "exampleFilmTitle": "The Same Banana",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/pop-art.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pop-art",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "vintage-collage",
+      "number": 35,
+      "name": "Vintage Engraving Collage",
+      "originalNameZh": "复古版画拼贴",
+      "category": "Print & Printmaking",
+      "description": "A 1918 airmail sheet printed with its plane upside down: bought for $24, cut up and scattered, and number 66 is still missing.",
+      "uses": [
+        "The history of an object",
+        "Magazine-style explainers on ideas and society",
+        "Archive and collecting stories"
+      ],
+      "exampleFilmTitle": "The Inverted Jenny",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "style-development",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/vintage-collage/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/vintage-collage",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "swiss-motion",
+      "number": 36,
+      "name": "Swiss Motion Graphics",
+      "originalNameZh": "瑞士动态排版",
+      "category": "Graphic & Type",
+      "description": "A concert poster lays itself out by five Swiss design rules; the fifth is to break just one.",
+      "uses": [
+        "Brand identity",
+        "Events",
+        "Design education"
+      ],
+      "exampleFilmTitle": "Five Rules for a Poster",
+      "duration": 44,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/swiss-motion.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/swiss-motion",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "spy-titles",
+      "number": 37,
+      "name": "60s Spy Title Sequence",
+      "originalNameZh": "60s 间谍片头",
+      "category": "Graphic & Type",
+      "description": "Opening titles for an imaginary 1964 spy film: a chase for a stolen key until the shapes lock into the title.",
+      "uses": [
+        "Title sequences",
+        "Event openers",
+        "Trailers"
+      ],
+      "exampleFilmTitle": "The Velvet Cipher",
+      "duration": 44.1,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spy-titles/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spy-titles",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "art-deco",
+      "number": 38,
+      "name": "Art Deco",
+      "originalNameZh": "装饰艺术",
+      "category": "Graphic & Type",
+      "description": "A grand hotel, 1930: a bellboy races lifts and revolving doors to deliver one letter before midnight.",
+      "uses": [
+        "Luxury & hospitality",
+        "Galas",
+        "Invitations"
+      ],
+      "exampleFilmTitle": "Midnight at the Starlight Hotel",
+      "duration": 58.4,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/art-deco/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/art-deco",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "pictogram-motion",
+      "number": 39,
+      "name": "Pictogram Motion",
+      "originalNameZh": "象形运动图形",
+      "category": "Graphic & Type",
+      "description": "A yellow umbrella left on a bus waits out a sunny day on the lost-property shelf, then opens with 312 others when the storm comes back: objects, vehicles, weather and signs as beat-locked geometric pictograms.",
+      "uses": [
+        "Public services and city stories",
+        "Brand and event identity films",
+        "Explainers told through signs and objects"
+      ],
+      "exampleFilmTitle": "Left Behind",
+      "duration": 50,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pictogram-motion/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pictogram-motion",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "bauhaus-shapes",
+      "number": 40,
+      "name": "Bauhaus Shapes",
+      "originalNameZh": "包豪斯几何",
+      "category": "Graphic & Type",
+      "description": "One dot doubles every ten years: 128 after seventy, 6.02 without compounding, and the last ten years are worth all the rest.",
+      "uses": [
+        "Finance and economics explainers",
+        "Mechanisms and principles",
+        "Titles and chapter cards"
+      ],
+      "exampleFilmTitle": "COMPOUND",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/bauhaus-shapes.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/bauhaus-shapes",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "flat-space-explainer",
+      "number": 41,
+      "name": "Scale Zoom Explainer",
+      "originalNameZh": "扁平尺度漫游",
+      "category": "Graphic & Type",
+      "description": "A little probe whose eye is a zoom lens fires a dotted sight line at each next stop and takes us from the Milky Way down to a virus.",
+      "uses": [
+        "Science explainers",
+        "Scale and size",
+        "Classroom"
+      ],
+      "exampleFilmTitle": "The Long Way Down",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Procedural SVG Vector Animation (Browser-Adapted)",
+      "rendererId": "svg",
+      "technicalRequirements": [
+        "SVG DOM",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/flat-space-explainer.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/flat-space-explainer",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "text-flash-cuts",
+      "number": 42,
+      "name": "Text Flash Cuts",
+      "originalNameZh": "文字闪切",
+      "category": "Graphic & Type",
+      "description": "A letter, a phone call, a wall of windows, thirteen steps: the girl who told him not to look back is always one step closer, until she turns her head.",
+      "uses": [
+        "Suspense & drama trailers",
+        "Title sequences",
+        "Manifesto films"
+      ],
+      "exampleFilmTitle": "Behind You",
+      "duration": 46.2,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/text-flash-cuts/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/text-flash-cuts",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "silhouette-rhythm",
+      "number": 43,
+      "name": "Silhouette Rhythm",
+      "originalNameZh": "剪影律动",
+      "category": "Graphic & Type",
+      "description": "A flock of flamingos moves on every beat, and one young bird is always half a beat late; the ripples the others left on the water teach it the beat.",
+      "uses": [
+        "Music videos",
+        "Sports and team films",
+        "Nature and festival openers"
+      ],
+      "exampleFilmTitle": "Half a Beat",
+      "duration": 49,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/silhouette-rhythm.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silhouette-rhythm",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "blueprint",
+      "number": 44,
+      "name": "Blueprint",
+      "originalNameZh": "工程蓝图",
+      "category": "Line Diagrams",
+      "description": "An inventor's blueprint draws, explodes and assembles a cloud-catching machine, and its revision cloud starts to rain.",
+      "uses": [
+        "Engineering",
+        "Hardware launches",
+        "Tech explainers"
+      ],
+      "exampleFilmTitle": "Patent Pending: The Cloud Catcher",
+      "duration": 46.7,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/blueprint/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/blueprint",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "iso-infographic",
+      "number": 45,
+      "name": "Isometric Infographic",
+      "originalNameZh": "等距信息图",
+      "category": "Line Diagrams",
+      "description": "A coffee's journey from the plantation to your hands, across one isometric world.",
+      "uses": [
+        "Process explainers",
+        "Supply chains",
+        "Annual reports"
+      ],
+      "exampleFilmTitle": "From Bean to Cup",
+      "duration": 58.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/iso-infographic/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/iso-infographic",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "teardown",
+      "number": 46,
+      "name": "Exploded Teardown",
+      "originalNameZh": "产品拆解",
+      "category": "Line Diagrams",
+      "description": "Half an open-source keyboard comes apart in one orbit, down to the chip, then closes with its real dimensions.",
+      "uses": [
+        "Hardware launches",
+        "Product pages",
+        "Spec explainers"
+      ],
+      "exampleFilmTitle": "21 Keys, Opened",
+      "duration": 38.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/teardown/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/teardown",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "hardcore-info",
+      "number": 47,
+      "name": "Line-Art Cutaway",
+      "originalNameZh": "线稿剖面图解",
+      "category": "Line Diagrams",
+      "description": "A phone loses signal when held by the corner; taken apart, its metal frame turns out to be the antenna, cut into pieces your hand can bridge.",
+      "uses": [
+        "Hardware explainers",
+        "Product engineering",
+        "Science education"
+      ],
+      "exampleFilmTitle": "Where Is Your Phone's Antenna?",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hardcore-info/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hardcore-info",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "precise-mechanism",
+      "number": 48,
+      "name": "Color-Coded Mechanism",
+      "originalNameZh": "分色机械图解",
+      "category": "Line Diagrams",
+      "description": "A watch with no battery is cut open: its three systems are dyed one by one, the train races when the escapement is pulled out, and one slowed tick lets it all out again.",
+      "uses": [
+        "How machines work",
+        "Product and engineering explainers",
+        "Science teaching"
+      ],
+      "exampleFilmTitle": "Three Systems Keep the Time",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/precise-mechanism/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/precise-mechanism",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "instruction-manual",
+      "number": 49,
+      "name": "Instruction Manual Art",
+      "originalNameZh": "说明书插画",
+      "category": "Line Diagrams",
+      "description": "Two first-timers build a crib from a flat-pack manual, ten steps on one 45° page; step ten was never in the manual.",
+      "uses": [
+        "Assembly and set-up guides",
+        "Safety instructions",
+        "Product onboarding"
+      ],
+      "exampleFilmTitle": "Step Ten",
+      "duration": 50.6,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/instruction-manual/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/instruction-manual",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "pen-plotter",
+      "number": 50,
+      "name": "Pen Plotter",
+      "originalNameZh": "笔式绘图仪",
+      "category": "Line Diagrams",
+      "description": "At night under a desk lamp, a pen plotter draws Mount Qomolangma from real elevation data with four pens, and writes its height last.",
+      "uses": [
+        "Maps and terrain",
+        "Measurements and records",
+        "Generative and data drawings"
+      ],
+      "exampleFilmTitle": "8848.86",
+      "duration": 49.9,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pen-plotter/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pen-plotter",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "assembly-line-diagram",
+      "number": 51,
+      "name": "Assembly-Line Diagram",
+      "originalNameZh": "流水线图解",
+      "category": "Line Diagrams",
+      "description": "A body cut open as a factory that runs backwards: a 12:30 sandwich is taken apart station by station, and six hours later it runs for the bus.",
+      "uses": [
+        "How a process works",
+        "Biology and medicine",
+        "Supply chains and pipelines"
+      ],
+      "exampleFilmTitle": "The Disassembly Line",
+      "duration": 54.9,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/assembly-line-diagram/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/assembly-line-diagram",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "rubber-hose",
+      "number": 52,
+      "name": "1930s Rubber Hose Cartoon",
+      "originalNameZh": "1930s 橡皮管卡通",
+      "category": "Cartoons",
+      "description": "A coffee cup chases a runaway sugar cube around the kitchen, 1930s-cartoon style.",
+      "uses": [
+        "Food & drink",
+        "Retro ads",
+        "Kids"
+      ],
+      "exampleFilmTitle": "Coffee Cup Chase",
+      "duration": 50,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/rubber-hose/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/rubber-hose",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "cel-anime-80s",
+      "number": 53,
+      "name": "80s Cel Anime",
+      "originalNameZh": "80 年代赛璐璐动画",
+      "category": "Cartoons",
+      "description": "A courier girl rides through a rain-soaked neon city to deliver a tape before the dawn launch.",
+      "uses": [
+        "Music videos",
+        "Game trailers",
+        "Nostalgia"
+      ],
+      "exampleFilmTitle": "City Lights, 1987",
+      "duration": 59,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/cel-anime-80s/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/cel-anime-80s",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "scifi-toon",
+      "number": 54,
+      "name": "Sci-Fi Sitcom Toon",
+      "originalNameZh": "科幻情景喜剧卡通",
+      "category": "Cartoons",
+      "description": "A jaded genius opens a portal just to buy coffee and tumbles through ever-stranger universes.",
+      "uses": [
+        "Comedy",
+        "Tech brands",
+        "Social shorts"
+      ],
+      "exampleFilmTitle": "Coffee Run",
+      "duration": 57.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/scifi-toon/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/scifi-toon",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "midcentury-toon",
+      "number": 55,
+      "name": "Mid-century Cartoon",
+      "originalNameZh": "50s 扁平卡通",
+      "category": "Cartoons",
+      "description": "A robot vacuum set up in three steps, told like a 1950s classroom film.",
+      "uses": [
+        "Set-up guides",
+        "Help centres",
+        "How-to"
+      ],
+      "exampleFilmTitle": "Meet Pip",
+      "duration": 40,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/midcentury-toon/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/midcentury-toon",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "comic-history",
+      "number": 56,
+      "name": "Comic History Cartoon",
+      "originalNameZh": "搞笑历史卡通",
+      "category": "Cartoons",
+      "description": "Alsace-Lorraine changed hands four times between 1871 and 1945: each time someone tore off the paper and pasted a new piece, and the woman living on it never moved.",
+      "uses": [
+        "Territorial changes in history",
+        "Light explainers on geopolitics",
+        "Market share and turf-war stories"
+      ],
+      "exampleFilmTitle": "One Piece of Paper",
+      "duration": 51,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/comic-history/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/comic-history",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "manga-panels",
+      "number": 57,
+      "name": "Manga Panels",
+      "originalNameZh": "黑白漫画分格",
+      "category": "Cartoons",
+      "description": "A street photographer chases a running light to the moment the pigeons rise; her pocket camera splits that second into thirty panels.",
+      "uses": [
+        "Music videos",
+        "Product launches",
+        "Anime openings"
+      ],
+      "exampleFilmTitle": "KOMA ONE: Thirty Frames a Second",
+      "duration": 48,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/manga-panels/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/manga-panels",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "pixel-rpg",
+      "number": 58,
+      "name": "16-bit Pixel RPG",
+      "originalNameZh": "16-bit 像素 RPG",
+      "category": "Games",
+      "description": "At the final boss door a hero saves the game, and the save screen replays the whole journey.",
+      "uses": [
+        "Game trailers",
+        "Recaps",
+        "Nostalgia"
+      ],
+      "exampleFilmTitle": "The Last Save Point",
+      "duration": 54.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pixel-rpg/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pixel-rpg",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "hd-2d",
+      "number": 59,
+      "name": "2.5D Pixel Art",
+      "originalNameZh": "2.5D 像素",
+      "category": "Games",
+      "description": "The lighthouse goes dark; a girl carries the last flame through a night forest and up the storm cliffs.",
+      "uses": [
+        "Game trailers",
+        "Fantasy",
+        "Story films"
+      ],
+      "exampleFilmTitle": "The Lampbearer",
+      "duration": 76.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hd-2d/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hd-2d",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "microgame",
+      "number": 60,
+      "name": "Microgame Frenzy",
+      "originalNameZh": "微游戏快闪",
+      "category": "Games",
+      "description": "A clumsy cadet survives a five-second boot camp, faster and faster, until the boss: landing home.",
+      "uses": [
+        "Game trailers",
+        "Onboarding",
+        "Social shorts"
+      ],
+      "exampleFilmTitle": "Five-Second Astronaut",
+      "duration": 59.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/microgame/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/microgame",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "game-show",
+      "number": 61,
+      "name": "Rhythm Game Show",
+      "originalNameZh": "节奏综艺",
+      "category": "Games",
+      "description": "The history of AI as a rhythm game: models take the stage on the beat, and a report card closes the show.",
+      "uses": [
+        "Tech timelines",
+        "Year in review",
+        "Variety shows"
+      ],
+      "exampleFilmTitle": "Rhythm of AI, 1997 → 2026",
+      "duration": 148.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "animation",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/game-show/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/game-show",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "ascii-crt",
+      "number": 62,
+      "name": "CRT ASCII Terminal",
+      "originalNameZh": "CRT 字符终端",
+      "category": "Film & Tape",
+      "description": "A moon-base AI wakes after forty years to a signal from Earth, and replies by drawing “home” in characters.",
+      "uses": [
+        "Developer tools",
+        "Sci-fi",
+        "Tech brands"
+      ],
+      "exampleFilmTitle": "Tranquility.log",
+      "duration": 59.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/ascii-crt.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ascii-crt",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "silent-film",
+      "number": 63,
+      "name": "1920s Silent Film",
+      "originalNameZh": "1920s 默片",
+      "category": "Film & Tape",
+      "description": "A baker's boy chases a runaway loaf downhill, then breaks it in half for a hungry girl.",
+      "uses": [
+        "Comedy",
+        "Retro brands",
+        "Silent storytelling"
+      ],
+      "exampleFilmTitle": "The Runaway Loaf",
+      "duration": 54.2,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silent-film/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silent-film",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "backrooms",
+      "number": 64,
+      "name": "Liminal Found Footage",
+      "originalNameZh": "后室录像带",
+      "category": "Film & Tape",
+      "description": "A new night-shift hire films their first night in an endless yellow office, following the rules on the wall.",
+      "uses": [
+        "Horror",
+        "Mystery & ARG",
+        "Game teasers"
+      ],
+      "exampleFilmTitle": "Night Shift Orientation",
+      "duration": 59.7,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/backrooms/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/backrooms",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "scratch-film",
+      "number": 65,
+      "name": "Scratch Film",
+      "originalNameZh": "胶片直刻",
+      "category": "Film & Tape",
+      "description": "A finger-long lanternfish climbs half a kilometre in the dark, hides its shadow with its own lights, and turns out to be one of countless animals rising every night.",
+      "uses": [
+        "Things that happen in the dark",
+        "One mark to a whole system",
+        "Small adventures told in light and shadow"
+      ],
+      "exampleFilmTitle": "The Night Climb",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "DOM / CSS Transforms",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/scratch-film/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/scratch-film",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "double-exposure",
+      "number": 66,
+      "name": "Double Exposure",
+      "originalNameZh": "双重曝光",
+      "category": "Film & Tape",
+      "description": "From the mountains to the sea as night falls: a stag, a wolf, an eagle, a salmon and a whale, each carrying its own place inside its silhouette, until the whale's harbour lands on the real shore.",
+      "uses": [
+        "Brand and city films",
+        "Documentary and series openings",
+        "Music video intros"
+      ],
+      "exampleFilmTitle": "Mountains and Seas",
+      "duration": 50.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/double-exposure/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/double-exposure",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "dark-keynote",
+      "number": 67,
+      "name": "Dark Tech Keynote",
+      "originalNameZh": "暗色科技发布",
+      "category": "Screens & Interfaces",
+      "description": "Launch film for Tidy, a fictional app: one buried cursor snaps hundreds of windows back into place.",
+      "uses": [
+        "Product launches",
+        "SaaS",
+        "Keynotes"
+      ],
+      "exampleFilmTitle": "Room to Think",
+      "duration": 42,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dark-keynote/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dark-keynote",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "living-screencast",
+      "number": 68,
+      "name": "Mascot Screencast",
+      "originalNameZh": "像素小人录屏",
+      "category": "Screens & Interfaces",
+      "description": "Clawd hops out of the terminal into the Claude app and acts out plan mode and self-checks in one take.",
+      "uses": [
+        "Product tutorials",
+        "Feature launches",
+        "Onboarding"
+      ],
+      "exampleFilmTitle": "Clawd Moves In",
+      "duration": 59.4,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "SVG Vector Animation",
+      "rendererId": "svg",
+      "technicalRequirements": [
+        "SVG DOM",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "restricted",
+      "browserCompatibility": "Unavailable due to upstream third-party licensing restrictions",
+      "exportCompatibility": "Excluded from reproduction due to upstream licensing restrictions",
+      "poster": null,
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/living-screencast",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "EXCLUDED: Contains Anthropic Clawd character & third-party marks (LicenseRef-Clawd, LicenseRef-ThirdPartyMarks). Referenced only."
+    },
+    {
+      "id": "hologram-hud",
+      "number": 69,
+      "name": "Sci-fi Hologram HUD",
+      "originalNameZh": "科幻全息界面",
+      "category": "Screens & Interfaces",
+      "description": "An e-bike is scanned into a hologram; target boxes lock onto the battery, motor and brakes.",
+      "uses": [
+        "Spec walkthroughs",
+        "Launch videos",
+        "Trade shows"
+      ],
+      "exampleFilmTitle": "Volt · Spec Scan",
+      "duration": 39,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hologram-hud/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hologram-hud",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "desktop-flythrough",
+      "number": 70,
+      "name": "Tabletop App Flythrough",
+      "originalNameZh": "桌面卡片穿梭",
+      "category": "Screens & Interfaces",
+      "description": "A cat photo hops across app cards on a sunlit desk, from one phone to a friend's.",
+      "uses": [
+        "App explainers",
+        "Workflows",
+        "Products"
+      ],
+      "exampleFilmTitle": "Before the Ding",
+      "duration": 60,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/desktop-flythrough/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/desktop-flythrough",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "spreadsheet",
+      "number": 71,
+      "name": "Spreadsheet Film",
+      "originalNameZh": "表格动画",
+      "category": "Screens & Interfaces",
+      "description": "The total says treatment B; unhide the stone-size columns and A wins every group. Simpson's paradox told in one sheet, 1 cell = 1 patient.",
+      "uses": [
+        "Data literacy",
+        "Finance & costs",
+        "Analytics explainers"
+      ],
+      "exampleFilmTitle": "The Hidden Column",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spreadsheet/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spreadsheet",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "one-bit-dither",
+      "number": 72,
+      "name": "1-bit Dither",
+      "originalNameZh": "1-bit 点阵",
+      "category": "Screens & Interfaces",
+      "description": "February 1966: the first close-up of the Moon arrives at an English radio telescope as a newspaper fax, printed one line at a time in two inks, a day early and stretched too tall.",
+      "uses": [
+        "History told through a chain of media",
+        "Printing, scanning and signals",
+        "Night scenes and space"
+      ],
+      "exampleFilmTitle": "The Moon's Fax",
+      "duration": 50,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/one-bit-dither/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/one-bit-dither",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "circuit-board",
+      "number": 73,
+      "name": "Circuit Board",
+      "originalNameZh": "电路板",
+      "category": "Light & Lines",
+      "description": "Rivers become copper traces as current runs 2,080 km from a dam to a phone charger.",
+      "uses": [
+        "Energy",
+        "Supply chains",
+        "Devices"
+      ],
+      "exampleFilmTitle": "Seven Milliseconds",
+      "duration": 60,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "DOM / CSS Transforms",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/circuit-board/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/circuit-board",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "firefly-pointillism",
+      "number": 74,
+      "name": "Firefly Pointillism",
+      "originalNameZh": "萤火光点",
+      "category": "Light & Lines",
+      "description": "A firefly's blink is a question: a girl gets her answer as a deer, loses every light in a storm, and asks the whole dark with the last one.",
+      "uses": [
+        "Picture-book stories",
+        "Many becoming one",
+        "Night and nature lyric"
+      ],
+      "exampleFilmTitle": "Shine Back",
+      "duration": 50.6,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser Port of MIT Python Engine)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "Python 3",
+        "NumPy / Pillow",
+        "FFmpeg (offline only)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (faithful Canvas 2D port of MIT Python source)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/firefly-pointillism.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/firefly-pointillism",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "flow-field",
+      "number": 75,
+      "name": "Flow-field Wind Lines",
+      "originalNameZh": "流场风线",
+      "category": "Light & Lines",
+      "description": "Thousands of ink wind lines, computed from the best track, draw Super Typhoon Yagi: the eye opening over the South China Sea, the landfall on Hainan, the spiral coming apart in Vietnam, and a whole week folded into one last line.",
+      "uses": [
+        "Storms, monsoons and other weather",
+        "Ocean currents and river floods",
+        "Any flow measured against a threshold"
+      ],
+      "exampleFilmTitle": "Typhoon Yagi over Qiongzhou",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/flow-field/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/flow-field",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster); NOAA/CMA IBTrACS data cited per WMO Res. 40"
+    },
+    {
+      "id": "oscilloscope-math",
+      "number": 76,
+      "name": "Oscilloscope Math",
+      "originalNameZh": "示波器数学",
+      "category": "Light & Lines",
+      "description": "How do you roll a square out of circles? Spinning circles stack into a square wave, until a dive into one corner finds the 9% spike that never goes away.",
+      "uses": [
+        "Maths and physics lessons",
+        "Signals and electronics",
+        "Science explainers"
+      ],
+      "exampleFilmTitle": "The Gibbs Phenomenon",
+      "duration": 51.1,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser Port of MIT Python Engine)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "Python 3",
+        "NumPy / Pillow",
+        "FFmpeg (offline only)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (faithful Canvas 2D port of MIT Python source)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/oscilloscope-math.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/oscilloscope-math",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "neon-tubes",
+      "number": 77,
+      "name": "Neon Tubes",
+      "originalNameZh": "霓虹灯管",
+      "category": "Light & Lines",
+      "description": "A neon cat goes out for the goldfish on the sign at the end of the street, cracks its bowl, and runs the fading fish home through the rain to the goblet on its own sign.",
+      "uses": [
+        "Shop openings and mascot stories",
+        "Nightlife and city-pop music videos",
+        "City and festival night idents"
+      ],
+      "exampleFilmTitle": "Midnight Snack",
+      "duration": 48,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/neon-tubes/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/neon-tubes",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "brick-toy",
+      "number": 78,
+      "name": "Brick Toy",
+      "originalNameZh": "积木玩具",
+      "category": "3D & Miniature",
+      "description": "A brick astronaut builds a rocket from spare parts and flies to a brick moon.",
+      "uses": [
+        "Toys & kids",
+        "Product builds",
+        "Space"
+      ],
+      "exampleFilmTitle": "Rocket from Spare Parts",
+      "duration": 54,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/brick-toy/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/brick-toy",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "paper-popup",
+      "number": 79,
+      "name": "Paper Pop-up Book",
+      "originalNameZh": "纸片立体书",
+      "category": "3D & Miniature",
+      "description": "A pop-up book opens on a desk; a sprite named Pip adventures through paper worlds and jumps out into ours.",
+      "uses": [
+        "Children's books",
+        "Game trailers",
+        "Story films"
+      ],
+      "exampleFilmTitle": "Pip's Paper Adventure",
+      "duration": 133,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/paper-popup/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/paper-popup",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "tilt-shift",
+      "number": 80,
+      "name": "Tilt-Shift Miniature",
+      "originalNameZh": "移轴微缩",
+      "category": "3D & Miniature",
+      "description": "Morning rush hour in a town that looks like a model: traffic, trains and tiny people.",
+      "uses": [
+        "City promos",
+        "Real estate",
+        "Transport"
+      ],
+      "exampleFilmTitle": "Toy Town Rush Hour",
+      "duration": 38,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/tilt-shift/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/tilt-shift",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "lowpoly-island",
+      "number": 81,
+      "name": "Low-poly Isometric Island",
+      "originalNameZh": "低多边形等距",
+      "category": "3D & Miniature",
+      "description": "An island and its village grow tile by tile from an empty sea, each tile a note, into a starry night.",
+      "uses": [
+        "Game trailers",
+        "World building",
+        "Calm content"
+      ],
+      "exampleFilmTitle": "The Island That Grew",
+      "duration": 53,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/lowpoly-island.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/lowpoly-island",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "glass-product",
+      "number": 82,
+      "name": "Glass Product Render",
+      "originalNameZh": "玻璃质感产品",
+      "category": "3D & Miniature",
+      "description": "Unboxing and close-ups of Aura, fictional glass earbuds, in strip-light sweeps and caustics.",
+      "uses": [
+        "Product launches",
+        "Consumer tech",
+        "Beauty"
+      ],
+      "exampleFilmTitle": "Aura — Hear the Light",
+      "duration": 32,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/glass-product.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/glass-product",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "memphis-diorama",
+      "number": 83,
+      "name": "Memphis Diorama",
+      "originalNameZh": "孟菲斯微缩景观",
+      "category": "3D & Miniature",
+      "description": "One river bend, four seasons, one take; each turns when the big tree squats and springs back.",
+      "uses": [
+        "Web heroes",
+        "Ambient loops",
+        "Seasons"
+      ],
+      "exampleFilmTitle": "Four Seasons in Pomelo Town",
+      "duration": 45,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/memphis-diorama.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/memphis-diorama",
+      "attribution": "Memphis Diorama by EianLu, in Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "isometric-picture-book",
+      "number": 84,
+      "name": "Isometric People Scene",
+      "originalNameZh": "等距小人场景",
+      "category": "3D & Miniature",
+      "description": "Travellers board an isometric plane, and the order shows why one way is nearly twice as fast.",
+      "uses": [
+        "Everyday rules",
+        "Queues",
+        "Comparisons"
+      ],
+      "exampleFilmTitle": "Seventy-Two Seats",
+      "duration": 59.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/isometric-picture-book/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/isometric-picture-book",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "crayon-world",
+      "number": 85,
+      "name": "Crayon World 3D",
+      "originalNameZh": "蜡笔立体世界",
+      "category": "3D & Miniature",
+      "description": "A first-person flight over a crayon village to one flower in an old man's garden; then his eyes, and what he says.",
+      "uses": [
+        "Short stories",
+        "Tributes",
+        "Journeys"
+      ],
+      "exampleFilmTitle": "The Butterfly",
+      "duration": 64.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "cinematography",
+        "production-review"
+      ],
+      "implementationStatus": "implemented",
+      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
+      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "poster": "upstream/posters/crayon-world.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/crayon-world",
+      "attribution": "Crayon World 3D by 2nd1st, in Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "satellite-briefing",
+      "number": 86,
+      "name": "Satellite Briefing",
+      "originalNameZh": "卫星简报",
+      "category": "Instruments & Evidence",
+      "description": "A satellite follows the map to the Aral Sea and finds a desert; only the part someone dammed came back.",
+      "uses": [
+        "Climate",
+        "News explainers",
+        "Geography"
+      ],
+      "exampleFilmTitle": "The Map Still Says Sea",
+      "duration": 37.8,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/satellite-briefing/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/satellite-briefing",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "briefing-board",
+      "number": 87,
+      "name": "Engineering Briefing Board",
+      "originalNameZh": "工程简报板",
+      "category": "Instruments & Evidence",
+      "description": "Four bridge types are tested on one briefing wall, and the ship that must pass under picks the winner.",
+      "uses": [
+        "Engineering",
+        "Option comparisons",
+        "Briefings"
+      ],
+      "exampleFilmTitle": "The Ship Decides",
+      "duration": 40,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "DOM / CSS Transforms",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/briefing-board/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/briefing-board",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "lidar-survey",
+      "number": 88,
+      "name": "LiDAR Survey",
+      "originalNameZh": "点云测绘",
+      "category": "Instruments & Evidence",
+      "description": "A laser survey strips the canopy off a Connecticut forest and finds 3.4 km of old farm walls.",
+      "uses": [
+        "Heritage",
+        "Environment",
+        "Site surveys"
+      ],
+      "exampleFilmTitle": "The Fields Under the Forest",
+      "duration": 40,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/lidar-survey/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/lidar-survey",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "microscope",
+      "number": 89,
+      "name": "Under the Microscope",
+      "originalNameZh": "显微镜下",
+      "category": "Instruments & Evidence",
+      "description": "One continuous move from a liver slide to a single nucleus; two circles, counted pixel by pixel, differ 2.4 times in blue.",
+      "uses": [
+        "Biomedicine",
+        "Materials science",
+        "Skincare science"
+      ],
+      "exampleFilmTitle": "Measured Blue",
+      "duration": 39.5,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/microscope/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/microscope",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "archive-lighttable",
+      "number": 90,
+      "name": "Archive Light Table",
+      "originalNameZh": "档案看片台",
+      "category": "Instruments & Evidence",
+      "description": "The telegram said 57 seconds; under a loupe, the Wrights' glass negatives and the archive say 59.",
+      "uses": [
+        "Brand history",
+        "Archive stories",
+        "Museums"
+      ],
+      "exampleFilmTitle": "Two Seconds Short",
+      "duration": 40,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/archive-lighttable/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/archive-lighttable",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "security-xray",
+      "number": 91,
+      "name": "Security X-ray",
+      "originalNameZh": "安检 X 光",
+      "category": "Instruments & Evidence",
+      "description": "One night at an airport screening console: a power bank, a bottle of water, and six live crabs that move in the CT.",
+      "uses": [
+        "Airport and customs screening",
+        "Parcel and cargo inspection",
+        "Product internals"
+      ],
+      "exampleFilmTitle": "Night Shift at Lane 3",
+      "duration": 51.9,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/security-xray/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/security-xray",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "dark-documentary",
+      "number": 92,
+      "name": "Radar Sweep Documentary",
+      "originalNameZh": "雷达扫描纪录片",
+      "category": "Instruments & Evidence",
+      "description": "A storm at Parkes, 21 July 1969: a 64-metre dish tipped to its limit holds on and catches the moonwalk for the world.",
+      "uses": [
+        "History of science and engineering",
+        "Archaeology, sites and reconstructions",
+        "Astronomy, deep space and survey"
+      ],
+      "exampleFilmTitle": "Catching the Moon",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dark-documentary/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dark-documentary",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "thermal-camera",
+      "number": 93,
+      "name": "Thermal Camera",
+      "originalNameZh": "热成像",
+      "category": "Instruments & Evidence",
+      "description": "A thermal camera circles an old apartment block on a snowy night: a leaking window, pipes inside the walls, a cat asleep on a warm bonnet, and the same block a year after its retrofit.",
+      "uses": [
+        "Building and energy inspection",
+        "Wildlife at night",
+        "Machines and electrics"
+      ],
+      "exampleFilmTitle": "A Building on a Winter Night",
+      "duration": 49,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/thermal-camera/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/thermal-camera",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "dataviz",
+      "number": 94,
+      "name": "Data Storytelling",
+      "originalNameZh": "数据叙事",
+      "category": "Data & Maps",
+      "description": "A hundred years of summer temperatures, where the chart itself tells the story.",
+      "uses": [
+        "Data journalism",
+        "Reports",
+        "Climate & science"
+      ],
+      "exampleFilmTitle": "A Hundred Summers",
+      "duration": 50,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "HTML5 Canvas 2D (Browser-Adapted)",
+      "rendererId": "canvas2d",
+      "technicalRequirements": [
+        "HTML5 Canvas 2D",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dataviz/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dataviz",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "white-model",
+      "number": 95,
+      "name": "Projection-Mapped Model",
+      "originalNameZh": "白模投影",
+      "category": "Data & Maps",
+      "description": "A projector paints Rotterdam's white model layer by layer, from the 1940 gap to today's towers.",
+      "uses": [
+        "Urban planning",
+        "Exhibitions",
+        "City data"
+      ],
+      "exampleFilmTitle": "How a Flattened City Grew Back",
+      "duration": 40,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/white-model/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/white-model",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "data-physical",
+      "number": 96,
+      "name": "Data Physicalization",
+      "originalNameZh": "数据实物化",
+      "category": "Data & Maps",
+      "description": "Twelve years of wind and solar stacked as real plates, spiralling round a walnut dial until solar overtakes.",
+      "uses": [
+        "Annual reports",
+        "Investor decks",
+        "Energy data"
+      ],
+      "exampleFilmTitle": "Two Spirals",
+      "duration": 39.4,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/data-physical/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/data-physical",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster); NOAA/CMA IBTrACS data cited per WMO Res. 40"
+    },
+    {
+      "id": "transit-map",
+      "number": 97,
+      "name": "Transit Map",
+      "originalNameZh": "地铁线路图",
+      "category": "Data & Maps",
+      "description": "A printed metro map grows from one 6 km line in 1993 to 21 lines and 906 km.",
+      "uses": [
+        "Transport",
+        "Growth over time",
+        "Networks"
+      ],
+      "exampleFilmTitle": "6 Kilometres",
+      "duration": 47,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Custom WebGL Shader Pipeline (Browser-Adapted)",
+      "rendererId": "webgl",
+      "technicalRequirements": [
+        "WebGL2 / GLSL ES 3.00",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/transit-map/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/transit-map",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "map-explainer",
+      "number": 98,
+      "name": "3D Map Explainer",
+      "originalNameZh": "立体地图解说",
+      "category": "Data & Maps",
+      "description": "From the globe down into the strait a fifth of the world's oil squeezes through: two lanes, a cut through the sea floor, and pipelines that can carry only a fraction of it around.",
+      "uses": [
+        "News and geopolitics",
+        "Energy, trade and shipping",
+        "Rivers, borders and terrain"
+      ],
+      "exampleFilmTitle": "Strait of Hormuz",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/map-explainer/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/map-explainer",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    },
+    {
+      "id": "pip-simulation",
+      "number": 99,
+      "name": "Blob Simulation",
+      "originalNameZh": "小人模拟实验",
+      "category": "Data & Maps",
+      "description": "160 flocked Pips race for beans: the fast ones eat first and run dry first, and after 20 generations the board turns blue.",
+      "uses": [
+        "Evolution and natural selection",
+        "Game theory and agent-based models",
+        "Epidemics, queues and markets"
+      ],
+      "exampleFilmTitle": "Is Faster Better?",
+      "duration": 52,
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "renderingTechnique": "Three.js 3D WebGL (Browser-Adapted)",
+      "rendererId": "threejs",
+      "technicalRequirements": [
+        "WebGL2",
+        "Three.js r170+",
+        "Deterministic render(t)"
+      ],
+      "associatedSkills": [
+        "director",
+        "production-review"
+      ],
+      "implementationStatus": "cataloged",
+      "browserCompatibility": "Cataloged style specification (local demo omitted to keep repository compact for GitHub sync)",
+      "exportCompatibility": "Use this style blueprint with Cinema Studio Canvas/SVG/WebGL/Three.js adapters for WebCodecs MP4 export",
+      "poster": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pip-simulation/poster.jpg",
+      "sourceReference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pip-simulation",
+      "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
+      "license": "MIT (demo code); CC BY 4.0 (poster)"
+    }
+  ]
+}

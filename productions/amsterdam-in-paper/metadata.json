@@ -1,0 +1,14 @@
+{
+  "publishTitle": "Amsterdam in Paper | Paper Journeys Ep. 01",
+  "shortDescription": "Watch Amsterdam's iconic stepped-gable canal houses unfold in three-dimensional folded cardstock.",
+  "longDescription": "Episode 01 of Paper Journeys brings the Herengracht canal to life inside a linen-bound Three.js pop-up book. Every facade, gable, arched bridge, canal boat, and red Dutch bicycle is built from procedural matte cotton paper and illuminated with warm studio lighting.",
+  "tags": ["amsterdam", "paper popup", "threejs", "architecture", "paper journeys", "cinema studio"],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    { "time": "00:00", "title": "Opening the Linen Folio" },
+    { "time": "00:08", "title": "Stepped Gables Unfold" },
+    { "time": "00:20", "title": "Evening Over the Canal" },
+    { "time": "00:34", "title": "Twilight & Closing Folio" }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-cat-at-work-ep2-boardroom",
+  "code": "CIN-07",
+  "title": "The Cat at Work: Boardroom Pitch",
+  "subtitle": "Episode 02 · Q3 Treat Budget",
+  "description": "Episode 2 of The Cat at Work: Barnaby takes the conference room easel to pitch the Q3 Treat Budget—sending a runaway bar chart through the ceiling, hijacking the overhead projector for rubber-hose shadow puppets, and earning a giant red APPROVED stamp.",
+  "seriesId": "the-cat-at-work",
+  "episodeNumber": 2,
+  "styleId": "rubber-hose",
+  "styleName": "1930s Rubber Hose Cartoon",
+  "rendererId": "canvas2d",
+  "duration": 36,
+  "width": 1080,
+  "height": 1080,
+  "aspectRatio": "1:1",
+  "fps": 30,
+  "thumbnailTime": 21.5,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "opening-pitch",
+      "title": "10:00 · The Q3 Treat Pitch",
+      "start": 0,
+      "end": 8,
+      "summary": "Barnaby adjusts his reading glasses, taps his wooden pointer against the easel, and presents the Q3 Treat Budget."
+    },
+    {
+      "id": "chart-catastrophe",
+      "title": "10:12 · Off the Charts",
+      "start": 8,
+      "end": 17,
+      "summary": "An enthusiastic pointer whack launches the red growth bar straight out of the chart frame in a rubbery spring wobble."
+    },
+    {
+      "id": "shadow-puppets",
+      "title": "10:25 · Projector Shadow Hijack",
+      "start": 17,
+      "end": 26.5,
+      "summary": "The warm brass projector clicks on; Barnaby forgets the numbers and performs giant fish and bird shadow puppets."
+    },
+    {
+      "id": "stamp-approval",
+      "title": "10:40 · Unanimous Approval",
+      "start": 26.5,
+      "end": 36,
+      "summary": "A giant red APPROVED stamp slams down amid fluttering confetti as Barnaby takes a proud executive bow."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Ragtime pizzicato bassline, wooden pointer taps, springy chart-bar boings, playful shadow-puppet xylophone arpeggios, and stamp slam fanfare."
+  },
+  "assets": [
+    {
+      "path": "procedural://vintage-cel-grain",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural classic cartoon animation and Web Audio synthesis",
+    "attribution": "Cinema Studio Original Production"
+  }
+}

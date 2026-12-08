@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-cat-at-work",
+  "title": "The Cat at Work",
+  "tagline": "Barnaby's nine-to-five office adventures in classic 1930s rubber-hose animation.",
+  "description": "A three-episode slapstick cartoon anthology following Barnaby—a fiercely proud tuxedo office cat in a crimson necktie—through everyday workplace triumphs and cheerful disasters, animated in expressive 1930s rubber-hose style with pie-cut eyes, squash-and-stretch timing, and synchronized procedural ragtime sound design.",
+  "styleId": "rubber-hose",
+  "styleName": "1930s Rubber Hose Cartoon",
+  "rendererId": "canvas2d",
+  "aspectRatio": "1:1",
+  "defaultResolution": { "width": 1080, "height": 1080, "fps": 30 },
+  "identity": {
+    "accentColor": "#D4483B",
+    "paperTone": "#F2E7CF",
+    "inkTone": "#1A1B20",
+    "displayFont": "Fraunces",
+    "bodyFont": "Plus Jakarta Sans"
+  },
+  "thumbnailGuidelines": {
+    "composition": "Square 1:1 mid-shot framing Barnaby centered against the cream-and-teal mid-century office wall at peak comic energy (smear motion, pointer arc, or flying copies).",
+    "aspectRatio": "1:1",
+    "overlayRule": "No UI badges; rely on bold hand-inked silhouettes, crimson tie focal anchor, and clear comic prop silhouettes."
+  },
+  "narrativeFormat": [
+    "Act I (0-8s): Confident setup — Barnaby straightens his crimson necktie and tackles a routine office task.",
+    "Act II (8-17s): Escalating rubber-hose chaos — frantic smear frames, prop physics run amok, and rhythmic gag builds.",
+    "Act III (17-26.5s): Feline instinct twist — a distraction or slapstick rescue turns the crisis on its head.",
+    "Act IV (26.5-36s): Cozy cat victory — triumphant finale pose (nap, stamp, or cardboard box) followed by a classic circular iris-out."
+  ],
+  "publicationTemplate": {
+    "titlePattern": "The Cat at Work — Ep. {EpisodeNumber}: {EpisodeSubtitle}",
+    "tags": ["rubber hose", "classic cartoon", "barnaby", "office cat", "canvas2d", "the cat at work"]
+  },
+  "license": "MIT"
+}

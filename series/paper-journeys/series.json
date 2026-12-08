@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "paper-journeys",
+  "title": "Paper Journeys",
+  "tagline": "Cities of the world unfolded in three-dimensional architectural cardstock.",
+  "description": "An ongoing architectural miniature series where iconic European and global cities rise out of hinged linen-bound pop-up books—blending Three.js folding kinematics, tactile paper fibers, and warm studio softbox lighting.",
+  "styleId": "paper-popup",
+  "styleName": "Paper Pop-up Book",
+  "rendererId": "threejs",
+  "aspectRatio": "16:9",
+  "defaultResolution": { "width": 1280, "height": 720, "fps": 30 },
+  "identity": {
+    "accentColor": "#D97A42",
+    "paperTone": "#F4EFE4",
+    "inkTone": "#242A36",
+    "displayFont": "Fraunces",
+    "bodyFont": "Plus Jakarta Sans"
+  },
+  "thumbnailGuidelines": {
+    "composition": "Three-quarter elevated camera overlooking the open spread with hero architecture unfolded at 100% height and soft warm key shadows.",
+    "aspectRatio": "16:9",
+    "overlayRule": "No cluttered badges; rely on recognizable architectural silhouettes and warm golden-hour rim light."
+  },
+  "narrativeFormat": [
+    "Act I (0-7s): Linen cover opens smoothly; base terrain and waterway lay flat.",
+    "Act II (7-20s): Signature architectural landmarks unfold upward in staggered spring waves.",
+    "Act III (20-34s): Living miniature details (boats, bicycles, trains, lanterns) traverse the spread as golden hour deepens.",
+    "Act IV (34-42s): Hero crane reveal and gentle book closing into the series mark."
+  ],
+  "publicationTemplate": {
+    "titlePattern": "{City} in Paper | Paper Journeys Ep. {EpisodeNumber}",
+    "tags": ["paper popup", "architecture", "threejs", "procedural cinema", "paper journeys"]
+  },
+  "license": "MIT"
+}

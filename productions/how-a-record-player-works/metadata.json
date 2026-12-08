@@ -1,0 +1,14 @@
+{
+  "publishTitle": "How a Record Player Works — 3D Exploded Teardown",
+  "shortDescription": "Explore every mechanical layer of an analog belt-drive turntable in deterministic 3D.",
+  "longDescription": "Built with Three.js PBR materials and synchronized technical callouts, How a Record Player Works explodes a precision analog turntable into its six core assemblies—from rubber isolation feet and drive belt to the spinning 33⅓ RPM vinyl microgroove and diamond stylus.",
+  "tags": ["record player", "turntable", "exploded teardown", "engineering", "threejs", "cinema studio"],
+  "category": "Science & Technology",
+  "language": "en",
+  "chapters": [
+    { "time": "00:00", "title": "01 · Assembled Instrument" },
+    { "time": "00:09", "title": "02 · Six-Layer Mechanical Teardown" },
+    { "time": "00:24", "title": "03 · Reassembly & Needle Drop" },
+    { "time": "00:36", "title": "04 · Acoustic Playback" }
+  ]
+}

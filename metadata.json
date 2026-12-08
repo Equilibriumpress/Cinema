@@ -1,0 +1,6 @@
+{
+  "name": "Cinema Studio",
+  "description": "Standalone browser-based cinematic production studio for discovering, previewing, and exporting deterministic code-driven films built with Lemo-Opuscar architecture and Agent Skills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

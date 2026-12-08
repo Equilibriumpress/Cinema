@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-scottish-highlands",
+  "code": "CIN-03",
+  "title": "The Scottish Highlands",
+  "subtitle": "West Highland Railway · Vintage Screenprint",
+  "description": "A moving 1930s silkscreen travel poster printing plate by plate—heather mountain ranges, the arched Glenfinnan viaduct, a chugging steam express, mirrored loch waters, and a solitary stag.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "silkscreen-poster",
+  "styleName": "Silkscreen Travel Poster",
+  "rendererId": "canvas2d",
+  "duration": 38,
+  "width": 1080,
+  "height": 1350,
+  "aspectRatio": "4:5",
+  "fps": 30,
+  "thumbnailTime": 22.0,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "sky-plates",
+      "title": "Printing the Ochre Sky & Peaks",
+      "start": 0,
+      "end": 9,
+      "summary": "Squeegee passes lay down warm sunrise ochre, dusty slate peaks, and heather-purple ridges."
+    },
+    {
+      "id": "glenfinnan-viaduct",
+      "title": "The Arched Viaduct",
+      "start": 9,
+      "end": 18,
+      "summary": "Twenty stone arches span the highland valley above a still cobalt loch."
+    },
+    {
+      "id": "steam-express",
+      "title": "The Highland Steam Express",
+      "start": 18,
+      "end": 30,
+      "summary": "A crimson locomotive crosses the viaduct trailing billowing screenprinted steam plumes."
+    },
+    {
+      "id": "poster-lockup",
+      "title": "Stag Ridge & Railway Typography",
+      "start": 30,
+      "end": 38,
+      "summary": "A Highland stag watches from the moorland foreground as vintage travel lettering locks in."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Highland fifth drone, rhythmic locomotive steam chugs, squeegee ink sweeps, and distant brass whistle."
+  },
+  "assets": [
+    {
+      "path": "procedural://screenprint-halftone",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural Canvas 2D silkscreen artwork and Web Audio synthesis",
+    "attribution": "Cinema Studio Original Production"
+  }
+}

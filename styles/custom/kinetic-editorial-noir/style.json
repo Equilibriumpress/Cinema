@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "kinetic-editorial-noir",
+  "name": "Kinetic Editorial Noir",
+  "category": "Graphic & Type",
+  "author": "Cinema Studio",
+  "version": "1.0.0",
+  "description": "High-contrast monochrome architectural silhouette cinema illuminated by warm tungsten shafts, double-exposure memory overlays, and tactile newsprint grain.",
+  "rendererId": "canvas2d",
+  "renderingTechnique": "Canvas 2D + Procedural Halftone & Silhouette Masking",
+  "browserCompatibility": "playable",
+  "exportCompatibility": "webcodecs-mp4",
+  "palette": [
+    { "role": "Obsidian Canvas", "hex": "#0B0C10" },
+    { "role": "Warm Bone Paper", "hex": "#EFECE4" },
+    { "role": "Tungsten Gold", "hex": "#E5A93B" },
+    { "role": "Deep Slate Shadow", "hex": "#1E222D" },
+    { "role": "Atmospheric Teal", "hex": "#4B7A8C" }
+  ],
+  "typography": {
+    "display": "Bricolage Grotesque",
+    "editorial": "Fraunces",
+    "mono": "JetBrains Mono"
+  },
+  "cameraRules": [
+    "Slow, deliberate lateral tracking or micro push-ins (max 6% zoom across a 10s shot).",
+    "Maintain 8% safe title margins across 16:9, 9:16, 4:5, and 1:1 canvases."
+  ],
+  "animationRules": [
+    "Use quintic settle curves for typographic reveals and chapter rules.",
+    "Layer deterministic 12fps subtle analog grain over composite silhouettes."
+  ],
+  "associatedSkills": ["director", "cinematography", "style-development", "production-review"],
+  "exampleProductionId": "inside-the-human-mind",
+  "license": "MIT"
+}

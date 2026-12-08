@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "how-a-record-player-works",
+  "code": "CIN-05",
+  "title": "How a Record Player Works",
+  "subtitle": "Precision Analog Turntable · Exploded Teardown",
+  "description": "An animated 3D technical visualization stripping an audiophile belt-drive turntable into its six mechanical subsystems—walnut plinth, synchronous motor, machined aluminum platter, microgroove vinyl, S-shaped tonearm, and moving-magnet cartridge.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "teardown",
+  "styleName": "Exploded Teardown",
+  "rendererId": "threejs",
+  "duration": 44,
+  "width": 1280,
+  "height": 720,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 20.5,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "hero-turntable",
+      "title": "01 · Assembled Instrument",
+      "start": 0,
+      "end": 9,
+      "summary": "The assembled walnut-and-aluminum turntable orbits under crisp industrial rim lighting."
+    },
+    {
+      "id": "exploded-stack",
+      "title": "02 · Six-Layer Mechanical Teardown",
+      "start": 9,
+      "end": 24,
+      "summary": "Subsystems lift along the vertical axis revealing motor drive belt, bearing spindle, platter, vinyl, and tonearm."
+    },
+    {
+      "id": "stylus-tracking",
+      "title": "03 · Reassembly & Needle Drop",
+      "start": 24,
+      "end": 36,
+      "summary": "Layers lock smoothly back into precision tolerance as the S-tube tonearm cues onto the spinning 33⅓ RPM groove."
+    },
+    {
+      "id": "groove-resonance",
+      "title": "04 · Acoustic Playback",
+      "start": 36,
+      "end": 44,
+      "summary": "Close-up inspection of the diamond stylus tracking the rotating microgroove as warm analog harmony blooms."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Mechanical servo hum, crisp vinyl needle drop thump, warm analog electric piano chords, and subtle record crackle."
+  },
+  "assets": [
+    {
+      "path": "procedural://vinyl-microgroove-texture",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6500000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural Three.js turntable engineering model and Web Audio synthesis",
+    "attribution": "Cinema Studio Original Production"
+  }
+}

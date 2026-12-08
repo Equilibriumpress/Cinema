@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "kyoto-in-watercolour",
+  "code": "CIN-02",
+  "title": "Kyoto in Watercolour",
+  "subtitle": "Higashiyama After Rain",
+  "description": "A quiet vertical Kyoto lane slowly emerges across cold-press watercolor paper—indigo mountain washes, hand-drawn Yasaka Pagoda tiers, vermilion eaves, drifting sakura petals, and glowing paper lanterns.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "watercolor",
+  "styleName": "Watercolor Brush",
+  "rendererId": "canvas2d",
+  "duration": 40,
+  "width": 720,
+  "height": 1280,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 26.0,
+  "status": "released",
+  "scenes": [
+    {
+      "id": "wet-wash",
+      "title": "First Wash & Distant Hills",
+      "start": 0,
+      "end": 9,
+      "summary": "Diluted ultramarine and rose-madder blooms bleed across damp cotton watercolor paper."
+    },
+    {
+      "id": "pagoda-ink",
+      "title": "Yasaka Pagoda in Sumi Ink",
+      "start": 9,
+      "end": 20,
+      "summary": "Layered brush strokes sketch the five-story silhouette and curved wooden machiya roofs."
+    },
+    {
+      "id": "sakura-street",
+      "title": "Stone Steps & Drifting Petals",
+      "start": 20,
+      "end": 32,
+      "summary": "A vermilion gate, wet stone reflections, and pale cherry blossoms drift through warm mist."
+    },
+    {
+      "id": "lantern-dusk",
+      "title": "Lanterns at Twilight",
+      "start": 32,
+      "end": 40,
+      "summary": "Amber chochin lanterns bloom along the alley as the final red hanko seal stamps the page."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Pentatonic koto plucks, soft bamboo rain brush wash, and distant bronze temple bell."
+  },
+  "assets": [
+    {
+      "path": "procedural://cold-press-paper",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 5500000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural Canvas 2D watercolor and Web Audio synthesis",
+    "attribution": "Cinema Studio Original Production"
+  }
+}
