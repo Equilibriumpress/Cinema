@@ -14,3 +14,7 @@ Use the original MIT engine or exact reusable function where feasible. Explain s
 ## Advanced motion modules
 
 Use productions/_shared/cinema-masters for native 3D stage, camera keyframes, captured editorial overlay and procedural score. Exact upstream helpers and adapted port provenance are kept separately. Separate subject stages and camera cuts are allowed for explanatory macro shots. Avoid fake scientific measurements, geographical claims or simulated physics. Inspect full frames at chapter boundaries and thumbnails.
+
+## Cinema 4.0 quality pass
+
+Maintain episode identity. Macro films use motivated rack focus and close surface detail; architecture and terrain favor wider clear compositions; neural signal uses restrained glow; Swiss retains crisp flat graphics. Keep overlay legibility independent from image postprocessing. Photographic layers require actual credited local assets and are reserved for a suitable future production. See review-4.0.md for the source review. No automatic release certification.

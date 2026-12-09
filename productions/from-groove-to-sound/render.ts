@@ -2,13 +2,15 @@ import * as THREE from 'three';
 import {makeStage,chapter,editorial,label,cameraTrack,line,windowAt} from '../_shared/cinema-masters/stage';
 import {createPhosphor} from '../_shared/cinema-masters/phosphor.js';
 import {SHOTS,COPY} from './scenes';
+import {cutFade,rackFocus} from '../_shared/cinema-masters/cinematic';
 const V=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z);
 const wave=(x:number)=>.22*Math.sin(x*3.2)+.07*Math.sin(x*6.4+.5)+.035*Math.sin(x*9.6);
 export function createRenderer(){
- return makeStage('#101a20',({scene,camera,hud,mesh,material,geometry,draw,project})=>{
+ return makeStage('#101a20',({scene,camera,hud,mesh,material,geometry,draw,project,surfaces})=>{
  const deck=new THREE.Group(),record=new THREE.Group(),macro=new THREE.Group(),cartridge=new THREE.Group();scene.add(deck,macro,cartridge);deck.add(record);
  const mat=(color:string,metalness=0,roughness=.45)=>material(new THREE.MeshStandardMaterial({color,metalness,roughness}));
  const vinyl=mat('#111417',.15,.27),silver=mat('#c5d0d5',.9,.22),gold=mat('#d7ad64',.75,.28),wood=mat('#785843',.05,.65),dark=mat('#27383e',.25,.4),white=mat('#e2e4d9',.2,.3);
+ surfaces.apply(silver,'brushed',.012);surfaces.apply(wood,'wood',.028);surfaces.apply(vinyl,'vinyl',.004);
  const box=(p:THREE.Object3D,a:number,b:number,c:number,m:THREE.Material,x=0,y=0,z=0)=>mesh(p,new THREE.BoxGeometry(a,b,c),m,x,y,z);
  const disk=(p:THREE.Object3D,r:number,d:number,m:THREE.Material,x=0,y=0,z=0)=>mesh(p,new THREE.CylinderGeometry(r,r,d,100),m,x,y,z);
  const tube=(p:THREE.Object3D,pts:THREE.Vector3[],r:number,m:THREE.Material)=>mesh(p,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,r,8,false),m);
@@ -36,13 +38,14 @@ export function createRenderer(){
  for(const x of [-1,1])box(parts[0],.27,.65,1.5,dark,x*1.2,.33,0);
  for(const x of [-.6,.6]){const core=disk(parts[1],.25,1.1,silver,x,0,0);core.rotation.x=Math.PI/2;for(let i=0;i<14;i++){const ring=mesh(parts[1],new THREE.TorusGeometry(.3,.045,8,20),gold,x,0,-.48+i*.075);}}
  box(parts[2],.42,.34,.54,gold);tube(parts[2],[V(0,-.05,0),V(0,-.5,.9),V(0,-.8,1.25)],.065,silver);mesh(parts[2],new THREE.ConeGeometry(.13,.25,20),white,0,-.93,1.25).rotation.z=Math.PI;
+ const lensPoint=V(0,0,0),focusA=V(-1,.35,0),focusB=V(1.1,.4,.82);
  const phosphor=createPhosphor(hud);const pose=cameraTrack([[0,[7,6,14,-.6,.3,0]],[8,[5,6.8,13,-.7,.3,0]],[9,[4.3,4.5,8,0,.45,0]],[19,[3.2,3.5,6.8,0,.55,0]],[31,[3.4,2.7,6.2,0,.6,0]],[32,[4.8,3.8,9,0,.4,0]],[43,[3.9,3.4,8,0,.4,0]],[44,[5,6,14,-.7,.3,0]],[54,[4,7,14,-.7,.3,0]]]);
  return t=>{
  t=Math.max(0,Math.min(54,t));const i=chapter(SHOTS,t);deck.visible=i===0||i===4;macro.visible=i===1||i===2;cartridge.visible=i===3;
  record.rotation.y=-t*Math.PI*2*33.333333/60;
  const travel=Math.max(0,Math.min(23,t-9))*.30;groove.position.z=travel;stylus.position.x=wave(-travel);
  const explode=windowAt(t,32,34,41,44);parts[0].position.y=.8+explode*1.25;parts[1].position.y=.25;parts[2].position.y=-.55-explode*.9;parts[2].position.x=wave(-t*.30)*.45;
- const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);draw();
+ const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);lensPoint.set(0,.35,0);if(i===0||i===4)rackFocus(lensPoint,focusA,focusB,t,i===0?2:46,i===0?7:51);if(i===1||i===2)lensPoint.set(stylus.position.x,.18,0);if(i===3)lensPoint.set(0,.25,0);draw({focus:lensPoint,aperture:(i===1||i===2)? .56:.19,bloom:.17,grain:.008,warmth:.35,fade:cutFade(t,[9,32,44])});
  if(i===1||i===2)label(hud,project(V(stylus.position.x,.18,0)),1350,340,'STYLUS TIP');
  if(i===3){label(hud,project(V(.6,.25,0)),1350,290,'COILS');label(hud,project(V(0,parts[2].position.y,0)),120,390,'MOVING MAGNET');}
  if(i===2||i===3||i===4){
@@ -53,5 +56,5 @@ export function createRenderer(){
  }
  editorial(hud,'ANALOG AUDIO',SHOTS,t,SHOTS[i].title,COPY[i],'#d7ad64','SCHEMATIC GROOVE / NOT TO SCALE');
  };
- });
+ },{shadows:true});
 }

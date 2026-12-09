@@ -3,12 +3,15 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { ProductionRenderer, RenderContext } from '../../src/renderer/types';
 import { involute, slab, circle, spiralStrip, clubWheel, windows } from './gears.js';
 import { SHOTS, COPY, ramp } from './scenes';
+import {createFilmFinish,configureLighting,rackFocus,type Finish} from '../_shared/cinema-masters/cinematic';
+import {createSurfaceLibrary,type SurfaceLibrary} from '../_shared/cinema-masters/materials';
 
 export function createRenderer(): ProductionRenderer {
  let renderer: THREE.WebGLRenderer | null=null, scene: THREE.Scene | null=null, camera: THREE.PerspectiveCamera | null=null;
  let overlay: HTMLCanvasElement | null=null, env: THREE.WebGLRenderTarget | null=null;
  let w=1920,h=1080;
- let hud:CanvasRenderingContext2D|null=null;
+ let hud:CanvasRenderingContext2D|null=null,finish:Finish|null=null,surfaces:SurfaceLibrary|null=null;
+ const lensPoint=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3();
  const marker=new THREE.Vector3();
  const model=new THREE.Group(), spring=new THREE.Group(), lid=new THREE.Group(), balance=new THREE.Group(), escapement=new THREE.Group();
  const wheels: THREE.Group[]=[];
@@ -33,6 +36,7 @@ export function createRenderer(): ProductionRenderer {
    const key=new THREE.DirectionalLight('#fff0d4',3.2);key.position.set(-5,9,6);scene.add(key);
    const rim=new THREE.DirectionalLight('#85bcff',2.2);rim.position.set(6,5,-7);scene.add(rim);
    const brass=mat('#d7a24f'),steel=mat('#aebfcc',.92,.23),dark=mat('#394a54',.65,.43),ruby=mat('#a11c42',.4,.2),blue=mat('#5f9ac2',.7,.3);
+   surfaces=createSurfaceLibrary();surfaces.apply(brass,'brushed',.012);surfaces.apply(steel,'brushed',.009);surfaces.apply(dark,'brushed',.007);
    scene.add(model);model.add(spring,lid,balance,escapement);
    // Mainplate and decorated outer bezel; the movement is schematic.
    disc(model,4.35,.20,dark,0,-.24,0);ring(model,4.22,.065,steel,0,-.09,0);ring(model,3.98,.025,brass,0,-.10,0);
@@ -58,6 +62,7 @@ export function createRenderer(): ProductionRenderer {
    disc(balance,.13,.18,ruby);mesh(balance,spiralStrip((theta:number)=>.12+theta*.023,3.5,.018,.035,65),blue,0,.13,0);
    // Jewel bearings and a restrained lower bridge.
    for(const [x,z] of [[-.85,1.65],[1.75,1.75],[-1.95,-2.4]]){disc(model,.23,.15,steel,x,-.01,z);disc(model,.12,.17,ruby,x,.02,z);}
+   configureLighting(renderer,scene,key,true);finish=createFilmFinish(renderer,w,h);
    overlay=document.createElement('canvas');overlay.width=w;overlay.height=h;hud=overlay.getContext('2d');
    if(!context.isExporting){Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});context.container.appendChild(overlay);}
   },
@@ -80,7 +85,8 @@ export function createRenderer(): ProductionRenderer {
    const distance=16.2-4.1*zoom-3.1*close+1.7*spread;
    focus.set(cx,.15+.75*open+.35*spread,cz+.70);
    camera.position.set(cx+Math.sin(az)*distance,11.4-2.1*close+1.1*spread,cz+Math.cos(az)*distance);
-   camera.lookAt(focus);renderer.render(scene,camera);
+   camera.lookAt(focus);a.set(cx,.25,cz);b.set(-2.25,.25,0);lensPoint.copy(a);if(i===1)rackFocus(lensPoint,a,b,t,7,10);if(i===3){a.set(2.15,.42,0);b.set(.9,.2,-2.36);rackFocus(lensPoint,a,b,t,28,33);}
+   finish!.draw(scene,camera,t,{focus:lensPoint,aperture:(i===1||i===3)? .65:.12,bloom:.17,grain:.008,warmth:.32});
    const ctx=hud;if(!ctx)return;
    ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/1920,h/1080);
    const grad=ctx.createLinearGradient(0,820,0,1080);grad.addColorStop(0,'rgba(9,15,20,0)');grad.addColorStop(1,'rgba(9,15,20,.96)');ctx.fillStyle=grad;ctx.fillRect(0,820,1920,260);
@@ -105,8 +111,9 @@ export function createRenderer(): ProductionRenderer {
    ctx.fillStyle='#8c9ca8';ctx.font='19px monospace';ctx.fillText('SCHEMATIC MOVEMENT  /  NOT TO SCALE',90,1037);
    ctx.fillStyle='#52626e';ctx.fillRect(90,1054,1740,3);ctx.fillStyle='#d7ad64';ctx.fillRect(90,1054,1740*t/48,3);ctx.restore();
   },
-  resize(width:number,height:number){w=width;h=height;renderer?.setSize(w,h,false);if(camera){camera.aspect=w/h;camera.updateProjectionMatrix();}if(overlay){overlay.width=w;overlay.height=h;}},
+  resize(width:number,height:number){w=width;h=height;renderer?.setSize(w,h,false);finish?.resize(w,h);if(camera){camera.aspect=w/h;camera.updateProjectionMatrix();}if(overlay){overlay.width=w;overlay.height=h;}},
+  getDiagnostics(){return finish?.diagnostics()||[];},
   captureCanvas(target:HTMLCanvasElement){const ctx=target.getContext('2d');if(!ctx||!renderer||!overlay)throw Error('Watch frame capture unavailable');ctx.drawImage(renderer.domElement,0,0,target.width,target.height);ctx.drawImage(overlay,0,0,target.width,target.height);},
-  dispose(){overlay?.remove();overlay=null;hud=null;geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());geometries.clear();materials.clear();env?.dispose();env=null;renderer?.dispose();renderer=null;scene=null;camera=null;model.clear();spring.clear();lid.clear();balance.clear();escapement.clear();wheels.length=0;}
+  dispose(){overlay?.remove();overlay=null;hud=null;geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());geometries.clear();materials.clear();surfaces?.dispose();surfaces=null;finish?.dispose();finish=null;env?.dispose();env=null;renderer?.dispose();renderer=null;scene=null;camera=null;model.clear();spring.clear();lid.clear();balance.clear();escapement.clear();wheels.length=0;}
  };
 }

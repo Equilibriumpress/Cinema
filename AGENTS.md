@@ -154,3 +154,7 @@ Read series/cinema-masters/director.md for series identity. Quality Lab is an ex
 ## Advanced Motion Cinema
 
 Read skills/cinema-advanced-motion/SKILL.md for shader, macro, terrain or shared 3D productions. Shared modules live under productions/_shared/cinema-masters; do not put production.json there. Keep original demos unchanged. Use explicit model limitations and document actual capture evidence before release.
+
+## Cinema 4.0 cinematography
+
+Read skills/cinema-cinematography-4/SKILL.md and productions/_shared/cinema-masters/README.md. Choose effects per scene. Keep the same native renderer for preview and capture; no CSS-only export effects. Use direct renderer fallback if HDR target unavailable, record it in diagnostics. Photo compositor requires separately prepared licensed local plates. No new Actions.

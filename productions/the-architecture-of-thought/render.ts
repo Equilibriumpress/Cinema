@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {makeStage,chapter,editorial,smooth,windowAt,label,cameraTrack} from '../_shared/cinema-masters/stage';
 import {hash3} from '../_shared/cinema-masters/flow-seeds.js';
 import {SHOTS,COPY} from './scenes';
+import {cutFade,rackFocus} from '../_shared/cinema-masters/cinematic';
 const V=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z);
 export function createRenderer(){
  return makeStage('#071823',({scene,camera,hud,mesh,material,geometry,draw,project})=>{
@@ -42,6 +43,7 @@ export function createRenderer(){
   for(let i=0;i<12;i++){const a=i*2.39996;const o=mesh(macro,small,nucleus,-1.62+Math.cos(a)*.63,Math.sin(a)*.66,(hash3(i,5,2)-.5)*.75);o.scale.setScalar(.13);vesicles.push(o);}
   for(let i=0;i<22;i++){const o=mesh(macro,small,gold);o.scale.setScalar(.065+hash3(i,9,7)*.035);molecules.push(o);}
   for(let i=0;i<5;i++){const a=(i-2)*.21;mesh(macro,new THREE.TorusGeometry(.14,.045,8,18),nucleus,.71,a,0).rotation.y=Math.PI/2;}
+  const lensPoint=V(0,0,0),focusA=V(-2.8,0,0),focusB=V(2.1,0,0);
   const pose=cameraTrack([[0,[0,4.7,16,0,0,0]],[8,[0,4.0,15,0,0,0]],[12,[0,3.8,16,-.15,0,0]],[19,[0,3.0,14,.2,0,0]],[29,[2,2.8,13,1.1,0,0]],[30,[0,3.1,11,0,0,0]],[42,[1,2.5,10,0,0,0]],[43,[0,4,17,0,0,0]],[54,[1.5,5,16,0,0,0]]]);
   return t=>{
    t=Math.max(0,Math.min(54,t));const i=chapter(SHOTS,t);
@@ -50,7 +52,7 @@ export function createRenderer(){
    if(net.visible){for(let j=0;j<pointCount;j++){const curve=curves[Math.floor(j/3)],u=(t*.19+phases[j])%1,p=curve.getPointAt(u);positions[j*3]=p.x;positions[j*3+1]=p.y;positions[j*3+2]=p.z;}pg.attributes.position.needsUpdate=true;net.rotation.y=.07*Math.sin(t*.2);}
    impulse.visible=i===2;if(impulse.visible){const u=((t-19)*.36)%1;impulse.position.copy(axon.getPointAt(u));impulse.scale.setScalar(.17+.05*Math.sin(t*7)**2);}
    if(macro.visible){for(let j=0;j<molecules.length;j++){const a=((t-30)*.42+hash3(j,7,3))%1;const o=molecules[j];o.position.set(-.6+1.3*a,(hash3(j,3,6)-.5)*1.45,.35+(hash3(j,2,4)-.5)*.55);o.scale.setScalar((.06+.03*hash3(j,8,1))*(.5+.5*Math.sin(Math.PI*a)));}}
-   const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);draw();
+   const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);lensPoint.set(0,0,0);if(i===1)rackFocus(lensPoint,focusA,focusB,t,12,18);if(i===2)lensPoint.copy(impulse.position);if(i===3)rackFocus(lensPoint,focusA,focusB,t,33,40);draw({focus:lensPoint,aperture:i===3?.50:i===2?.35:.12,bloom:.28,grain:.006,warmth:-.25,fade:cutFade(t,[8,30,43])});
    if(i===1){label(hud,project(V(-3.9,.8,0)),100,320,'DENDRITES','#9de1dd');label(hud,project(V(1,0,0)),1440,390,'AXON','#9de1dd');}
    if(i===2)label(hud,project(impulse.position),1320,320,'ACTION POTENTIAL','#e3bd78');
    if(i===3){label(hud,project(V(0,0,.4)),780,215,'SYNAPTIC GAP','#e3bd78');label(hud,project(V(1.2,.3,.2)),1420,440,'RECEPTORS','#9de1dd');}

@@ -98,3 +98,7 @@ Quality Lab lives inside Original Showcase and supports both original examples a
 ## Cinema 3.2 — Advanced Motion Cinema
 
 Cinema Masters now has six episodes. Episodes 4–6 reuse shared native Three.js staging, deterministic upstream motion helpers, captured editorial overlays, and procedural sound. The new productions explore neural signal visualization, vinyl groove transduction and a fictional geological cross-section. All are in-review pending actual browser and full MP4 inspection. No additional Actions or backend.
+
+## Cinema 4.0 — Cinematic Quality Upgrade
+
+All six Masters films received a source-level director pass. The five 3D films use a shared bounded HDR finish (depth-aware focus, local highlight diffusion, grade and grain) with direct rendering fallback, and selected films use procedural micro-surfaces and shadow lighting. Swiss Motion remains clean 2D with chapter wipes. A separate local-photo parallax module is ready for properly licensed plates; no new photo assets have been added. Quality Lab samples chapter boundaries and thumbnail evidence for own productions. Full browser and MP4 review is still required. No extra Actions or backend.

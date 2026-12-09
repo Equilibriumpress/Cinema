@@ -3,6 +3,7 @@ import {makeStage,chapter,editorial,label,cameraTrack,smooth,line} from '../_sha
 import {hex2w} from '../_shared/cinema-masters/hex-grid.js';
 import {hash} from '../_shared/cinema-masters/upstream-core.js';
 import {SHOTS,COPY} from './scenes';
+import {cutFade} from '../_shared/cinema-masters/cinematic';
 const V=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z);
 const N=54,S=5.1,Z=3.9;
 const peaks=[[-2,-1],[0,-2],[2,-1],[-1,1],[1,1]].map(([q,r],i)=>{const [x,z]=hex2w(q,r);return {x:x*.8,z:z*.8,h:2.0+hash(i+8)*1.65};});
@@ -46,6 +47,7 @@ export function createRenderer(){
  const dots:THREE.Mesh[]=[];const dotGeo=geometry(new THREE.SphereGeometry(.065,10,8));const dm=material(new THREE.MeshBasicMaterial({color:'#c6eef0'}));for(let j=0;j<14;j++)dots.push(mesh(river,dotGeo,dm));
  const arrows=new THREE.Group();model.add(arrows);const am=material(new THREE.MeshBasicMaterial({color:'#d7ad64'}));
  for(const x of [-3.6,-1.8,1.8,3.6]){const arrow=new THREE.Group();arrow.position.set(x,-.25,Z+.3);arrows.add(arrow);mesh(arrow,new THREE.CylinderGeometry(.035,.035,.68,8),am,0,.3,0);mesh(arrow,new THREE.ConeGeometry(.12,.28,10),am,0,.78,0);}
+ const lensPoint=V(0,.65,0);
  const pose=cameraTrack([[0,[8,7.8,15,0,.65,0]],[8,[6,8.5,15,0,.75,0]],[9,[7,7,16,0,.65,0]],[21,[6.8,8,15,0,.8,0]],[33,[3,9.3,15,0,.8,0]],[45,[1.2,6.3,17,0,.45,0]],[54,[7,8.4,15,0,.7,0]]]);
  return t=>{
  t=Math.max(0,Math.min(54,t));const i=chapter(SHOTS,t);
@@ -57,11 +59,11 @@ export function createRenderer(){
  river.visible=erode>.95;arrows.visible=i===1;
  arrows.position.y=.12*Math.sin(t*2.3);
  for(let j=0;j<dots.length;j++)dots[j].position.copy(curve.getPointAt((t*.12+j/dots.length)%1));
- const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);draw();
+ const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);lensPoint.set(0,i===3?-.15:.85,i===3?Z:0);draw({focus:lensPoint,aperture:i===3?.28:.06,bloom:.06,grain:.007,warmth:.25,fade:cutFade(t,[9])});
  if(i===1)label(hud,project(V(-1.8,.2,Z+.3)),100,350,'UPLIFT');
  if(i===2||i===4)label(hud,project(rpts[58]),1370,340,'RIVER VALLEY','#96dce5');
  if(i===3){label(hud,project(V(2.8,-.4,Z)),1390,380,'ROCK LAYERS');label(hud,project(V(-2.9,height(-2.9,Z),Z)),100,275,'SURFACE RELIEF');}
  editorial(hud,'GEOLOGY',SHOTS,t,SHOTS[i].title,COPY[i],'#d7ad64','FICTIONAL TERRAIN / COMPRESSED GEOLOGICAL TIME');
  };
- });
+ },{shadows:true});
 }

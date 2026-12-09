@@ -1,6 +1,7 @@
 import type {ProductionRenderer,RenderContext} from '../../src/renderer/types';
 import {E,seg,snap} from './ease.js';
 import {SHOTS} from './scenes';
+import {chapterReveal} from '../_shared/cinema-masters/transitions';
 import {resolveAssetUrl} from '../../src/renderer/math';
 const W=1920,H=1080,cream='#eeeae2',ink='#17191b',red='#d52d2c';
 export function createRenderer():ProductionRenderer{
@@ -20,7 +21,7 @@ export function createRenderer():ProductionRenderer{
  if(i===0){
   const q=p(u,.1,1.1);rect(90,165,1740*q,110,red);
   c.save();c.beginPath();c.rect(90,300,1740,430);c.clip();text('SWISS',90-(1-p(u,.6,1.7))*850,570,290);text('DESIGN',90+(1-p(u,1.2,2.1))*1200,820,245);c.restore();
-  text('ORDER / CLARITY / FORM',1050,250,42,cream,600);
+  c.globalAlpha=p(u,.7,1.2);text('ORDER / CLARITY / FORM',1050,250,42,cream,600);c.globalAlpha=1;
  }else if(i===1){
   for(const [j,label] of ['Light','Regular','Bold'].entries()){
    const q=p(u,j*.7,j*.7+.8),y=320+j*205;line(90,y+27,1830,y+27,'#92918d');c.globalAlpha=q;text('Aa',90+(1-q)*160,y,180,ink,[300,400,700][j]);text(label,760,y-20,78,ink,[300,400,700][j]);c.globalAlpha=1;
@@ -38,6 +39,7 @@ export function createRenderer():ProductionRenderer{
   const q=p(u,0,1.2);rect(90,145,1740,700,ink);circ(1420,495,310*q,red);text('SWISS',135,425,200,cream);text('DESIGN',135,645,200,cream);text('GRID / TYPE / CONTRAST / SPACE',145,790,34,cream,600);
  }
  line(90,885,1830,885,ink,2);text(['The grid establishes order.','Type sets the hierarchy.','Asymmetry creates balance.','Space directs attention.','Clarity is a design decision.'][i],90,963,50,ink,600);
+ c.save();c.beginPath();c.rect(90,110,1740,760);c.clip();chapterReveal(c,t,SHOTS[i].start,W,870,i===2?red:cream,.36);c.restore();
  text('THE SWISS DESIGN STORY',90,1035,24,ink,600);rect(90,1054,1740,3,'#c7c2b9');rect(90,1054,1740*Math.max(0,Math.min(1,t/50)),3,red);
  },resize(w:number,h:number){if(cv){cv.width=w;cv.height=h;}},dispose(){if(face)document.fonts.delete(face);face=null;cv=null;g=null;}};
 }
