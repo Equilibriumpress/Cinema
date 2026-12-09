@@ -18,6 +18,14 @@ export async function loadMap(root:string,id:string){
  if(img.naturalWidth!==meta.textureSize[0]||img.naturalHeight!==meta.textureSize[1])throw Error('Invalid geographic surface '+id);
  return {meta,buf,img};
 }
+export async function loadDetailGrid(root:string,id:string){
+ const prefix=root+id+'/';const meta=await (await response(prefix+'meta.json')).json() as GeoMeta;
+ if(meta.id!==id||!Number.isInteger(meta.grid)||meta.grid<3||meta.grid>513||!Array.isArray(meta.bounds)||meta.bounds.length!==4||!meta.bounds.every(Number.isFinite))throw Error('Invalid R3 terrain metadata '+id);
+ const raw=await (await response(prefix+'height.bin')).arrayBuffer();
+ if(raw.byteLength!==meta.grid*meta.grid*4)throw Error('Invalid R3 elevation grid '+id);
+ const buf=new Float32Array(raw);for(const n of buf)if(!Number.isFinite(n))throw Error('Invalid R3 height '+id);
+ return {meta,buf};
+}
 export function buildRelief(stage:Stage,asset:Awaited<ReturnType<typeof loadMap>>,width=22){
  const {meta,buf,img}=asset,[x0,y0,x1,y1]=meta.mercator,n=meta.grid,depth=width*(y1-y0)/(x1-x0);
  const lat=(meta.bounds[1]+meta.bounds[3])*.5;
@@ -42,7 +50,7 @@ export function buildRelief(stage:Stage,asset:Awaited<ReturnType<typeof loadMap>
 
 
 // Single Mercator frame with a higher-resolution patch replacing coarse cells.
-export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loadMap>>,detail:Awaited<ReturnType<typeof loadMap>>,width=22,quality?:{anisotropy:number;texturePixels:number;patches:boolean},patchAssets:Awaited<ReturnType<typeof loadMap>>[]=[]){
+export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loadMap>>,detail:Awaited<ReturnType<typeof loadMap>>,width=22,quality?:{anisotropy:number;texturePixels:number;patches:boolean},patchAssets:Awaited<ReturnType<typeof loadMap>>[]=[],detailGrids:Awaited<ReturnType<typeof loadDetailGrid>>[]=[]){
  const m=wide.meta,d=detail.meta,[x0,y0,x1,y1]=m.mercator;
  const depth=width*(y1-y0)/(x1-x0),centerLat=(m.bounds[1]+m.bounds[3])*.5;
  const meters=(x1-x0)*40075016.686/(256*2**m.zoom)*Math.cos(centerLat*rad);
@@ -50,11 +58,13 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  const coords=(lon:number,lat:number)=>{const [x,y]=merc(lon,lat,m.zoom);return [(x-x0)/(x1-x0),(y-y0)/(y1-y0)] as const;};
  const [u0,v0]=coords(d.bounds[0],d.bounds[3]),[u1,v1]=coords(d.bounds[2],d.bounds[1]);
  if(!(u0>0&&v0>0&&u1<1&&v1<1&&u1>u0&&v1>v0))throw Error('Local relief must lie inside regional extent');
- const sample=(a:typeof wide,u:number,v:number)=>{const n=a.meta.grid,x=Math.max(0,Math.min(n-1,u*(n-1))),y=Math.max(0,Math.min(n-1,v*(n-1))),i=Math.min(n-2,Math.floor(x)),j=Math.min(n-2,Math.floor(y)),f=x-i,g=y-j;
+ const sample=(a:{meta:GeoMeta;buf:Float32Array},u:number,v:number)=>{const n=a.meta.grid,x=Math.max(0,Math.min(n-1,u*(n-1))),y=Math.max(0,Math.min(n-1,v*(n-1))),i=Math.min(n-2,Math.floor(x)),j=Math.min(n-2,Math.floor(y)),f=x-i,g=y-j;
  return (a.buf[j*n+i]*(1-f)+a.buf[j*n+i+1]*f)*(1-g)+(a.buf[(j+1)*n+i]*(1-f)+a.buf[(j+1)*n+i+1]*f)*g;};
  const ease=(v:number)=>{const t=Math.max(0,Math.min(1,v/.09));return t*t*(3-2*t);};
+ const zones: {asset:Awaited<ReturnType<typeof loadDetailGrid>>;a:number;b:number;c:number;d:number}[]=[];
+ for(const asset of detailGrids){const [a,b]=coords(asset.meta.bounds[0],asset.meta.bounds[3]),[c,d]=coords(asset.meta.bounds[2],asset.meta.bounds[1]);if(a>u0&&b>v0&&c<u1&&d<v1&&c>a&&d>b&&!zones.some(z=>a<z.c&&c>z.a&&b<z.d&&d>z.b))zones.push({asset,a,b,c,d});}
  const elevation=(u:number,v:number)=>{const coarse=sample(wide,u,v);if(u<u0||u>u1||v<v0||v>v1)return coarse;
- const a=(u-u0)/(u1-u0),b=(v-v0)/(v1-v0),q=ease(Math.min(a,b,1-a,1-b));return coarse+(sample(detail,a,b)-coarse)*q;};
+ const a=(u-u0)/(u1-u0),b=(v-v0)/(v1-v0),q=ease(Math.min(a,b,1-a,1-b));let h=coarse+(sample(detail,a,b)-coarse)*q;for(const z of zones){if(u<z.a||u>z.c||v<z.b||v>z.d)continue;const x=(u-z.a)/(z.c-z.a),y=(v-z.b)/(z.d-z.b),w=ease(Math.min(x,y,1-x,1-y));h+=(sample(z.asset,x,y)-h)*w;break;}return h;};
  const point=(lon:number,lat:number,lift=0)=>{const [u,v]=coords(lon,lat);return new THREE.Vector3((u-.5)*width,Math.max(0,elevation(u,v))*vertical+lift,(v-.5)*depth);};
  const sea=(lon:number,lat:number,lift=0)=>{const [u,v]=coords(lon,lat);return new THREE.Vector3((u-.5)*width,lift,(v-.5)*depth);};
  const gpu=stage.renderer.capabilities;
@@ -77,12 +87,12 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  const ordered=(a:number[])=>a.sort((x,y)=>x-y).filter((x,i,arr)=>i===0||x-arr[i-1]>1e-10);
  const axis=(n:number,a=0,b=1)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
  const xs=ordered([...axis(m.grid),u0,u1]),ys=ordered([...axis(m.grid),v0,v1]);
- const px=ordered([...axis(d.grid,u0,u1),...xs.filter(u=>u>=u0&&u<=u1)]),py=ordered([...axis(d.grid,v0,v1),...ys.filter(v=>v>=v0&&v<=v1)]);
- const geometry=(x:number[],y:number[],local:boolean)=>{
+ const px=ordered([...axis(d.grid,u0,u1),...xs.filter(u=>u>=u0&&u<=u1),...zones.flatMap(z=>[z.a,z.c])]),py=ordered([...axis(d.grid,v0,v1),...ys.filter(v=>v>=v0&&v<=v1),...zones.flatMap(z=>[z.b,z.d])]);
+ const geometry=(x:number[],y:number[],local:boolean,zone=false)=>{
   const pos:number[]=[],uv:number[]=[],idx:number[]=[];
   for(const v of y)for(const u of x){pos.push((u-.5)*width,Math.max(0,elevation(u,v))*vertical,(v-.5)*depth);uv.push(local?(u-u0)/(u1-u0):u,local?1-(v-v0)/(v1-v0):1-v);}
   for(let j=0;j<y.length-1;j++)for(let i=0;i<x.length-1;i++){
-   const u=(x[i]+x[i+1])/2,v=(y[j]+y[j+1])/2;if(!local&&u>u0&&u<u1&&v>v0&&v<v1)continue;
+   const u=(x[i]+x[i+1])/2,v=(y[j]+y[j+1])/2;if(!local&&u>u0&&u<u1&&v>v0&&v<v1)continue;if(local&&!zone&&zones.some(z=>u>z.a&&u<z.c&&v>z.b&&v<z.d))continue;
    const a=j*x.length+i,b=a+x.length;idx.push(a,b,a+1,b,b+1,a+1);
   }
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
@@ -111,6 +121,9 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  detailMaterial.customProgramCacheKey=()=> 'cinema-nested-relief-v2-'+patches.length;
  stage.mesh(group,geometry(xs,ys,false),regionalMaterial);
  stage.mesh(group,geometry(px,py,true),detailMaterial);
+ // Detail geometry is localized; border vertices are shared with the base grid.
+ // Fade the added sampling to the base elevation at each edge.
+ for(const z of zones){const xx=ordered([...axis(z.asset.meta.grid,z.a,z.c),...px.filter(u=>u>=z.a&&u<=z.c)]),yy=ordered([...axis(z.asset.meta.grid,z.b,z.d),...py.filter(v=>v>=z.b&&v<=z.d)]);stage.mesh(group,geometry(xx,yy,true,true),detailMaterial);}
  stage.mesh(group,new THREE.BoxGeometry(width,.12,depth),stage.material(new THREE.MeshStandardMaterial({color:'#162f3d',roughness:1})),0,-.07,0);
- return {group,point,sea,coords,width,depth,elevationMeters:(lon:number,lat:number)=>{const [u,v]=coords(lon,lat);return elevation(u,v);},verticalScale:vertical,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),fidelityDiagnostics:{anisotropy:localTexture.anisotropy,textureScale:ratio,patches:patches.length,texturePixels:Math.round(allPixels*ratio*ratio)},dispose(){regionalTexture.dispose();localTexture.dispose();patches.forEach(p=>p.texture.dispose());}};
+ return {group,point,sea,coords,width,depth,groundAtWorld:(x:number,z:number)=>Math.max(0,elevation(x/width+.5,z/depth+.5))*vertical,elevationMeters:(lon:number,lat:number)=>{const [u,v]=coords(lon,lat);return elevation(u,v);},verticalScale:vertical,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),fidelityDiagnostics:{anisotropy:localTexture.anisotropy,textureScale:ratio,patches:patches.length,detailGeometry:zones.map(z=>({id:z.asset.meta.id,grid:z.asset.meta.grid})),texturePixels:Math.round(allPixels*ratio*ratio)},dispose(){regionalTexture.dispose();localTexture.dispose();patches.forEach(p=>p.texture.dispose());}};
 }

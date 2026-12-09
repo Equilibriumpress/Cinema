@@ -1,0 +1,3 @@
+# In review
+
+Source-level review: duration 80s / 2400 frames; ordered scene and subtitle timing; R2 asset reuse; deterministic absolute-time camera; optional native DEM and real building data. Inspect 0.5s, 1, 12, 14, 24, 26, 39, 41, 56, 58, 69, 71, 79s. Verify globe blend, camera clearance, labels, photo crops, detail seams, route direction and audio sync; seek forwards/backwards and export full H.264/AAC MP4. No visual or device playback evidence yet. Existing Pages deployment only. If supplement fetch fails, retain R2 terrain/footprints and report missing sources. Tram alignment and real camera-matched photograph poses are not claimed.

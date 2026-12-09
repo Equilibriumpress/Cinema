@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 3,
+  "reuseAssets": "lisbon-geographic-city-r2",
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "verticalExaggeration": 2.2
+  },
+  "details": [
+    {
+      "id": "dem-alfama",
+      "bounds": [
+        -9.142,
+        38.703,
+        -9.121,
+        38.721
+      ],
+      "zoom": 15,
+      "grid": 513
+    },
+    {
+      "id": "dem-baixa",
+      "bounds": [
+        -9.146,
+        38.698,
+        -9.129,
+        38.7025
+      ],
+      "zoom": 15,
+      "grid": 257
+    },
+    {
+      "id": "dem-belem",
+      "bounds": [
+        -9.231,
+        38.682,
+        -9.2,
+        38.702
+      ],
+      "zoom": 14,
+      "grid": 513
+    }
+  ],
+  "buildingDistricts": [
+    {
+      "id": "baixa",
+      "bounds": [
+        -9.145,
+        38.7,
+        -9.128,
+        38.712
+      ],
+      "focus": [
+        -9.13655,
+        38.70775
+      ],
+      "maxFeatures": 600
+    },
+    {
+      "id": "belem",
+      "bounds": [
+        -9.228,
+        38.685,
+        -9.203,
+        38.701
+      ],
+      "focus": [
+        -9.216,
+        38.6916
+      ],
+      "maxFeatures": 600
+    }
+  ],
+  "attribution": "See R2 sources.json and CREDITS.md"
+}

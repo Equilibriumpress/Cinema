@@ -174,7 +174,7 @@ def prepare_buildings(travel,root,small=False):
                 cx=sum(p[0] for p in ring[:-1])/(len(ring)-1);cy=sum(p[1] for p in ring[:-1])/(len(ring)-1)
                 features.append({"id":item["id"],"ring":ring,"height":height,"estimated":estimated,"center":[cx,cy]})
             if len(features)<20:raise ValueError("Insufficient real building footprints")
-            features.sort(key=lambda f:km(f["center"],[-9.1335,38.712]))
+            features.sort(key=lambda f:km(f["center"],spec.get("focus",[-9.1335,38.712])))
             features=features[:spec["maxFeatures"]]
             result={"source":endpoint,"bounds":spec["bounds"],"attribution":"© OpenStreetMap contributors · ODbL","features":features}
             (root/"buildings.json").write_text(json.dumps(result,separators=(",",":"))+"\n")
@@ -311,10 +311,55 @@ def prepare_fidelity(config,root,production,baseline):
     (root/"asset-status.json").write_text(json.dumps(report,indent=2)+"\n")
     print("FIDELITY SUMMARY",production,json.dumps({"maps":[(m["id"],m["status"],m.get("textureSize")) for m in report["maps"]],"patches":[(m["id"],m["status"]) for m in report["patches"]],"routeMatchesPreviousPublished":report["routeMatchesPreviousPublished"],"buildings":report["buildings"],"complete":report["complete"]}),flush=True)
 
+def prepare_cinematography(config,root,production):
+    """Reuse R2 photography and maps; prepare bounded, native DEM detail and extra OSM districts."""
+    root.mkdir(parents=True,exist_ok=True)
+    report={"version":3,"reuseAssets":config["reuseAssets"],"details":[]}
+    for spec in config.get("details",[]):
+        entry={"id":spec["id"]}
+        folder=root/spec["id"]
+        try:
+            w,s,e,n=spec["bounds"];z=spec["zoom"]
+            a,b=merc(w,n,z);c,d=merc(e,s,z)
+            dem,crop,count=mosaic(config["terrain"]["url"],z,(a,b,c,d),64)
+            native=max(3,math.floor(min(c-a,d-b)))
+            grid=min(spec["grid"],native)
+            rgb=np.asarray(dem,dtype=np.float32);h=rgb[:,:,0]*256+rgb[:,:,1]+rgb[:,:,2]/256-32768
+            values=np.asarray(Image.fromarray(h.astype("float32")).transform((grid,grid),Image.Transform.EXTENT,crop,Image.Resampling.BILINEAR),dtype="<f4")
+            if not np.all(np.isfinite(values)) or values.min()<-12000 or values.max()>10000:raise ValueError("Invalid native DEM")
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/"height.bin").write_bytes(values.tobytes(order="C"))
+            meta={"id":spec["id"],"bounds":spec["bounds"],"zoom":z,"grid":grid,"nativeSourcePixels":[round(c-a,1),round(d-b,1)],"sha256":hashlib.sha256((folder/"height.bin").read_bytes()).hexdigest()}
+            (folder/"meta.json").write_text(json.dumps(meta,indent=2)+"\n")
+            entry.update(meta,status="ready")
+        except Exception as exc:
+            shutil.rmtree(folder,ignore_errors=True)
+            entry.update(status="missing",error=str(exc))
+        report["details"].append(entry)
+        print("R3 DEM",production,entry,flush=True)
+    features={};districts=[]
+    for spec in config.get("buildingDistricts",[]):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=pathlib.Path(tmp)
+            result=prepare_buildings({"buildings":spec},out)
+            districts.append({"id":spec["id"],**result})
+            if result["status"]=="ready":
+                for f in json.loads((out/"buildings.json").read_text())["features"]:features[f["id"]]=f
+    if features:
+        (root/"buildings.json").write_text(json.dumps({"features":list(features.values()),"attribution":"© OpenStreetMap contributors · ODbL"},separators=(",",":"))+"\n")
+    else:(root/"buildings.json").unlink(missing_ok=True)
+    report["buildings"]={"status":"ready" if features else "not-requested" if not districts else "missing","features":len(features),"districts":districts}
+    (root/"asset-status.json").write_text(json.dumps(report,indent=2)+"\n")
+    print("R3 SUPPLEMENTS",production,report,flush=True)
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--dist",action="store_true");args=parser.parse_args()
     for source in sorted((ROOT/"productions").glob("*/sources.json")):
         config=json.loads(source.read_text())
+        if config.get("reuseAssets"):
+            root=ROOT/("dist" if args.dist else "public")/"geographic"/source.parent.name
+            prepare_cinematography(config,root,source.parent.name)
+            continue
         if not all(k in config for k in ("world","terrain","imagery","maps")):continue
         root=ROOT/("dist" if args.dist else "public")/"geographic"/source.parent.name
         if "fidelity" in config:

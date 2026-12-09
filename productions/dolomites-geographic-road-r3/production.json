@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dolomites-geographic-road-r3",
+  "code": "CIN-22",
+  "title": "The Dolomites R3",
+  "subtitle": "An Alpine Road Journey",
+  "description": "Alpine Cinematography edition. Destination-specific camera, localized real DEM geometry and original photography. R2 retained as a separate benchmark.",
+  "seriesId": "geographic-road-cinema",
+  "episodeNumber": 3,
+  "styleId": "map-explainer",
+  "styleName": "Geographic Road Cinema",
+  "rendererId": "threejs",
+  "duration": 80,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 0.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "arrival",
+      "title": "The Dolomites",
+      "start": 0,
+      "end": 13,
+      "summary": "Authentic photo opening, globe-to-region arrival."
+    },
+    {
+      "id": "ortisei",
+      "title": "Ortisei",
+      "start": 13,
+      "end": 25,
+      "summary": "Start in Ortisei, in Val Gardena."
+    },
+    {
+      "id": "gardena",
+      "title": "Passo Gardena",
+      "start": 25,
+      "end": 40,
+      "summary": "Follow the road up to Passo Gardena."
+    },
+    {
+      "id": "giau",
+      "title": "Passo Giau",
+      "start": 40,
+      "end": 57,
+      "summary": "Cross Passo Giau beneath Ra Gusela."
+    },
+    {
+      "id": "braies",
+      "title": "Lago di Braies",
+      "start": 57,
+      "end": 70,
+      "summary": "Finish on the shores of Lago di Braies."
+    },
+    {
+      "id": "finale",
+      "title": "The Dolomites",
+      "start": 70,
+      "end": 80,
+      "summary": "Four stops through the Dolomites."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural score"
+  },
+  "assets": [
+    {
+      "path": "geographic/world-land.geojson",
+      "type": "data",
+      "author": "Natural Earth",
+      "license": "Public domain"
+    },
+    {
+      "path": "geographic/dolomites-geographic-road-r2/",
+      "type": "data",
+      "author": "Mapzen / AWS Terrain Tiles; EOX; OpenStreetMap contributors",
+      "license": "Source-specific terms; see credits"
+    },
+    {
+      "path": "geographic/dolomites-geographic-road-r2/photos/ortisei.jpg",
+      "type": "texture",
+      "author": "Pufacz",
+      "license": "Public domain"
+    },
+    {
+      "path": "geographic/dolomites-geographic-road-r2/photos/gardena.jpg",
+      "type": "texture",
+      "author": "Dmitry Djouce",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "geographic/dolomites-geographic-road-r2/photos/giau.jpg",
+      "type": "texture",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "geographic/dolomites-geographic-road-r2/photos/braies.jpg",
+      "type": "texture",
+      "author": "Maxagace",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "geographic/dolomites-geographic-road-r3/",
+      "type": "data",
+      "author": "AWS Terrain Tiles; OpenStreetMap contributors",
+      "license": "Source-specific terms; see credits"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 10000000
+  },
+  "licensing": {
+    "code": "MIT; shared Lemo-Opuscar interpolation",
+    "media": "Individual Commons photo licenses, Natural Earth public domain, terrain terms, EOX CC BY 4.0, OSM ODbL, original score",
+    "attribution": "See CREDITS.md and sources.json"
+  }
+}

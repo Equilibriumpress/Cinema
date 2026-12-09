@@ -29,11 +29,12 @@ export function buildTravelRoute(stage:Stage,map:MapModel,data:PreparedRoute,acc
  });
  const total=data.distanceMeters;
  const profile=Array.from({length:160},(_,i)=>{let d=total*i/159;let j=0;while(j<segments.length-1&&d>segments[j].distance){d-=segments[j].distance;j++;}const p=segments[j].locate(d/segments[j].distance);return map.elevationMeters(p[0],p[1]);});
- return {segments,total,profile};
+ const bases=segments.map(seg=>new Float32Array(seg.mesh.geometry.getAttribute('position').array));const setWidth=(factor:number)=>{for(const [j,seg] of segments.entries()){const a=seg.mesh.geometry.getAttribute('position'),base=bases[j];for(let i=0;i<a.count;i+=2){const k=i*3,x=(base[k]+base[k+3])/2,z=(base[k+2]+base[k+5])/2,dx=(base[k]-base[k+3])/2,dz=(base[k+2]-base[k+5])/2,len=Math.hypot(dx,dz)||1;const w=half*factor;a.setX(i,x+dx/len*w);a.setZ(i,z+dz/len*w);a.setX(i+1,x-dx/len*w);a.setZ(i+1,z-dz/len*w);}a.needsUpdate=true;}};
+ return {segments,total,profile,material,setWidth};
 }
-export function buildCityBuildings(stage:Stage,map:MapModel,data:Building[]){
+export function buildCityBuildings(stage:Stage,map:MapModel,data:Building[],limit=1200){
  const geometries:THREE.BufferGeometry[]=[];
- for(const b of data.slice(0,1200)){
+ for(const b of data.slice(0,limit)){
   if(b.ring.length<4||!Number.isFinite(b.height)||b.height<=0)continue;
   const center=map.point(...b.center);const shape=new THREE.Shape();
   b.ring.slice(0,-1).forEach((ll,i)=>{const p=map.point(...ll);if(i)shape.lineTo(p.x,-p.z);else shape.moveTo(p.x,-p.z);});shape.closePath();

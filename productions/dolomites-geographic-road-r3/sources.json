@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 3,
+  "reuseAssets": "dolomites-geographic-road-r2",
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "verticalExaggeration": 1.55
+  },
+  "details": [
+    {
+      "id": "dem-ortisei",
+      "bounds": [
+        11.633,
+        46.544,
+        11.706,
+        46.602
+      ],
+      "zoom": 13,
+      "grid": 513
+    },
+    {
+      "id": "dem-gardena",
+      "bounds": [
+        11.776,
+        46.527,
+        11.845,
+        46.574
+      ],
+      "zoom": 14,
+      "grid": 513
+    },
+    {
+      "id": "dem-giau",
+      "bounds": [
+        12.018,
+        46.453,
+        12.09,
+        46.509
+      ],
+      "zoom": 14,
+      "grid": 513
+    },
+    {
+      "id": "dem-braies",
+      "bounds": [
+        12.051,
+        46.671,
+        12.119,
+        46.725
+      ],
+      "zoom": 14,
+      "grid": 513
+    }
+  ],
+  "buildingDistricts": [],
+  "attribution": "See R2 sources.json and CREDITS.md"
+}
