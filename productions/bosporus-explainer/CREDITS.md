@@ -1,0 +1,3 @@
+# Credits and factual scope
+
+EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017). CC BY 4.0. Imagery transformed into scene-specific, cropped, graded and relief-shaded textures. No standalone source mosaic or tile archive is redistributed. https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Natural Earth world land geometry, public domain, Git blob 04811d72fff2701ec67587e30ad8942675b511e3. See sources.json. All geographic overlays are editorial illustrations; no live traffic, nautical chart or surveyed section. Original procedural score. Original map-explainer's globe construction and shared MIT interpolation informed this production. See UPSTREAM-LICENSE.md.

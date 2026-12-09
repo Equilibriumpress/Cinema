@@ -1,0 +1,3 @@
+# Production review — in review
+
+Source-level review: seven continuous scenes, 58 s, 1740 requested frames, native 1920×1080. All positions are absolute-time, local asset preparation is isolated, no remote map calls during playback. Native capture composites the Three.js canvas and 2D labels. Cross-section and movements labelled schematic. Terrain and derivative imagery source preparation must succeed in Pages; if imagery is unavailable the real terrain-only palette is explicitly shown. No rendered-frame or full H.264/AAC export evidence yet. Inspect 0.5, 5.7, 6.3, 12.8, 16.5, 20.3, 24, 28.5, 34, 43, 49.5, 55 and 57.9 seconds; test repeat seeks and full export. No automatic test Actions.

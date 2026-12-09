@@ -87,3 +87,6 @@ Original test code remains upstream MIT; existing style-specific media and font 
 
 ## Official finished film references
 The native player uses unmodified publisher-hosted files with attribution and original source links, not copied MP4 files. Six narration-restricted films and living-screencast are source-only; OPUSCAR 98 is also source-only. Upstream CC BY 4.0 covers licensable contributions only; third-party media and marks retain their terms. See showcase/ORIGINAL-FILMS.md and the pinned upstream LICENSE. No third-party permission is inferred from a video being public.
+
+## Cinema Geographic
+Natural Earth land GeoJSON (public domain), AWS Terrain Tiles (source-specific attribution https://github.com/tilezen/joerd/blob/master/docs/attribution.md), EOxCloudless 2016 derived scene textures (CC BY 4.0; attribution in each film), original procedural audio. Lemo-Opuscar MIT globe method and shared interpolation retain notice. No upstream Hormuz regional imagery or narration reused.

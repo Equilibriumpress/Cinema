@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bosporus-explainer",
+  "code": "CIN-16",
+  "title": "The Bosporus",
+  "subtitle": "The Waterway Between Two Continents",
+  "description": "A 58-second geographic film exploring the Bosporus and Istanbul through real terrain, satellite imagery where available, a globe and an illustrative cross-section.",
+  "seriesId": "cinema-geographic",
+  "episodeNumber": 1,
+  "styleId": "map-explainer",
+  "styleName": "Cinema Geographic · 3D Map Explainer",
+  "rendererId": "threejs",
+  "duration": 58,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 16.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "globe",
+      "title": "The Bosporus",
+      "start": 0,
+      "end": 6,
+      "summary": "The globe rotates toward Istanbul."
+    },
+    {
+      "id": "region",
+      "title": "Between two seas",
+      "start": 6,
+      "end": 13,
+      "summary": "Wide relief descends toward Istanbul."
+    },
+    {
+      "id": "narrows",
+      "title": "A narrow crossing",
+      "start": 13,
+      "end": 20,
+      "summary": "Close view of the channel and opposite shores."
+    },
+    {
+      "id": "section",
+      "title": "Beneath the surface",
+      "start": 20,
+      "end": 28,
+      "summary": "Illustrative cross-section, not surveyed depth."
+    },
+    {
+      "id": "flow",
+      "title": "A maritime connection",
+      "start": 28,
+      "end": 39,
+      "summary": "Schematic bidirectional motion follows the geographic corridor."
+    },
+    {
+      "id": "city",
+      "title": "One city, two continents",
+      "start": 39,
+      "end": 49,
+      "summary": "Oblique relief of the city and ferry connections."
+    },
+    {
+      "id": "finale",
+      "title": "The Bosporus",
+      "start": 49,
+      "end": 58,
+      "summary": "Pull back from the region to the globe."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural ambient score, restrained low strings and pulses."
+  },
+  "assets": [
+    {
+      "path": "geographic/world-land.geojson",
+      "type": "data",
+      "author": "Natural Earth",
+      "license": "Public domain"
+    },
+    {
+      "path": "geographic/bosporus-explainer/",
+      "type": "data",
+      "author": "Mapzen / AWS Terrain Tiles; EOX IT Services GmbH",
+      "license": "Terrain source terms; Sentinel-2 cloudless 2016 CC BY 4.0"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 10000000
+  },
+  "licensing": {
+    "code": "MIT; shared Lemo-Opuscar interpolation",
+    "media": "Natural Earth public domain; AWS terrain attribution; EOX 2016 CC BY 4.0 derivative; original procedural music",
+    "attribution": "See CREDITS.md and sources.json"
+  }
+}

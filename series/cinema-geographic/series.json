@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cinema-geographic",
+  "title": "Cinema Geographic",
+  "tagline": "The geography behind familiar places.",
+  "description": "Cinematic geographic essays built with geographic terrain, globe transitions and clear explanatory illustrations.",
+  "styleId": "map-explainer",
+  "styleName": "Cinema Geographic",
+  "rendererId": "threejs",
+  "aspectRatio": "16:9",
+  "defaultResolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "identity": {
+    "accentColor": "#e8ba73",
+    "paperTone": "#f4ecd8",
+    "inkTone": "#091723",
+    "displayFont": "Georgia",
+    "bodyFont": "sans-serif"
+  },
+  "thumbnailGuidelines": {
+    "composition": "Recognizable relief, large clear title, one focal waterway.",
+    "aspectRatio": "16:9",
+    "overlayRule": "Protect map labels and title safe zones."
+  },
+  "narrativeFormat": [
+    "Globe",
+    "Regional context",
+    "Geographic close-up",
+    "Explanatory section",
+    "Human geography",
+    "Return to globe"
+  ],
+  "publicationTemplate": {
+    "titlePattern": "{Title} | Cinema Geographic",
+    "tags": [
+      "geography",
+      "3d map",
+      "cinema geographic"
+    ]
+  },
+  "license": "MIT code, source-specific media licenses"
+}

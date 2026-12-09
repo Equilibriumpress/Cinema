@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "world": {
+    "path": "geographic/world-land.geojson",
+    "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson",
+    "blobSha": "04811d72fff2701ec67587e30ad8942675b511e3",
+    "license": "Public domain"
+  },
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "verticalExaggeration": 5
+  },
+  "imagery": {
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "license": "CC BY 4.0 (2016 layer)",
+    "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)",
+    "use": "Cropped, color-graded, relief-shaded single-purpose film surfaces only; no source tile archive or tile service."
+  },
+  "maps": [
+    {
+      "id": "regional",
+      "bounds": [
+        26.4,
+        39.85,
+        31.7,
+        42.4
+      ],
+      "zoom": 8,
+      "grid": 129,
+      "textureWidth": 1600
+    },
+    {
+      "id": "local",
+      "bounds": [
+        28.86,
+        40.95,
+        29.24,
+        41.28
+      ],
+      "zoom": 12,
+      "grid": 257,
+      "textureWidth": 2048
+    }
+  ],
+  "facts": [
+    {
+      "source": "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=&place=&subjectid=1115068",
+      "statement": "The Bosporus separates European Turkey and Asian Turkey."
+    },
+    {
+      "source": "https://www.imo.org/en/mediacentre/pages/whatsnew-2500.aspx",
+      "statement": "Marmara ferries operate in Türkiye."
+    },
+    {
+      "source": "https://bosporus.org/about/",
+      "statement": "The Bosporus runs through Istanbul and connects the Black Sea to the Sea of Marmara."
+    }
+  ],
+  "limits": "The cross-section is a conceptual model, not measured bathymetry. Route and ferry lines indicate broad connections only, not navigational tracks or live AIS. No numerical depth or traffic claims."
+}

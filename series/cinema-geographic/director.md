@@ -1,0 +1,2 @@
+# Cinema Geographic
+Native 16:9 30 fps, roughly one minute. One geographic question per episode. Dark ocean, muted real relief, amber editorial accents, no simulated live data. Globe to region to detail, explanatory section only when useful, then return to geographic context. Use verified local map assets and attribute imagery on screen. Keep terrain elevation and any conceptual section clearly distinguished. The original Lemo-Opuscar map explainer inspires camera tracks, multiple scales and composited text, not its script or regional data. The Bosporus is episode 1.

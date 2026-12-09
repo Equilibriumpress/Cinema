@@ -1,0 +1,50 @@
+{
+  "publishTitle": "The Bosporus | Istanbul Between Europe and Asia – 3D Map Explainer",
+  "shortDescription": "Explore the geography of Istanbul and the Bosporus in a cinematic 3D map film.",
+  "longDescription": "A geographic journey from the globe to Istanbul, the Black Sea and the Sea of Marmara. Real elevation data, geographic relief, a conceptual cross-section, schematic maritime connections and an original ambient score. Land relief is exaggerated 5×. Cross-section and route movements are illustrative, not navigation data.\n\nTerrain: Mapzen / AWS Terrain Tiles https://registry.opendata.aws/terrain-tiles/ ; attribution https://github.com/tilezen/joerd/blob/master/docs/attribution.md\nImagery, where present: EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; cropped and shaded film textures. World land: Natural Earth (public domain) https://www.naturalearthdata.com/.\nOriginal motion interpolation: Lemo-Opuscar by Lemomo (LemoLab), MIT.",
+  "tags": [
+    "Bosporus",
+    "Bosphorus",
+    "Istanbul",
+    "Türkiye",
+    "Black Sea",
+    "Sea of Marmara",
+    "geography",
+    "3D map",
+    "terrain",
+    "Europe and Asia",
+    "cinema geographic"
+  ],
+  "category": "Education",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "The Bosporus"
+    },
+    {
+      "time": "00:06",
+      "title": "Between two seas"
+    },
+    {
+      "time": "00:13",
+      "title": "A narrow crossing"
+    },
+    {
+      "time": "00:20",
+      "title": "Beneath the surface"
+    },
+    {
+      "time": "00:28",
+      "title": "A maritime connection"
+    },
+    {
+      "time": "00:39",
+      "title": "One city, two continents"
+    },
+    {
+      "time": "00:49",
+      "title": "The Bosporus"
+    }
+  ]
+}
