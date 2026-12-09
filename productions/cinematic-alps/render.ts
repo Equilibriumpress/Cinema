@@ -9,7 +9,7 @@ const ease=(x:number)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 const ridge=[[0,.46],[.07,.51],[.17,.54],[.25,.58],[.34,.63],[.42,.65],[.46,.54],[.50,.65],[.58,.57],[.63,.65],[.69,.55],[.74,.65],[.81,.78],[.88,.70],[.94,.76],[1,.77]];
 async function load(id:string){const src=sources.photos.find(p=>p.id===id)!;const img=new Image();img.src=resolveAssetUrl(P+id+'.jpg');
  try{await img.decode();}catch{throw Error('Missing licensed photo '+id+'. See landscape asset-status.json.');}
- if(img.naturalWidth!==src.width||img.naturalHeight!==src.height)throw Error('Unexpected original dimensions: '+id);
+ if(![src,...(src.alternatives||[])].some(p=>img.naturalWidth===p.width&&img.naturalHeight===p.height))throw Error('Unexpected licensed photo dimensions: '+id+' ('+img.naturalWidth+'×'+img.naturalHeight+')');
  const canvas=document.createElement('canvas'),scale=Math.min(1,2560/img.naturalWidth);canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);canvas.getContext('2d')!.drawImage(img,0,0,canvas.width,canvas.height);return canvas;}
 function split(source:HTMLCanvasElement){const fg=document.createElement('canvas');fg.width=source.width;fg.height=source.height;const g=fg.getContext('2d')!;g.drawImage(source,0,0);
  const image=g.getImageData(0,0,fg.width,fg.height),pixels=image.data;let j=0;
