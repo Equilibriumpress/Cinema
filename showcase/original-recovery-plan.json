@@ -1,0 +1,1935 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "googleFontsCommit": "86aced91de05cd4f96a06838124cca45be337b2b",
+  "data": [
+    {
+      "path": "styles/archive-lighttable/demo/voice/out/dur.json",
+      "sha": "2ea7fed5afca19c444889dd38be6cb9701764752",
+      "bytes": 100,
+      "dest": "upstream/demos/archive-lighttable/voice/out/dur.json"
+    },
+    {
+      "path": "styles/archive-lighttable/demo/voice/out/words.json",
+      "sha": "853a6cbf1a3e0abf4a898285696ddc98e45ce4b9",
+      "bytes": 1131,
+      "dest": "upstream/demos/archive-lighttable/voice/out/words.json"
+    },
+    {
+      "path": "styles/ascii-crt/demo/music/score.json",
+      "sha": "08a2bf15a06da5cac6de212500c5f20541697881",
+      "bytes": 3134,
+      "dest": "upstream/demos/ascii-crt/music/score.json"
+    },
+    {
+      "path": "styles/data-physical/demo/voice/out/dur.json",
+      "sha": "b0368ca61faf75e1dfdd787f589416b1ab58f709",
+      "bytes": 97,
+      "dest": "upstream/demos/data-physical/voice/out/dur.json"
+    },
+    {
+      "path": "styles/data-physical/demo/voice/out/words.json",
+      "sha": "e649d16ee0f51ae29a0d55eba97ffbe5e54463da",
+      "bytes": 1443,
+      "dest": "upstream/demos/data-physical/voice/out/words.json"
+    },
+    {
+      "path": "styles/firefly-pointillism/demo/vo/lines.json",
+      "sha": "a6338240b4bd8fe0a078917e3ddf04c78c0268d0",
+      "bytes": 1475,
+      "dest": "upstream/demos/firefly-pointillism/vo/lines.json"
+    },
+    {
+      "path": "styles/firefly-pointillism/demo/vo/wav/dur.json",
+      "sha": "aba8bd32a03cd9ebba65e73275249e0d841882e7",
+      "bytes": 241,
+      "dest": "upstream/demos/firefly-pointillism/vo/wav/dur.json"
+    },
+    {
+      "path": "styles/firefly-pointillism/demo/vo/wav/words.json",
+      "sha": "439f895ed2f3539b533b4be87976ecd78fc22ded",
+      "bytes": 1715,
+      "dest": "upstream/demos/firefly-pointillism/vo/wav/words.json"
+    },
+    {
+      "path": "styles/glass-product/demo/music/score.json",
+      "sha": "0f66bfc9b779f9c2558cdc33ea0ee4b59e593e9f",
+      "bytes": 2524,
+      "dest": "upstream/demos/glass-product/music/score.json"
+    },
+    {
+      "path": "styles/lidar-survey/demo/voice/out/dur.json",
+      "sha": "1399c6269b5fe73c89c5ec48e893496c09d9d6e8",
+      "bytes": 157,
+      "dest": "upstream/demos/lidar-survey/voice/out/dur.json"
+    },
+    {
+      "path": "styles/lidar-survey/demo/voice/out/words.json",
+      "sha": "23366b3e877ebc30a2a01b9e33b5cd2e7443f0b5",
+      "bytes": 1790,
+      "dest": "upstream/demos/lidar-survey/voice/out/words.json"
+    },
+    {
+      "path": "styles/lowpoly-island/demo/music/score.json",
+      "sha": "44ba5143ad7718e5bd48b502a89e8652ba0600c0",
+      "bytes": 41586,
+      "dest": "upstream/demos/lowpoly-island/music/score.json"
+    },
+    {
+      "path": "styles/microscope/demo/voice/out/dur.json",
+      "sha": "ab69f7bf4439062ff7d9be58ab942419bf466a6b",
+      "bytes": 100,
+      "dest": "upstream/demos/microscope/voice/out/dur.json"
+    },
+    {
+      "path": "styles/microscope/demo/voice/out/words.json",
+      "sha": "a965787541856992522b43416a8426e2c1b7f07c",
+      "bytes": 1411,
+      "dest": "upstream/demos/microscope/voice/out/words.json"
+    },
+    {
+      "path": "styles/oscilloscope-math/demo/tex/formulas.json",
+      "sha": "130a324bc5d175c7f30733a7faca811473583190",
+      "bytes": 63357,
+      "dest": "upstream/demos/oscilloscope-math/tex/formulas.json"
+    },
+    {
+      "path": "styles/oscilloscope-math/demo/voice/lines.json",
+      "sha": "be21b16abdaa62ce591221c53e91d2e1aa30c86c",
+      "bytes": 1344,
+      "dest": "upstream/demos/oscilloscope-math/voice/lines.json"
+    },
+    {
+      "path": "styles/oscilloscope-math/demo/voice/subs.json",
+      "sha": "90ea22f7c78059994bdf6c9f9bbb72297701bb7d",
+      "bytes": 1726,
+      "dest": "upstream/demos/oscilloscope-math/voice/subs.json"
+    },
+    {
+      "path": "styles/risograph/demo/music/score.json",
+      "sha": "0f9cd4378b8a16b06a80a8860218206b75ab92a8",
+      "bytes": 8534,
+      "dest": "upstream/demos/risograph/music/score.json"
+    },
+    {
+      "path": "styles/satellite-briefing/demo/voice/out/dur.json",
+      "sha": "f9591c22aa95635289a6befc7e4d81b695f2bae5",
+      "bytes": 142,
+      "dest": "upstream/demos/satellite-briefing/voice/out/dur.json"
+    },
+    {
+      "path": "styles/satellite-briefing/demo/voice/out/words.json",
+      "sha": "03f912837d68d69e8e38832b4900142b1e6fa49b",
+      "bytes": 1572,
+      "dest": "upstream/demos/satellite-briefing/voice/out/words.json"
+    },
+    {
+      "path": "styles/sketchnote/demo/voice/out/dur.json",
+      "sha": "20d5b83d137447fb925d5edbb68c33c40860eb21",
+      "bytes": 306,
+      "dest": "upstream/demos/sketchnote/voice/out/dur.json"
+    },
+    {
+      "path": "styles/sketchnote/demo/voice/out/words.json",
+      "sha": "9b33a99a53dd379e65c87a16d0c8811c9b99978d",
+      "bytes": 2464,
+      "dest": "upstream/demos/sketchnote/voice/out/words.json"
+    },
+    {
+      "path": "styles/swiss-motion/demo/music/score_meta.json",
+      "sha": "ce5f7aca907884f18db78771acf132182b344122",
+      "bytes": 778,
+      "dest": "upstream/demos/swiss-motion/music/score_meta.json"
+    },
+    {
+      "path": "styles/teardown/demo/voice/out/dur.json",
+      "sha": "fdebd7f8a252c5473977aa512baf23e7920b95cf",
+      "bytes": 127,
+      "dest": "upstream/demos/teardown/voice/out/dur.json"
+    },
+    {
+      "path": "styles/teardown/demo/voice/out/words.json",
+      "sha": "92dec6e870347f5c616ec381d0eeca1827be6369",
+      "bytes": 1227,
+      "dest": "upstream/demos/teardown/voice/out/words.json"
+    },
+    {
+      "path": "styles/white-model/demo/voice/out/dur.json",
+      "sha": "cce97395fd7b5b434cca7bb13ef35fcb8b224c3d",
+      "bytes": 114,
+      "dest": "upstream/demos/white-model/voice/out/dur.json"
+    },
+    {
+      "path": "styles/white-model/demo/voice/out/words.json",
+      "sha": "e11f839ff9e4da4159215f80a09621183de3a33b",
+      "bytes": 1464,
+      "dest": "upstream/demos/white-model/voice/out/words.json"
+    }
+  ],
+  "credits": [
+    {
+      "path": "styles/archive-lighttable/demo/CREDITS",
+      "sha": "69c79dadee024cfba3a39fde4a7fc0de035388db",
+      "bytes": 3894,
+      "dest": "upstream/demos/archive-lighttable/CREDITS"
+    },
+    {
+      "path": "styles/archive-lighttable/demo/fonts/OFL-ibmplexmono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/archive-lighttable/fonts/OFL-ibmplexmono.txt"
+    },
+    {
+      "path": "styles/archive-lighttable/demo/fonts/OFL-ibmplexsans.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/archive-lighttable/fonts/OFL-ibmplexsans.txt"
+    },
+    {
+      "path": "styles/archive-lighttable/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/archive-lighttable/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/archive-lighttable/demo/fonts/OFL-notoserifsc.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/archive-lighttable/fonts/OFL-notoserifsc.txt"
+    },
+    {
+      "path": "styles/ascii-crt/demo/CREDITS",
+      "sha": "8800da654e4a60aaceea899b2251fa0db8d2eadd",
+      "bytes": 630,
+      "dest": "upstream/demos/ascii-crt/CREDITS"
+    },
+    {
+      "path": "styles/bauhaus-shapes/demo/CREDITS",
+      "sha": "d2de48f145f6c5802b8938d27167b52375c72f13",
+      "bytes": 1337,
+      "dest": "upstream/demos/bauhaus-shapes/CREDITS"
+    },
+    {
+      "path": "styles/blueprint/demo/fonts/OFL.txt",
+      "sha": "06117d9dfe08e8ac9818115cc1898c05a197c27f",
+      "bytes": 4362,
+      "dest": "upstream/demos/blueprint/fonts/OFL.txt"
+    },
+    {
+      "path": "styles/brick-toy/demo/CREDITS",
+      "sha": "4e1023d23eb77eb972465cebd18738bc1b60c40b",
+      "bytes": 1198,
+      "dest": "upstream/demos/brick-toy/CREDITS"
+    },
+    {
+      "path": "styles/briefing-board/demo/CREDITS",
+      "sha": "0f1d168731431a732cdf1902961414610b40c4c6",
+      "bytes": 5069,
+      "dest": "upstream/demos/briefing-board/CREDITS"
+    },
+    {
+      "path": "styles/briefing-board/demo/kit/fonts/OFL-Archivo.txt",
+      "sha": "8597481ebc941863ab228e79ea4305507cd73cc6",
+      "bytes": 4388,
+      "dest": "upstream/demos/briefing-board/kit/fonts/OFL-Archivo.txt"
+    },
+    {
+      "path": "styles/briefing-board/demo/kit/fonts/OFL-IBMPlexMono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/briefing-board/kit/fonts/OFL-IBMPlexMono.txt"
+    },
+    {
+      "path": "styles/briefing-board/demo/kit/fonts/OFL-LXGWMarkerGothic.txt",
+      "sha": "befac88f39e0baf0e35d4c9f4a8dded132b5708d",
+      "bytes": 4401,
+      "dest": "upstream/demos/briefing-board/kit/fonts/OFL-LXGWMarkerGothic.txt"
+    },
+    {
+      "path": "styles/briefing-board/demo/kit/fonts/OFL-NotoSansSC.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/briefing-board/kit/fonts/OFL-NotoSansSC.txt"
+    },
+    {
+      "path": "styles/caption-news/demo/CREDITS",
+      "sha": "11888cc0fba57bcf3dcb7fff053afbbc0abaebca",
+      "bytes": 4000,
+      "dest": "upstream/demos/caption-news/CREDITS"
+    },
+    {
+      "path": "styles/caption-news/demo/fonts/OFL-intertight.txt",
+      "sha": "18d0da5dfcf4b1703293ed87f8e3efcf34aa643f",
+      "bytes": 4383,
+      "dest": "upstream/demos/caption-news/fonts/OFL-intertight.txt"
+    },
+    {
+      "path": "styles/caption-news/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/caption-news/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/chalkboard/demo/CREDITS",
+      "sha": "f112e1d22599bda26b4cc6ceb54284e66cd690bb",
+      "bytes": 3006,
+      "dest": "upstream/demos/chalkboard/CREDITS"
+    },
+    {
+      "path": "styles/chalkboard/demo/fonts/OFL-EMS.txt",
+      "sha": "cb106eb238b7f2a014d62e2c762bd04f4d7a59a4",
+      "bytes": 4679,
+      "dest": "upstream/demos/chalkboard/fonts/OFL-EMS.txt"
+    },
+    {
+      "path": "styles/chalkboard/demo/fonts/OFL-LXGWWenKai.txt",
+      "sha": "bb1634cb03ee7202d5c66bf2754705493bd73e1e",
+      "bytes": 5171,
+      "dest": "upstream/demos/chalkboard/fonts/OFL-LXGWWenKai.txt"
+    },
+    {
+      "path": "styles/city-symphony/demo/CREDITS",
+      "sha": "21d8d4ec261459152400dd18318dbc29a5f5f267",
+      "bytes": 6004,
+      "dest": "upstream/demos/city-symphony/CREDITS"
+    },
+    {
+      "path": "styles/city-symphony/demo/fonts/OFL-Michroma.txt",
+      "sha": "2d0610cd97822b7b638c99f6e089ce664954de00",
+      "bytes": 4395,
+      "dest": "upstream/demos/city-symphony/fonts/OFL-Michroma.txt"
+    },
+    {
+      "path": "styles/city-symphony/demo/fonts/OFL-NotoSansSC.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/city-symphony/fonts/OFL-NotoSansSC.txt"
+    },
+    {
+      "path": "styles/colored-pencil/demo/CREDITS",
+      "sha": "32e88dc1596f2302fd1eac27b1d06a2680fd71a6",
+      "bytes": 1806,
+      "dest": "upstream/demos/colored-pencil/CREDITS"
+    },
+    {
+      "path": "styles/colored-pencil/demo/fonts/OFL-lxgwwenkai.txt",
+      "sha": "bb1634cb03ee7202d5c66bf2754705493bd73e1e",
+      "bytes": 5171,
+      "dest": "upstream/demos/colored-pencil/fonts/OFL-lxgwwenkai.txt"
+    },
+    {
+      "path": "styles/comic-history/demo/CREDITS",
+      "sha": "1187e08a03352ce629dcef35ab4158bbb32123cc",
+      "bytes": 3047,
+      "dest": "upstream/demos/comic-history/CREDITS"
+    },
+    {
+      "path": "styles/comic-history/demo/fonts/OFL-imfellenglish.txt",
+      "sha": "68632c17836e943c708fa94b0ac067265867d1bf",
+      "bytes": 4452,
+      "dest": "upstream/demos/comic-history/fonts/OFL-imfellenglish.txt"
+    },
+    {
+      "path": "styles/comic-history/demo/fonts/OFL-imfellenglishsc.txt",
+      "sha": "68632c17836e943c708fa94b0ac067265867d1bf",
+      "bytes": 4452,
+      "dest": "upstream/demos/comic-history/fonts/OFL-imfellenglishsc.txt"
+    },
+    {
+      "path": "styles/comic-history/demo/fonts/OFL-lilitaone.txt",
+      "sha": "055594f2f330e835940070f2d5944a2331c7c299",
+      "bytes": 4392,
+      "dest": "upstream/demos/comic-history/fonts/OFL-lilitaone.txt"
+    },
+    {
+      "path": "styles/comic-history/demo/fonts/OFL-oldstandardtt.txt",
+      "sha": "618d209cf110925dabf2c533df818e701fa068da",
+      "bytes": 4373,
+      "dest": "upstream/demos/comic-history/fonts/OFL-oldstandardtt.txt"
+    },
+    {
+      "path": "styles/comic-history/demo/fonts/OFL-zcoolkuaile.txt",
+      "sha": "fe1432fe7e56b24842d855a8ddbde0911a844d7f",
+      "bytes": 4398,
+      "dest": "upstream/demos/comic-history/fonts/OFL-zcoolkuaile.txt"
+    },
+    {
+      "path": "styles/countdown/demo/CREDITS",
+      "sha": "e9271a5ac856e559892b7990599d4bc99fd4c465",
+      "bytes": 3912,
+      "dest": "upstream/demos/countdown/CREDITS"
+    },
+    {
+      "path": "styles/countdown/demo/fonts/OFL-Barlow.txt",
+      "sha": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+      "bytes": 4377,
+      "dest": "upstream/demos/countdown/fonts/OFL-Barlow.txt"
+    },
+    {
+      "path": "styles/countdown/demo/fonts/OFL-IBMPlexMono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/countdown/fonts/OFL-IBMPlexMono.txt"
+    },
+    {
+      "path": "styles/crayon-world/demo/CREDITS",
+      "sha": "b047f90ad6c065ef891564b2ef936999a49c2f9c",
+      "bytes": 1481,
+      "dest": "upstream/demos/crayon-world/CREDITS"
+    },
+    {
+      "path": "styles/dark-keynote/demo/CREDITS",
+      "sha": "35ca5b56eeeb19372829264e4ccd5dcfdc767503",
+      "bytes": 922,
+      "dest": "upstream/demos/dark-keynote/CREDITS"
+    },
+    {
+      "path": "styles/dark-keynote/demo/fonts/OFL-inter.txt",
+      "sha": "21f6aff961064c2e429f570995e446bcdd555422",
+      "bytes": 4377,
+      "dest": "upstream/demos/dark-keynote/fonts/OFL-inter.txt"
+    },
+    {
+      "path": "styles/dark-keynote/demo/fonts/OFL-jetbrainsmono.txt",
+      "sha": "5ceee0025da23d2cd5fd14b28569708a8db4db2b",
+      "bytes": 4399,
+      "dest": "upstream/demos/dark-keynote/fonts/OFL-jetbrainsmono.txt"
+    },
+    {
+      "path": "styles/dark-keynote/demo/music/CREDITS_music.txt",
+      "sha": "48b881bf9914ab71cc65c6b02b7116d3b5215fac",
+      "bytes": 537,
+      "dest": "upstream/demos/dark-keynote/music/CREDITS_music.txt"
+    },
+    {
+      "path": "styles/data-physical/demo/CREDITS",
+      "sha": "ac9f92c76eb97aebd205ff6498f68b0fd4f0bbc8",
+      "bytes": 2286,
+      "dest": "upstream/demos/data-physical/CREDITS"
+    },
+    {
+      "path": "styles/double-exposure/demo/CREDITS",
+      "sha": "366e9ebb96e27071d562585751618229b9e0742a",
+      "bytes": 4254,
+      "dest": "upstream/demos/double-exposure/CREDITS"
+    },
+    {
+      "path": "styles/double-exposure/demo/fonts/OFL-NotoSerifSC.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/double-exposure/fonts/OFL-NotoSerifSC.txt"
+    },
+    {
+      "path": "styles/double-exposure/demo/fonts/newsreader_OFL.txt",
+      "sha": "d2d4f407109e9c74b8ab502fc79b912408ab8e41",
+      "bytes": 4394,
+      "dest": "upstream/demos/double-exposure/fonts/newsreader_OFL.txt"
+    },
+    {
+      "path": "styles/engraving/demo/fonts/OFL.txt",
+      "sha": "75bbb4792e1403280ce87cbcd7de0c7ea6ceccf2",
+      "bytes": 4384,
+      "dest": "upstream/demos/engraving/fonts/OFL.txt"
+    },
+    {
+      "path": "styles/firefly-pointillism/demo/CREDITS",
+      "sha": "7fd40a63151997aecf9b229d94d8530bdd10a0a9",
+      "bytes": 2077,
+      "dest": "upstream/demos/firefly-pointillism/CREDITS"
+    },
+    {
+      "path": "styles/firefly-pointillism/demo/fonts/OFL-LXGWWenKai.txt",
+      "sha": "1b2cc80e7eddcaeacb19f996e53ecbd736c0dd03",
+      "bytes": 4442,
+      "dest": "upstream/demos/firefly-pointillism/fonts/OFL-LXGWWenKai.txt"
+    },
+    {
+      "path": "styles/flat-space-explainer/demo/CREDITS",
+      "sha": "d9a7d7d55d53120f5ca776dcb9c40de392d06a3f",
+      "bytes": 1313,
+      "dest": "upstream/demos/flat-space-explainer/CREDITS"
+    },
+    {
+      "path": "styles/flat-space-explainer/demo/fonts/Jost-OFL.txt",
+      "sha": "85b6b99d12470b54d8cbc919bc45102d99f23437",
+      "bytes": 4384,
+      "dest": "upstream/demos/flat-space-explainer/fonts/Jost-OFL.txt"
+    },
+    {
+      "path": "styles/flat-space-explainer/demo/fonts/NotoSansSC-OFL.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/flat-space-explainer/fonts/NotoSansSC-OFL.txt"
+    },
+    {
+      "path": "styles/flow-field/demo/CREDITS",
+      "sha": "37462f43f8e5147fec34c6feacebeff3b2b5963e",
+      "bytes": 4399,
+      "dest": "upstream/demos/flow-field/CREDITS"
+    },
+    {
+      "path": "styles/flow-field/demo/fonts/OFL-IBMPlexMono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/flow-field/fonts/OFL-IBMPlexMono.txt"
+    },
+    {
+      "path": "styles/flow-field/demo/fonts/OFL-Newsreader.txt",
+      "sha": "d2d4f407109e9c74b8ab502fc79b912408ab8e41",
+      "bytes": 4394,
+      "dest": "upstream/demos/flow-field/fonts/OFL-Newsreader.txt"
+    },
+    {
+      "path": "styles/flow-field/demo/fonts/OFL-NotoSerifSC.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/flow-field/fonts/OFL-NotoSerifSC.txt"
+    },
+    {
+      "path": "styles/glass-product/demo/CREDITS",
+      "sha": "513ed93a3b2ab7da27fca7ba83b2a590f8d1d85d",
+      "bytes": 1057,
+      "dest": "upstream/demos/glass-product/CREDITS"
+    },
+    {
+      "path": "styles/halftone-dossier/demo/CREDITS",
+      "sha": "18e467746c9863a8385324c47a6d65b3ddc08492",
+      "bytes": 1964,
+      "dest": "upstream/demos/halftone-dossier/CREDITS"
+    },
+    {
+      "path": "styles/impasto/demo/fonts/OFL.txt",
+      "sha": "507d70f4565352dbfcf2dfc9b42eb092b57c0be8",
+      "bytes": 4387,
+      "dest": "upstream/demos/impasto/fonts/OFL.txt"
+    },
+    {
+      "path": "styles/instruction-manual/demo/fonts/OFL.txt",
+      "sha": "d952d62c065f3f35fb83a173496e90b21525aef3",
+      "bytes": 4301,
+      "dest": "upstream/demos/instruction-manual/fonts/OFL.txt"
+    },
+    {
+      "path": "styles/iso-infographic/demo/fonts/Jost-OFL.txt",
+      "sha": "85b6b99d12470b54d8cbc919bc45102d99f23437",
+      "bytes": 4384,
+      "dest": "upstream/demos/iso-infographic/fonts/Jost-OFL.txt"
+    },
+    {
+      "path": "styles/kino-montage/demo/CREDITS",
+      "sha": "a07059cc127a8e219ecfac1fb57b80b9e6582ed3",
+      "bytes": 4192,
+      "dest": "upstream/demos/kino-montage/CREDITS"
+    },
+    {
+      "path": "styles/kino-montage/demo/fonts/OFL-NotoSansSC.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/kino-montage/fonts/OFL-NotoSansSC.txt"
+    },
+    {
+      "path": "styles/kino-montage/demo/fonts/OFL-Oswald.txt",
+      "sha": "4d4e319b6114be0174e6de5d8090408f78dc65b8",
+      "bytes": 4483,
+      "dest": "upstream/demos/kino-montage/fonts/OFL-Oswald.txt"
+    },
+    {
+      "path": "styles/kino-montage/demo/fonts/OFL-SpaceMono.txt",
+      "sha": "a72b0a7845bec3214559673ffeba60c816a21841",
+      "bytes": 4392,
+      "dest": "upstream/demos/kino-montage/fonts/OFL-SpaceMono.txt"
+    },
+    {
+      "path": "styles/lidar-survey/demo/CREDITS",
+      "sha": "5cc8fbf7ce633f34438b31441d4deca3c1faa352",
+      "bytes": 3673,
+      "dest": "upstream/demos/lidar-survey/CREDITS"
+    },
+    {
+      "path": "styles/lidar-survey/demo/fonts/OFL-barlow.txt",
+      "sha": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+      "bytes": 4377,
+      "dest": "upstream/demos/lidar-survey/fonts/OFL-barlow.txt"
+    },
+    {
+      "path": "styles/lidar-survey/demo/fonts/OFL-ibmplexmono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/lidar-survey/fonts/OFL-ibmplexmono.txt"
+    },
+    {
+      "path": "styles/lidar-survey/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/lidar-survey/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/lowpoly-island/demo/CREDITS",
+      "sha": "8ec12bea26b73982004a028fcc6ae63cfaf54344",
+      "bytes": 773,
+      "dest": "upstream/demos/lowpoly-island/CREDITS"
+    },
+    {
+      "path": "styles/lowpoly-island/demo/music/CREDITS_music.txt",
+      "sha": "539639ce853428798fbe412890d8faf975d77d4a",
+      "bytes": 1321,
+      "dest": "upstream/demos/lowpoly-island/music/CREDITS_music.txt"
+    },
+    {
+      "path": "styles/manga-panels/demo/CREDITS",
+      "sha": "b1e236860de5b52e9d6909de15e2a8e068f5054f",
+      "bytes": 2600,
+      "dest": "upstream/demos/manga-panels/CREDITS"
+    },
+    {
+      "path": "styles/map-explainer/demo/CREDITS",
+      "sha": "fd5861348d09646db9442548edc10a95c6164acf",
+      "bytes": 3450,
+      "dest": "upstream/demos/map-explainer/CREDITS"
+    },
+    {
+      "path": "styles/map-explainer/demo/fonts/OFL-barlow.txt",
+      "sha": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+      "bytes": 4377,
+      "dest": "upstream/demos/map-explainer/fonts/OFL-barlow.txt"
+    },
+    {
+      "path": "styles/map-explainer/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/map-explainer/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/marker-paper/demo/fonts/Kalam-OFL.txt",
+      "sha": "6dd809659a8ccace7ccee108d024d33cd4f936da",
+      "bytes": 4373,
+      "dest": "upstream/demos/marker-paper/fonts/Kalam-OFL.txt"
+    },
+    {
+      "path": "styles/marker-paper/demo/fonts/LXGWMarkerGothic-OFL.txt",
+      "sha": "befac88f39e0baf0e35d4c9f4a8dded132b5708d",
+      "bytes": 4401,
+      "dest": "upstream/demos/marker-paper/fonts/LXGWMarkerGothic-OFL.txt"
+    },
+    {
+      "path": "styles/memphis-diorama/demo/CREDITS",
+      "sha": "7a7e43d6afd6f6dcc6ee67e2ae81cc3eec7c8937",
+      "bytes": 1178,
+      "dest": "upstream/demos/memphis-diorama/CREDITS"
+    },
+    {
+      "path": "styles/microscope/demo/CREDITS",
+      "sha": "3090aafcbc09505a12b024c256d2deab4a6fae72",
+      "bytes": 3417,
+      "dest": "upstream/demos/microscope/CREDITS"
+    },
+    {
+      "path": "styles/microscope/demo/fonts/OFL-barlow.txt",
+      "sha": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+      "bytes": 4377,
+      "dest": "upstream/demos/microscope/fonts/OFL-barlow.txt"
+    },
+    {
+      "path": "styles/microscope/demo/fonts/OFL-ibmplexmono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/microscope/fonts/OFL-ibmplexmono.txt"
+    },
+    {
+      "path": "styles/microscope/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/microscope/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/microscope/demo/fonts/OFL-notoserifsc.txt",
+      "sha": "d952d62c065f3f35fb83a173496e90b21525aef3",
+      "bytes": 4301,
+      "dest": "upstream/demos/microscope/fonts/OFL-notoserifsc.txt"
+    },
+    {
+      "path": "styles/news-package/demo/CREDITS",
+      "sha": "631e92bf86005bd5ddce3ffd1be43654b68c163d",
+      "bytes": 2940,
+      "dest": "upstream/demos/news-package/CREDITS"
+    },
+    {
+      "path": "styles/newsreel/demo/CREDITS",
+      "sha": "819a46bc4c790bd8cc01c0835313ce83ba857fc0",
+      "bytes": 3431,
+      "dest": "upstream/demos/newsreel/CREDITS"
+    },
+    {
+      "path": "styles/newsreel/demo/fonts/OFL-Limelight.txt",
+      "sha": "8f51d06486c9c3048b8c8b0a64028a428a2aa186",
+      "bytes": 4399,
+      "dest": "upstream/demos/newsreel/fonts/OFL-Limelight.txt"
+    },
+    {
+      "path": "styles/newsreel/demo/fonts/OFL-NotoSansSC.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/newsreel/fonts/OFL-NotoSansSC.txt"
+    },
+    {
+      "path": "styles/newsreel/demo/fonts/OFL-NotoSerifSC.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/newsreel/fonts/OFL-NotoSerifSC.txt"
+    },
+    {
+      "path": "styles/newsreel/demo/fonts/OFL-Oswald.txt",
+      "sha": "4d4e319b6114be0174e6de5d8090408f78dc65b8",
+      "bytes": 4483,
+      "dest": "upstream/demos/newsreel/fonts/OFL-Oswald.txt"
+    },
+    {
+      "path": "styles/oscilloscope-math/demo/CREDITS",
+      "sha": "2400f42da069d68fc0edb73e930c06d733c361f2",
+      "bytes": 1871,
+      "dest": "upstream/demos/oscilloscope-math/CREDITS"
+    },
+    {
+      "path": "styles/oscilloscope-math/demo/fonts/OFL-JetBrainsMono.txt",
+      "sha": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+      "bytes": 4399,
+      "dest": "upstream/demos/oscilloscope-math/fonts/OFL-JetBrainsMono.txt"
+    },
+    {
+      "path": "styles/oscilloscope-math/demo/fonts/OFL-NotoSerifSC.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/oscilloscope-math/fonts/OFL-NotoSerifSC.txt"
+    },
+    {
+      "path": "styles/oscilloscope-math/demo/fonts/OFL-STIXTwoText.txt",
+      "sha": "4190bc7de7812f55886f062ce7cbf58f6d667796",
+      "bytes": 4520,
+      "dest": "upstream/demos/oscilloscope-math/fonts/OFL-STIXTwoText.txt"
+    },
+    {
+      "path": "styles/paper-popup/demo/CREDITS",
+      "sha": "a899a9cf9b6ad8d1d95564f94a61d5a49e8e64c7",
+      "bytes": 3151,
+      "dest": "upstream/demos/paper-popup/CREDITS"
+    },
+    {
+      "path": "styles/pen-plotter/demo/CREDITS",
+      "sha": "100143428ed2785a2880172f8fd4c34d377115a6",
+      "bytes": 2258,
+      "dest": "upstream/demos/pen-plotter/CREDITS"
+    },
+    {
+      "path": "styles/pen-plotter/demo/fonts/OFL-NotoSansSC.txt",
+      "sha": "7f488e5667299b47a77e30ba2e7c4064f86fd950",
+      "bytes": 4596,
+      "dest": "upstream/demos/pen-plotter/fonts/OFL-NotoSansSC.txt"
+    },
+    {
+      "path": "styles/pen-plotter/demo/fonts/OFL-NotoSerifSC.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/pen-plotter/fonts/OFL-NotoSerifSC.txt"
+    },
+    {
+      "path": "styles/pen-plotter/demo/fonts/OFL-ReliefSingleLine.txt",
+      "sha": "89d6e6936aa013370c27ca712724b7b3190db0af",
+      "bytes": 4404,
+      "dest": "upstream/demos/pen-plotter/fonts/OFL-ReliefSingleLine.txt"
+    },
+    {
+      "path": "styles/pop-art/demo/CREDITS",
+      "sha": "6c661dd2e8fde94b073309015a781505c7683f7f",
+      "bytes": 2066,
+      "dest": "upstream/demos/pop-art/CREDITS"
+    },
+    {
+      "path": "styles/risograph/demo/CREDITS",
+      "sha": "5d36269f04681d53c81f1dc64072877d2f0c5be1",
+      "bytes": 1115,
+      "dest": "upstream/demos/risograph/CREDITS"
+    },
+    {
+      "path": "styles/risograph/demo/fonts/Bricolage-OFL.txt",
+      "sha": "a397658a5c4ab27c349964553b7caca61a4346f6",
+      "bytes": 4403,
+      "dest": "upstream/demos/risograph/fonts/Bricolage-OFL.txt"
+    },
+    {
+      "path": "styles/risograph/demo/fonts/Jost-OFL.txt",
+      "sha": "85b6b99d12470b54d8cbc919bc45102d99f23437",
+      "bytes": 4384,
+      "dest": "upstream/demos/risograph/fonts/Jost-OFL.txt"
+    },
+    {
+      "path": "styles/satellite-briefing/demo/CREDITS",
+      "sha": "b0dd024b80564067791bf147d432829a2dbd5381",
+      "bytes": 3896,
+      "dest": "upstream/demos/satellite-briefing/CREDITS"
+    },
+    {
+      "path": "styles/satellite-briefing/demo/fonts/OFL-barlow.txt",
+      "sha": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+      "bytes": 4377,
+      "dest": "upstream/demos/satellite-briefing/fonts/OFL-barlow.txt"
+    },
+    {
+      "path": "styles/satellite-briefing/demo/fonts/OFL-ibmplexmono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/satellite-briefing/fonts/OFL-ibmplexmono.txt"
+    },
+    {
+      "path": "styles/satellite-briefing/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/satellite-briefing/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/satellite-briefing/demo/fonts/OFL-notoserifsc.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/satellite-briefing/fonts/OFL-notoserifsc.txt"
+    },
+    {
+      "path": "styles/silent-film/demo/CREDITS",
+      "sha": "f2d44d58db5554530abbf87fcb8e8615c0d88b4d",
+      "bytes": 1125,
+      "dest": "upstream/demos/silent-film/CREDITS"
+    },
+    {
+      "path": "styles/silent-film/demo/fonts/OFL.txt",
+      "sha": "618d209cf110925dabf2c533df818e701fa068da",
+      "bytes": 4373,
+      "dest": "upstream/demos/silent-film/fonts/OFL.txt"
+    },
+    {
+      "path": "styles/silent-film/demo/fonts/OFL_playfair.txt",
+      "sha": "13153890847ba9bde8a852596d1515261156e474",
+      "bytes": 4449,
+      "dest": "upstream/demos/silent-film/fonts/OFL_playfair.txt"
+    },
+    {
+      "path": "styles/silent-film/demo/music/CREDITS_music.txt",
+      "sha": "491fe5ba58f8e094be4cb619e4d3be0b6b23339f",
+      "bytes": 116,
+      "dest": "upstream/demos/silent-film/music/CREDITS_music.txt"
+    },
+    {
+      "path": "styles/silhouette-rhythm/demo/CREDITS",
+      "sha": "6046c9c19eb2f3c2ba1bd82145e9046b9a12e89a",
+      "bytes": 1982,
+      "dest": "upstream/demos/silhouette-rhythm/CREDITS"
+    },
+    {
+      "path": "styles/spy-titles/demo/CREDITS",
+      "sha": "f8e4f18e4e2ea672060f541d999065b91f14a5ec",
+      "bytes": 1432,
+      "dest": "upstream/demos/spy-titles/CREDITS"
+    },
+    {
+      "path": "styles/spy-titles/demo/fonts/LeagueGothic-OFL.txt",
+      "sha": "06b467db4d14d5ec2a5e9f12c7ba33b7beac56b6",
+      "bytes": 4400,
+      "dest": "upstream/demos/spy-titles/fonts/LeagueGothic-OFL.txt"
+    },
+    {
+      "path": "styles/spy-titles/demo/fonts/LeagueSpartan-OFL.txt",
+      "sha": "8f8a5890d59f2fffcd8515b3ed81576df4b5c62a",
+      "bytes": 4402,
+      "dest": "upstream/demos/spy-titles/fonts/LeagueSpartan-OFL.txt"
+    },
+    {
+      "path": "styles/spy-titles/demo/music/CREDITS_music.txt",
+      "sha": "fbda805e51de8cbb2095dff290977f1bdd780713",
+      "bytes": 297,
+      "dest": "upstream/demos/spy-titles/music/CREDITS_music.txt"
+    },
+    {
+      "path": "styles/spy-titles/demo/vendor/opentype-LICENSE.txt",
+      "sha": "023e618778ffde6c2a1ff1812452f9bfdf894f77",
+      "bytes": 1085,
+      "dest": "upstream/demos/spy-titles/vendor/opentype-LICENSE.txt"
+    },
+    {
+      "path": "styles/stick-explainer/demo/CREDITS",
+      "sha": "a113e8bbe76bc4fc8c3586c8bb152860684847f7",
+      "bytes": 1488,
+      "dest": "upstream/demos/stick-explainer/CREDITS"
+    },
+    {
+      "path": "styles/swiss-motion/demo/CREDITS",
+      "sha": "f571b7be28a76fa115ff70534d0f33cd612e3f66",
+      "bytes": 1240,
+      "dest": "upstream/demos/swiss-motion/CREDITS"
+    },
+    {
+      "path": "styles/teardown/demo/CREDITS",
+      "sha": "f6551ecb49535a2e33b302b381f55f540e630433",
+      "bytes": 2427,
+      "dest": "upstream/demos/teardown/CREDITS"
+    },
+    {
+      "path": "styles/teardown/demo/fonts/OFL-inter.txt",
+      "sha": "21f6aff961064c2e429f570995e446bcdd555422",
+      "bytes": 4377,
+      "dest": "upstream/demos/teardown/fonts/OFL-inter.txt"
+    },
+    {
+      "path": "styles/teardown/demo/fonts/OFL-jetbrainsmono.txt",
+      "sha": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+      "bytes": 4399,
+      "dest": "upstream/demos/teardown/fonts/OFL-jetbrainsmono.txt"
+    },
+    {
+      "path": "styles/teardown/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/teardown/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/telestrator/demo/CREDITS",
+      "sha": "fe451ab91d922e2230b876bf43e38176b2b5dce9",
+      "bytes": 4148,
+      "dest": "upstream/demos/telestrator/CREDITS"
+    },
+    {
+      "path": "styles/text-flash-cuts/demo/CREDITS",
+      "sha": "9f749ff1bef33c85adbe1c8b42a4648816d193f4",
+      "bytes": 2132,
+      "dest": "upstream/demos/text-flash-cuts/CREDITS"
+    },
+    {
+      "path": "styles/vintage-collage/demo/CREDITS",
+      "sha": "91819a7ce0a3a2d8b90c4a0909eae7965a8e983b",
+      "bytes": 2631,
+      "dest": "upstream/demos/vintage-collage/CREDITS"
+    },
+    {
+      "path": "styles/vintage-collage/demo/fonts/OFL-courierprime.txt",
+      "sha": "7cdc333cb7318c5ce83e53f1b86f23604dafa72c",
+      "bytes": 4403,
+      "dest": "upstream/demos/vintage-collage/fonts/OFL-courierprime.txt"
+    },
+    {
+      "path": "styles/vintage-collage/demo/fonts/OFL-imfell.txt",
+      "sha": "68632c17836e943c708fa94b0ac067265867d1bf",
+      "bytes": 4452,
+      "dest": "upstream/demos/vintage-collage/fonts/OFL-imfell.txt"
+    },
+    {
+      "path": "styles/vintage-collage/demo/fonts/OFL-notoserifsc.txt",
+      "sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "bytes": 4350,
+      "dest": "upstream/demos/vintage-collage/fonts/OFL-notoserifsc.txt"
+    },
+    {
+      "path": "styles/visual-investigation/demo/CREDITS",
+      "sha": "32a8f05df9bb394ef5267bcc436f44573ccedd65",
+      "bytes": 3361,
+      "dest": "upstream/demos/visual-investigation/CREDITS"
+    },
+    {
+      "path": "styles/watercolor/demo/CREDITS",
+      "sha": "6d75ec05d8d21fb6d042d2336596710f39b17d23",
+      "bytes": 2565,
+      "dest": "upstream/demos/watercolor/CREDITS"
+    },
+    {
+      "path": "styles/white-model/demo/CREDITS",
+      "sha": "06677f297f237442b41e4ca393d853294aeea681",
+      "bytes": 3632,
+      "dest": "upstream/demos/white-model/CREDITS"
+    },
+    {
+      "path": "styles/white-model/demo/fonts/OFL-ibmplexmono.txt",
+      "sha": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "dest": "upstream/demos/white-model/fonts/OFL-ibmplexmono.txt"
+    },
+    {
+      "path": "styles/white-model/demo/fonts/OFL-intertight.txt",
+      "sha": "18d0da5dfcf4b1703293ed87f8e3efcf34aa643f",
+      "bytes": 4383,
+      "dest": "upstream/demos/white-model/fonts/OFL-intertight.txt"
+    },
+    {
+      "path": "styles/white-model/demo/fonts/OFL-notosanssc.txt",
+      "sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "bytes": 4388,
+      "dest": "upstream/demos/white-model/fonts/OFL-notosanssc.txt"
+    },
+    {
+      "path": "styles/woodcut/demo/CREDITS",
+      "sha": "917bf2aa956ff4b9ba012a99f1a0ac1bf21ae2d6",
+      "bytes": 1231,
+      "dest": "upstream/demos/woodcut/CREDITS"
+    },
+    {
+      "path": "styles/woodcut/demo/fonts/OFL-IMFell.txt",
+      "sha": "68632c17836e943c708fa94b0ac067265867d1bf",
+      "bytes": 4452,
+      "dest": "upstream/demos/woodcut/fonts/OFL-IMFell.txt"
+    },
+    {
+      "path": "styles/woodcut/demo/music/CREDITS.txt",
+      "sha": "7013600a555375709dff4dd5bef64803c4da82d4",
+      "bytes": 269,
+      "dest": "upstream/demos/woodcut/music/CREDITS.txt"
+    }
+  ],
+  "fontPlans": [
+    {
+      "id": "art-deco",
+      "script": {
+        "path": "styles/art-deco/demo/tools/fonts.sh",
+        "sha": "e526bcca8cbf2b26fdab48862d2a1bde27923fb5",
+        "bytes": 1164,
+        "dest": "upstream/demos/art-deco/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/art-deco/demo/index.html",
+        "sha": "7cf026e9e87f913e1b102bbe12ca4500d1aae624",
+        "bytes": 388,
+        "dest": "upstream/demos/art-deco/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/art-deco/demo/fonts/fonts.css",
+          "sha": "5bce2e7a538df57bbd194013bb0f1da6d84e6289",
+          "bytes": 289,
+          "dest": "upstream/demos/art-deco/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "ascii-crt",
+      "script": {
+        "path": "styles/ascii-crt/demo/tools/fonts.sh",
+        "sha": "29cfa73639132be0de9cd829040162124f9f7191",
+        "bytes": 947,
+        "dest": "upstream/demos/ascii-crt/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/ascii-crt/demo/index.html",
+        "sha": "2155c84b8ba4ddd152782c7ac32e9047e5da6e78",
+        "bytes": 341,
+        "dest": "upstream/demos/ascii-crt/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/ascii-crt/demo/fonts/fonts.css",
+          "sha": "03205be66e427dabcab72e7d8570cee2e0aa558b",
+          "bytes": 182,
+          "dest": "upstream/demos/ascii-crt/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "assembly-line-diagram",
+      "script": {
+        "path": "styles/assembly-line-diagram/demo/tools/fonts.sh",
+        "sha": "5d8f957be78d7f14d39cca4ecd60db91dfd91be9",
+        "bytes": 1445,
+        "dest": "upstream/demos/assembly-line-diagram/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/assembly-line-diagram/demo/index.html",
+        "sha": "82e8f645839f7edba5915862b4c3c6b6a1ad974e",
+        "bytes": 1507,
+        "dest": "upstream/demos/assembly-line-diagram/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "backrooms",
+      "script": {
+        "path": "styles/backrooms/demo/tools/fonts.sh",
+        "sha": "17adc822338a6c9356ac46f5a0f07f99a81e2476",
+        "bytes": 1818,
+        "dest": "upstream/demos/backrooms/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/backrooms/demo/index.html",
+        "sha": "b89118f574e73c978f9b5e0f0377a12bb851d2b0",
+        "bytes": 639,
+        "dest": "upstream/demos/backrooms/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/backrooms/demo/fonts/fonts.css",
+          "sha": "5a3668944ded964079f4c786ab0f1fd1de19d02d",
+          "bytes": 759,
+          "dest": "upstream/demos/backrooms/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "blueprint",
+      "script": {
+        "path": "styles/blueprint/demo/tools/fonts.sh",
+        "sha": "73ad4a2b767fc1cbbb9df9cac8fb6cc1207f0756",
+        "bytes": 1210,
+        "dest": "upstream/demos/blueprint/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/blueprint/demo/index.html",
+        "sha": "8f6e721098ae55784547b7fbb2336d141e288a0e",
+        "bytes": 343,
+        "dest": "upstream/demos/blueprint/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/blueprint/demo/fonts/fonts.css",
+          "sha": "093d03fd17f5639199bfeec812d3bb3ca7ecd9c6",
+          "bytes": 489,
+          "dest": "upstream/demos/blueprint/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "caption-news",
+      "script": {
+        "path": "styles/caption-news/demo/tools/fonts.sh",
+        "sha": "b97088fb1921af46676909b86f9d4beceaf480f7",
+        "bytes": 1168,
+        "dest": "upstream/demos/caption-news/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/caption-news/demo/index.html",
+        "sha": "54fd0d6f84fcbf64df758e562b06f537dfad894d",
+        "bytes": 862,
+        "dest": "upstream/demos/caption-news/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "crayon-book",
+      "script": {
+        "path": "styles/crayon-book/demo/tools/fonts.sh",
+        "sha": "0ac6b92e749821148a01334a7cb26b699b7ef812",
+        "bytes": 1411,
+        "dest": "upstream/demos/crayon-book/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/crayon-book/demo/index.html",
+        "sha": "b895d5120be9bff2e895bc970d539934658218fd",
+        "bytes": 378,
+        "dest": "upstream/demos/crayon-book/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/crayon-book/demo/fonts/fonts.css",
+          "sha": "410124d39e5742f89e44182da8b74c17ed99d175",
+          "bytes": 757,
+          "dest": "upstream/demos/crayon-book/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "dark-keynote",
+      "script": {
+        "path": "styles/dark-keynote/demo/tools/fonts.sh",
+        "sha": "70d3b3b50c60d31834ce404fe7e15cc5ca04200b",
+        "bytes": 1216,
+        "dest": "upstream/demos/dark-keynote/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/dark-keynote/demo/index.html",
+        "sha": "66cd7c89df8d20fa0d10d69610d510582e904cbc",
+        "bytes": 370,
+        "dest": "upstream/demos/dark-keynote/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/dark-keynote/demo/fonts/fonts.css",
+          "sha": "1892096834d0dafa9b1603aa528ffcf40b8242c8",
+          "bytes": 347,
+          "dest": "upstream/demos/dark-keynote/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "dataviz",
+      "script": {
+        "path": "styles/dataviz/demo/tools/fonts.sh",
+        "sha": "2f0e83f7076e87c924c1a2f36ba66df76712bdc5",
+        "bytes": 1241,
+        "dest": "upstream/demos/dataviz/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/dataviz/demo/index.html",
+        "sha": "7052a08fd19c93b3717ee407b443c73a697f88e7",
+        "bytes": 346,
+        "dest": "upstream/demos/dataviz/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/dataviz/demo/fonts/fonts.css",
+          "sha": "715640d1c83e5de44dfa022dde4095cd23a12598",
+          "bytes": 569,
+          "dest": "upstream/demos/dataviz/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "engraving",
+      "script": {
+        "path": "styles/engraving/demo/tools/fonts.sh",
+        "sha": "9fefe39ac2bbec696847d6ffb587c9a6f10cec68",
+        "bytes": 1120,
+        "dest": "upstream/demos/engraving/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/engraving/demo/index.html",
+        "sha": "cfb6da35c2a9e42bb11d8120f7d4fde8b424100c",
+        "bytes": 380,
+        "dest": "upstream/demos/engraving/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/engraving/demo/fonts/fonts.css",
+          "sha": "e11e8fdb5c7259aa8a70258066dcab3af932c4cf",
+          "bytes": 397,
+          "dest": "upstream/demos/engraving/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "glass-product",
+      "script": {
+        "path": "styles/glass-product/demo/tools/fonts.sh",
+        "sha": "4d0d4248dc60e45a0a0055189566d6cc6eff9e66",
+        "bytes": 999,
+        "dest": "upstream/demos/glass-product/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/glass-product/demo/index.html",
+        "sha": "43ce03c5aba94dcd963f1159494f906b616dbda0",
+        "bytes": 566,
+        "dest": "upstream/demos/glass-product/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/glass-product/demo/fonts/fonts.css",
+          "sha": "f892611ddf3d851977a48d6981ac98cc2a045459",
+          "bytes": 125,
+          "dest": "upstream/demos/glass-product/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "hologram-hud",
+      "script": {
+        "path": "styles/hologram-hud/demo/tools/fonts.sh",
+        "sha": "7d29332438b7403393e7f58c24b1718bc316c6fc",
+        "bytes": 1227,
+        "dest": "upstream/demos/hologram-hud/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/hologram-hud/demo/index.html",
+        "sha": "089f6dd5c7159ecdd0c7d5de544d738389a2b35f",
+        "bytes": 374,
+        "dest": "upstream/demos/hologram-hud/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/hologram-hud/demo/fonts/fonts.css",
+          "sha": "07df859de5d191fd01cf937ea4ee6c5736e3a0c6",
+          "bytes": 413,
+          "dest": "upstream/demos/hologram-hud/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "impasto",
+      "script": {
+        "path": "styles/impasto/demo/tools/fonts.sh",
+        "sha": "e1dab702d73379cce1a2a4ef7aa2d622c44beeb6",
+        "bytes": 1142,
+        "dest": "upstream/demos/impasto/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/impasto/demo/index.html",
+        "sha": "037f877c2e5c79e9c9ad568e28b95de20d3ef3af",
+        "bytes": 281,
+        "dest": "upstream/demos/impasto/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/impasto/demo/fonts/fonts.css",
+          "sha": "72401e88d2dfc1ec74d6d679cd9edb9e32bbb99b",
+          "bytes": 257,
+          "dest": "upstream/demos/impasto/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "ink-wash",
+      "script": {
+        "path": "styles/ink-wash/demo/tools/fonts.sh",
+        "sha": "831001a365db8d2591026a3b2610a641dc314141",
+        "bytes": 1371,
+        "dest": "upstream/demos/ink-wash/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/ink-wash/demo/index.html",
+        "sha": "2913eb706345b0de322cfae6945c99ece7a2f9fe",
+        "bytes": 353,
+        "dest": "upstream/demos/ink-wash/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/ink-wash/demo/fonts/fonts.css",
+          "sha": "cfa7ca5df88460d8255b4d8317f7411641598002",
+          "bytes": 539,
+          "dest": "upstream/demos/ink-wash/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "instruction-manual",
+      "script": {
+        "path": "styles/instruction-manual/demo/tools/fonts.sh",
+        "sha": "12aeeda88aee44ea725e4573342d0c901399f5be",
+        "bytes": 1718,
+        "dest": "upstream/demos/instruction-manual/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/instruction-manual/demo/index.html",
+        "sha": "47fb4d5a8c5eae93ce86a01295351a81e81ffd16",
+        "bytes": 1918,
+        "dest": "upstream/demos/instruction-manual/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "ipad-sketch",
+      "script": {
+        "path": "styles/ipad-sketch/demo/tools/fonts.sh",
+        "sha": "afa424b113ee063a63a22d78b0c7876c02b1882d",
+        "bytes": 1575,
+        "dest": "upstream/demos/ipad-sketch/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/ipad-sketch/demo/index.html",
+        "sha": "b12d8a19d2efd2a3835d7a9af48fe4dfe77bc8bd",
+        "bytes": 64800,
+        "dest": "upstream/demos/ipad-sketch/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "iso-infographic",
+      "script": {
+        "path": "styles/iso-infographic/demo/tools/fonts.sh",
+        "sha": "084cc44e0134938e9465fee258b05d4134a82e5f",
+        "bytes": 934,
+        "dest": "upstream/demos/iso-infographic/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/iso-infographic/demo/index.html",
+        "sha": "c5bbed4fac53422b2e9ce73306400b1814c8f720",
+        "bytes": 428,
+        "dest": "upstream/demos/iso-infographic/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "lowpoly-island",
+      "script": {
+        "path": "styles/lowpoly-island/demo/tools/fonts.sh",
+        "sha": "7660252903cb70678d446d709970ce8f888ed1b0",
+        "bytes": 1145,
+        "dest": "upstream/demos/lowpoly-island/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/lowpoly-island/demo/index.html",
+        "sha": "49ec9c15555e1025e59f96745d434138d60353dc",
+        "bytes": 563,
+        "dest": "upstream/demos/lowpoly-island/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/lowpoly-island/demo/fonts/fonts.css",
+          "sha": "e44e3f1e93fb49f245e8af8ac17a8db18afd333c",
+          "bytes": 2271,
+          "dest": "upstream/demos/lowpoly-island/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "manga-panels",
+      "script": {
+        "path": "styles/manga-panels/demo/tools/fonts.sh",
+        "sha": "eb17795e198998b291a0b0e20bca7d5b649d3788",
+        "bytes": 1517,
+        "dest": "upstream/demos/manga-panels/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/manga-panels/demo/index.html",
+        "sha": "da5c4536268710ca68594973f83b688755cd07bb",
+        "bytes": 844,
+        "dest": "upstream/demos/manga-panels/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "microgame",
+      "script": {
+        "path": "styles/microgame/demo/tools/fonts.sh",
+        "sha": "136cf044f09e1ac2eb230f199f87eb75973aa9ae",
+        "bytes": 1430,
+        "dest": "upstream/demos/microgame/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/microgame/demo/index.html",
+        "sha": "dbad5ee56e1291147a38fb355d7fc701f1c3b81f",
+        "bytes": 378,
+        "dest": "upstream/demos/microgame/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/microgame/demo/fonts/fonts.css",
+          "sha": "98b3d57a135bef9b91a222132590e56ce4eb7668",
+          "bytes": 924,
+          "dest": "upstream/demos/microgame/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "midcentury-toon",
+      "script": {
+        "path": "styles/midcentury-toon/demo/tools/fonts.sh",
+        "sha": "df9c5e6a2731e2ecc4dcb01634ab67173c877856",
+        "bytes": 1144,
+        "dest": "upstream/demos/midcentury-toon/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/midcentury-toon/demo/index.html",
+        "sha": "388678aa1e96e0fdae0e5f7be7ef393b82428dec",
+        "bytes": 365,
+        "dest": "upstream/demos/midcentury-toon/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/midcentury-toon/demo/fonts/fonts.css",
+          "sha": "8406532cf38fadb141f3227fd419db22f93a93b3",
+          "bytes": 482,
+          "dest": "upstream/demos/midcentury-toon/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "news-package",
+      "script": {
+        "path": "styles/news-package/demo/tools/fonts.sh",
+        "sha": "2523c2ee93051ed2e0ee3410610d9700b0efca9a",
+        "bytes": 1101,
+        "dest": "upstream/demos/news-package/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/news-package/demo/index.html",
+        "sha": "ceed70e541dde1437a4730e0c2f49a64eecf7332",
+        "bytes": 1020,
+        "dest": "upstream/demos/news-package/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "one-line",
+      "script": {
+        "path": "styles/one-line/demo/tools/fonts.sh",
+        "sha": "feadddbb71fabca398dfb15ca1238d467ca5ccb4",
+        "bytes": 1011,
+        "dest": "upstream/demos/one-line/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/one-line/demo/index.html",
+        "sha": "e26f9b868d1b8feeec019a49a65e3c23f9ed619a",
+        "bytes": 461,
+        "dest": "upstream/demos/one-line/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "papercut-red",
+      "script": {
+        "path": "styles/papercut-red/demo/tools/fonts.sh",
+        "sha": "26b60316c8e1c92bc5d508659cf2914d507e846f",
+        "bytes": 1067,
+        "dest": "upstream/demos/papercut-red/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/papercut-red/demo/index.html",
+        "sha": "2938148812ce19e45441409109d743e38ff43d46",
+        "bytes": 376,
+        "dest": "upstream/demos/papercut-red/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/papercut-red/demo/fonts/fonts.css",
+          "sha": "a135197bfe7d02953662b1e72c1bb75c7e419a70",
+          "bytes": 278,
+          "dest": "upstream/demos/papercut-red/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "risograph",
+      "script": {
+        "path": "styles/risograph/demo/tools/fonts.sh",
+        "sha": "e02f3175e945615bc38f40081ca97a75b806f52b",
+        "bytes": 1020,
+        "dest": "upstream/demos/risograph/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/risograph/demo/index.html",
+        "sha": "7380f7e0da7064647b4d3c3fe7f05c93ee5a65e6",
+        "bytes": 337,
+        "dest": "upstream/demos/risograph/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/risograph/demo/fonts/fonts.css",
+          "sha": "3ecdfd80438e1ea77c6b61e57cb8f7bc60a12857",
+          "bytes": 270,
+          "dest": "upstream/demos/risograph/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "rubber-hose",
+      "script": {
+        "path": "styles/rubber-hose/demo/tools/fonts.sh",
+        "sha": "7a6957df402beb9c995f54dccc4b1c82e47425fb",
+        "bytes": 1089,
+        "dest": "upstream/demos/rubber-hose/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/rubber-hose/demo/index.html",
+        "sha": "4277d4c4f5cbd1e00b6af9d02f7206cd72396374",
+        "bytes": 342,
+        "dest": "upstream/demos/rubber-hose/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/rubber-hose/demo/fonts/fonts.css",
+          "sha": "84e2d22eb8e2219fb90af5f634bf10c2d167ca86",
+          "bytes": 372,
+          "dest": "upstream/demos/rubber-hose/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "scifi-toon",
+      "script": {
+        "path": "styles/scifi-toon/demo/tools/fonts.sh",
+        "sha": "7a25cc5f975969162ba6e9d9de48fd88a1443fbd",
+        "bytes": 1260,
+        "dest": "upstream/demos/scifi-toon/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/scifi-toon/demo/index.html",
+        "sha": "628ab17cd172f72200671ffc6aff6506576f8456",
+        "bytes": 336,
+        "dest": "upstream/demos/scifi-toon/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/scifi-toon/demo/fonts/fonts.css",
+          "sha": "a16bfb11582326b66b8827d2c87ee36adc3c919c",
+          "bytes": 540,
+          "dest": "upstream/demos/scifi-toon/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "shadow-puppet",
+      "script": {
+        "path": "styles/shadow-puppet/demo/tools/fonts.sh",
+        "sha": "5ffe03230a5ef051ce6b467bfd4a566679088a63",
+        "bytes": 1572,
+        "dest": "upstream/demos/shadow-puppet/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/shadow-puppet/demo/index.html",
+        "sha": "2d10b5b80d444866f4d9feb5abdf346a672001ab",
+        "bytes": 380,
+        "dest": "upstream/demos/shadow-puppet/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/shadow-puppet/demo/fonts/fonts.css",
+          "sha": "a3fbc3760e486d51508b1f2446ad2c41e3aa1d8a",
+          "bytes": 773,
+          "dest": "upstream/demos/shadow-puppet/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "silent-film",
+      "script": {
+        "path": "styles/silent-film/demo/tools/fonts.sh",
+        "sha": "55fb83a3601f3bbc2c498ad265bd01e45e1be838",
+        "bytes": 1467,
+        "dest": "upstream/demos/silent-film/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/silent-film/demo/index.html",
+        "sha": "620e5a75f5439b3ed2fade75a4c4edf2652ce554",
+        "bytes": 373,
+        "dest": "upstream/demos/silent-film/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/silent-film/demo/fonts/fonts.css",
+          "sha": "83886b30f40a326c4d9cb2b35b9529a5227da176",
+          "bytes": 1156,
+          "dest": "upstream/demos/silent-film/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "sketchnote",
+      "script": {
+        "path": "styles/sketchnote/demo/tools/fonts.sh",
+        "sha": "87a2b65d72580404ff88850f891fc42dd12ffcc0",
+        "bytes": 1411,
+        "dest": "upstream/demos/sketchnote/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/sketchnote/demo/index.html",
+        "sha": "0c17a1e4b82c67717dbf755f8cd3f1a58a56473d",
+        "bytes": 47811,
+        "dest": "upstream/demos/sketchnote/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "spy-titles",
+      "script": {
+        "path": "styles/spy-titles/demo/tools/fonts.sh",
+        "sha": "af2c7f4f734f2f8a364c69166b3d78b992778130",
+        "bytes": 1028,
+        "dest": "upstream/demos/spy-titles/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/spy-titles/demo/index.html",
+        "sha": "d44739b6b6bcb75a2dc884d654285fdb21f1823a",
+        "bytes": 390,
+        "dest": "upstream/demos/spy-titles/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/spy-titles/demo/fonts/fonts.css",
+          "sha": "2939aa5553906645e5aa5f6f906519c9b82f056c",
+          "bytes": 256,
+          "dest": "upstream/demos/spy-titles/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "stained-glass",
+      "script": {
+        "path": "styles/stained-glass/demo/tools/fonts.sh",
+        "sha": "c11a3fd4c068859764c822440e027160ec0b9abf",
+        "bytes": 1178,
+        "dest": "upstream/demos/stained-glass/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/stained-glass/demo/index.html",
+        "sha": "09f3c8496978bab40b0eb5de2b99485c102590e9",
+        "bytes": 387,
+        "dest": "upstream/demos/stained-glass/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/stained-glass/demo/fonts/fonts.css",
+          "sha": "7e1ac307cc1ba0ec13461659edd200756f78ce3f",
+          "bytes": 368,
+          "dest": "upstream/demos/stained-glass/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "swiss-motion",
+      "script": {
+        "path": "styles/swiss-motion/demo/tools/fonts.sh",
+        "sha": "8c96c2042ebbeb79e9831a9c9f5287ffbe3ce6d7",
+        "bytes": 1126,
+        "dest": "upstream/demos/swiss-motion/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/swiss-motion/demo/index.html",
+        "sha": "613cf62ea0796f59e61f5c83f05de19ea70acac5",
+        "bytes": 352,
+        "dest": "upstream/demos/swiss-motion/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/swiss-motion/demo/fonts/fonts.css",
+          "sha": "018feb847a18afea256d670eb5937e5ca1b1859f",
+          "bytes": 357,
+          "dest": "upstream/demos/swiss-motion/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "text-flash-cuts",
+      "script": {
+        "path": "styles/text-flash-cuts/demo/tools/fonts.sh",
+        "sha": "e92b8f1af441b336c7999046452bb5796836456b",
+        "bytes": 1115,
+        "dest": "upstream/demos/text-flash-cuts/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/text-flash-cuts/demo/index.html",
+        "sha": "efe1a00ecc37abfa83e87367e46cd361a9c3b4d2",
+        "bytes": 665,
+        "dest": "upstream/demos/text-flash-cuts/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "tilt-shift",
+      "script": {
+        "path": "styles/tilt-shift/demo/tools/fonts.sh",
+        "sha": "4e3d8d387de0f47c15856f0995eee4b380aa811a",
+        "bytes": 1021,
+        "dest": "upstream/demos/tilt-shift/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/tilt-shift/demo/index.html",
+        "sha": "06eee6c45970ba29f96a84d431efdeb1d9a132b6",
+        "bytes": 561,
+        "dest": "upstream/demos/tilt-shift/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/tilt-shift/demo/fonts/fonts.css",
+          "sha": "ded574fbee5baa49230080daf29a14fe7eb98dc3",
+          "bytes": 269,
+          "dest": "upstream/demos/tilt-shift/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "ukiyoe",
+      "script": {
+        "path": "styles/ukiyoe/demo/tools/fonts.sh",
+        "sha": "81b778efbcc301d2fbd29f6e3b1a0a947dc2f587",
+        "bytes": 1589,
+        "dest": "upstream/demos/ukiyoe/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/ukiyoe/demo/index.html",
+        "sha": "7e5a6b18f1e9dc2c3019eec9a6fd555be1fe2b10",
+        "bytes": 345,
+        "dest": "upstream/demos/ukiyoe/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/ukiyoe/demo/fonts/fonts.css",
+          "sha": "8560f4b5bf622f2a6fb8130b8088d1b80b292cfa",
+          "bytes": 543,
+          "dest": "upstream/demos/ukiyoe/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "urban-sketch",
+      "script": {
+        "path": "styles/urban-sketch/demo/tools/fonts.sh",
+        "sha": "3f83ce8119722d0aeb2bf86e2850709aed89a358",
+        "bytes": 1001,
+        "dest": "upstream/demos/urban-sketch/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/urban-sketch/demo/index.html",
+        "sha": "bc40695c8948b3d02b7c335fd92db597b708a999",
+        "bytes": 487,
+        "dest": "upstream/demos/urban-sketch/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "whiteboard",
+      "script": {
+        "path": "styles/whiteboard/demo/tools/fonts.sh",
+        "sha": "4d91eb95d08b3c8f19e8e86cdfde5422e77958f3",
+        "bytes": 986,
+        "dest": "upstream/demos/whiteboard/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/whiteboard/demo/index.html",
+        "sha": "971d944035a4019ef7842ec25536867e3d593006",
+        "bytes": 337,
+        "dest": "upstream/demos/whiteboard/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "woodcut",
+      "script": {
+        "path": "styles/woodcut/demo/tools/fonts.sh",
+        "sha": "696beb069745aa4c7d92825c951777da14097421",
+        "bytes": 1088,
+        "dest": "upstream/demos/woodcut/tools/fonts.sh"
+      },
+      "index": {
+        "path": "styles/woodcut/demo/index.html",
+        "sha": "469d24c6a8fb095e009fe3b57788ef368345b954",
+        "bytes": 374,
+        "dest": "upstream/demos/woodcut/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/woodcut/demo/fonts/fonts.css",
+          "sha": "62c4071f21e718c3b18f3213f728f1f853adda9a",
+          "bytes": 378,
+          "dest": "upstream/demos/woodcut/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "cel-anime-80s",
+      "index": {
+        "path": "styles/cel-anime-80s/demo/index.html",
+        "sha": "340c5cf08b4e54551d346824e100c74931d715c9",
+        "bytes": 375,
+        "dest": "upstream/demos/cel-anime-80s/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/cel-anime-80s/demo/fonts/fonts.css",
+          "sha": "dffd8755b0b1bd7d1e0b2a18d5dccf4ef078dfad",
+          "bytes": 998,
+          "dest": "upstream/demos/cel-anime-80s/fonts/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "bauhaus-shapes",
+      "index": {
+        "path": "styles/bauhaus-shapes/demo/index.html",
+        "sha": "2536b460b6da7b9dab8f891d6e5e4dcd15aed9b0",
+        "bytes": 14751,
+        "dest": "upstream/demos/bauhaus-shapes/index.html"
+      },
+      "css": []
+    },
+    {
+      "id": "paper-popup",
+      "index": {
+        "path": "styles/paper-popup/demo/index.html",
+        "sha": "6707ebdb44ad18beba63e5a370b669f8b2d43059",
+        "bytes": 578,
+        "dest": "upstream/demos/paper-popup/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/paper-popup/demo/fonts.css",
+          "sha": "39b20633daa54b0f442c5d2444f9cb8b01b7f05a",
+          "bytes": 6283,
+          "dest": "upstream/demos/paper-popup/fonts.css"
+        }
+      ]
+    },
+    {
+      "id": "hd-2d",
+      "index": {
+        "path": "styles/hd-2d/demo/index.html",
+        "sha": "03d2233f0575ca52171967b218723bdc8af3d3f6",
+        "bytes": 557,
+        "dest": "upstream/demos/hd-2d/index.html"
+      },
+      "css": [
+        {
+          "path": "styles/hd-2d/demo/fonts/fonts.css",
+          "sha": "b4a0eeff2ded0826fa907777921ec586de06418d",
+          "bytes": 1695,
+          "dest": "upstream/demos/hd-2d/fonts/fonts.css"
+        }
+      ]
+    }
+  ],
+  "knownRequired": {
+    "brick-toy": [
+      "@core/photo_studio_loft_hall_2k.hdr",
+      "@core/walnut_diff.jpg",
+      "@core/walnut_nor.jpg",
+      "@core/walnut_rough.jpg",
+      "@core/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+      "@core/tea_set_01/tea_set_01.gltf"
+    ],
+    "paper-popup": [
+      "assets/lythwood_lounge_2k.hdr",
+      "assets/walnut_diff.jpg",
+      "assets/walnut_nor.jpg",
+      "assets/walnut_rough.jpg",
+      "assets/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+      "assets/tea_set_01/tea_set_01.gltf",
+      "assets/alarm_clock_01/alarm_clock_01.gltf",
+      "assets/potted_plant_04/potted_plant_04.gltf",
+      "fonts/f0.woff2",
+      "fonts/f1.woff2",
+      "fonts/f2.woff2",
+      "fonts/f3.woff2",
+      "fonts/f4.woff2",
+      "fonts/f5.woff2",
+      "fonts/f6.woff2",
+      "fonts/f7.woff2"
+    ],
+    "archive-lighttable": [
+      "assets/tex/p1.jpg",
+      "assets/tex/p1_mask.png",
+      "assets/tex/p1_bg.jpg",
+      "assets/tex/p1_fly.png",
+      "assets/tex/p1_wil.png",
+      "assets/tex/p2.jpg",
+      "assets/tex/p2_mask.png",
+      "assets/tex/p3.jpg",
+      "assets/tex/p3_mask.png",
+      "assets/tex/tg.jpg",
+      "assets/tex/news.jpg"
+    ],
+    "bauhaus-shapes": [
+      "fonts/Jost-VF.ttf",
+      "fonts/NotoSansSC-VF-sub.woff2"
+    ],
+    "swiss-motion": [
+      "fonts/Archivo-VF.ttf",
+      "fonts/UnifrakturMaguntia-Book.ttf",
+      "fonts/DMSerifDisplay-Regular.ttf",
+      "ease.js",
+      "film.js",
+      "main.js",
+      "fonts/fonts.css",
+      "score.json",
+      "lines.json",
+      "voices/dur.json",
+      "voices/words_rel.json"
+    ],
+    "blueprint": [
+      "fonts/ArchitectsDaughter-Regular.ttf",
+      "fonts/B612-Regular.ttf",
+      "fonts/B612-Bold.ttf",
+      "fonts/B612Mono-Regular.ttf",
+      "fonts/Allura-Regular.ttf",
+      "main.js",
+      "draw.js",
+      "paper.js",
+      "film.js",
+      "machine.js",
+      "sheet.js",
+      "fonts/fonts.css",
+      "lines.json",
+      "voices/dur.json"
+    ],
+    "lowpoly-island": [
+      "fonts/Qw3aZQNVED7rKGKxtqIqX5EUDXx4Vn8sig.woff2",
+      "fonts/6xKtdSZaM9iE8KbpRA_hK1QNYuDyPw.woff2"
+    ]
+  }
+}

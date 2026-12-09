@@ -1,0 +1,7 @@
+# Original finished films
+
+The main upstream repository publishes the 99 finished 720p demo films in lemomo-ai/lemo-opuscar-films. The release named films holds the higher-quality versions. The official manifest and film tree were matched by slug and byte length at source commit 439b98af08b04400f8fd8a8dd19cd773c0c96532 and media commit 7a9f859bc2e9787fe42a3fac471e991b8439eded. All 99 style entries matched; the catalog records publisher-provided SHA-256 values, not independently downloaded binary verification.
+
+92 source-hosted original videos are accessible through the native HTML video player. Six films have narration excluded from the upstream licence (chalkboard, circuit-board, desktop-flythrough, isometric-picture-book, printed-long-take, news-package); living-screencast includes excluded mascot/marks. These seven have source links only, not embedded copies. Two additional release links are recorded for Material Grid and OPUSCAR 98. The anthology is link-only. No original video is copied, re-encoded, or packaged in Cinema. Attribution and third-party terms are shown on the player.
+
+Existing #/watch/showcase/<id> links default to the original finished film; /live selects the original browser adaptation. Study ids are unchanged. The native video player has controls and source fallback; runtime playback has not yet been exercised in this implementation environment. Original films are a visual and audio reference, not a successful live-engine or browser-export certification. Keep Quality Lab for source-render evidence.

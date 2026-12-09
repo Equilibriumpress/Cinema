@@ -167,3 +167,6 @@ Use showcase/studies.json and showcase/ORIGINAL-STUDIES.md for reusable original
 
 ## Original Engine Lab
 Read skills/cinema-original-engine/SKILL.md and showcase/ORIGINAL-ENGINE-LAB.md. Use versioned recipe JSON as a reference for new production development, not as a replacement for production manifests. Only supported source parameters, no fake controls or external runtime assets. Keep existing publication workflow.
+
+## Original Film versus Live Engine
+Read showcase/ORIGINAL-FILMS.md. Use original publisher-hosted finished films as the fidelity reference and the separate /live route for engine rendering. Do not claim original film playback proves source rendering or MP4 capture. Preserve rights-limited source-only entries, credits and original source links. Do not download or mirror the complete upstream movie library into Cinema.

@@ -50,3 +50,7 @@ See ORIGINAL-STUDIES.md for separate motion studies, model sheets and exact orig
 
 ## Original Engine Lab
 Nine source engines expose whitelisted original parameters through a separate route. See ORIGINAL-ENGINE-LAB.md. Native capture and MP4 remain unverified; preview time controls are distinct from source parameters.
+
+## Original film recovery
+
+The finished official films are now the default showcase view (see ORIGINAL-FILMS.md), independent of live engine dependencies. The existing publication prepares 27 missing pinned JSON files and source credits, and parses reviewed original font script literal records as data for 39 styles plus four explicit source-font recipes. It never executes upstream shell scripts. Fonts from versioned Google sources require valid font signatures and family OFL notices; original declarations are restored only if all local URLs resolve. Paper Popup, HD-2D and Bauhaus use current official font slices rather than byte-identical historic subsets. CC0 Poly Haven HDR/model preparation is bounded and reported separately. Read the actual published upstream/recovery-status.json for results. Archive Lighttable's eleven generated scans/masks remain a separate original preparation task. Unresolved assets and unsupported font scripts remain explicit; publication success does not imply live runtime success. No new workflow or tests.

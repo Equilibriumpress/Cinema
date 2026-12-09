@@ -9,7 +9,7 @@ export type StudioRoute =
   | { view: 'series'; seriesId?: string }
   | { view: 'productions' }
   | { view: 'skills'; docId?: string }
-  | { view: 'player'; kind: 'production' | 'showcase'; id: string };
+  | { view: 'player'; kind: 'production' | 'showcase'; id: string; mode?: 'live' };
 
 export function parseHashRoute(rawHash: string): StudioRoute {
   const clean = rawHash.replace(/^#\/?/, '').split('?')[0].replace(/\/+$/, '');
@@ -24,7 +24,7 @@ export function parseHashRoute(rawHash: string): StudioRoute {
   if (parts[0] === 'productions') return { view: 'productions' };
   if (parts[0] === 'skills') return { view: 'skills', docId: parts[1] };
   if (parts[0] === 'watch' && (parts[1] === 'production' || parts[1] === 'showcase') && parts[2]) {
-    return { view: 'player', kind: parts[1], id: parts[2] };
+    return { view: 'player', kind: parts[1], id: parts[2], ...(parts[1]==='showcase' && parts[3]==='live' ? {mode:'live' as const} : {}) };
   }
   return { view: 'dashboard' };
 }
@@ -48,7 +48,7 @@ export function routeToHash(route: StudioRoute): string {
     case 'skills':
       return route.docId ? `#/skills/${encodeURIComponent(route.docId)}` : '#/skills';
     case 'player':
-      return `#/watch/${route.kind}/${encodeURIComponent(route.id)}`;
+      return `#/watch/${route.kind}/${encodeURIComponent(route.id)}${route.kind==='showcase'&&route.mode==='live'?'/live':''}`;
   }
 }
 

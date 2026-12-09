@@ -84,3 +84,6 @@ See productions/cinematic-alps/CREDITS.md and sources.json for photograph creato
 ## Original Studies
 
 Original test code remains upstream MIT; existing style-specific media and font terms apply. Additional stills are exact CC BY 4.0 upstream files selected from reviewed groups, with individual attribution and pinned source in showcase/studies.json. Contributed crayon-world credits 2nd1st and Lemomo; memphis-diorama credits EianLu and Lemomo. No restricted mascot or ambiguous engine logo stills, no third-party photo filter/redraw stills. SRTs are source links only. No AI imagery generated or introduced into original Cinema productions.
+
+## Official finished film references
+The native player uses unmodified publisher-hosted files with attribution and original source links, not copied MP4 files. Six narration-restricted films and living-screencast are source-only; OPUSCAR 98 is also source-only. Upstream CC BY 4.0 covers licensable contributions only; third-party media and marks retain their terms. See showcase/ORIGINAL-FILMS.md and the pinned upstream LICENSE. No third-party permission is inferred from a video being public.

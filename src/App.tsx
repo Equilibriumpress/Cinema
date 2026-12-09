@@ -22,6 +22,8 @@ import { SeriesView } from './studio/SeriesView';
 import { ProductionsView } from './studio/ProductionsView';
 import { SkillsDocsView } from './studio/SkillsDocsView';
 import { ProductionPlayer } from './player/ProductionPlayer';
+import { OriginalFilmPlayer } from './studio/OriginalFilmPlayer';
+import { findOriginalFilm } from './studio/originalFilms';
 
 interface NavItem {
   id: StudioRoute['view'];
@@ -54,6 +56,10 @@ export default function App() {
     navigate(next);
     setMobileNavOpen(false);
   };
+
+  const originalFilm = route.view==='player'&&route.kind==='showcase'&&route.mode!=='live'?findOriginalFilm(route.id):undefined;
+
+  const liveOriginal=route.view==='player'&&route.kind==='showcase'&&route.mode==='live'?findOriginalFilm(route.id):undefined;
 
   const activeNavView =
     route.view === 'player' ? (route.kind === 'production' ? 'productions' : 'showcase') : route.view;
@@ -170,8 +176,10 @@ export default function App() {
           {route.view === 'styles' && <StyleLibraryView onNavigate={handleNav} />}
           {route.view === 'custom-styles' && <CustomStylesView onNavigate={handleNav} />}
           {route.view === 'skills' && <SkillsDocsView initialDocId={route.docId} />}
-          {route.view === 'player' && (
-            <ProductionPlayer
+          {route.view === 'player' && originalFilm && <OriginalFilmPlayer key={originalFilm.id} film={originalFilm} onNavigate={handleNav}/>}
+          {liveOriginal&&<div className="mb-4 rounded-lg border border-white/10 bg-[#121216] p-3 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-[#D4D4D8]">Live Engine · interactive source render, not the finished original film.</p><button className="rounded-md bg-[#E5A93B] px-3 py-2 text-xs font-semibold text-[#09090B]" onClick={()=>handleNav({view:'player',kind:'showcase',id:liveOriginal.id})}>Watch original film</button></div>}
+          {route.view === 'player' && !originalFilm && (
+            <ProductionPlayer key={route.kind+':'+route.id+':'+(route.mode||'default')}
               kind={route.kind}
               production={
                 route.kind === 'production' ? studioRegistry.getProductionById(route.id) : undefined

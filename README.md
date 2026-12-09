@@ -112,3 +112,6 @@ CIN-15 Cinematic Alps uses three credited Wikimedia photos and a nine-tile real 
 
 ## Original Engine Lab
 Nine pinned source engines with observed query controls, a bounded preview loop, frame stepping, native PNG/MP4 capture and versioned local recipe import/export. Open #/engine-lab. Separate from 98 demos and 21 studies. See showcase/ORIGINAL-ENGINE-LAB.md. Browser verification pending.
+
+## Official original films
+All 99 original published style films are cataloged using upstream's actual media manifest: 92 inline source-hosted native players, 7 source-only rights references. 98 interactive browser entries remain separate. Existing showcase player routes now default to the original finished movie when present; append /live to inspect the engine. Full-quality release links and credits are included. No extra Actions, video mirroring or backend. See showcase/ORIGINAL-FILMS.md.
