@@ -39,11 +39,15 @@ jobs:
         run: node scripts/prepare-landscape-assets.mjs --dist --allow-partial
       - name: Package original study frames
         run: node scripts/prepare-original-studies.mjs --dist --allow-partial
+      - name: Setup Python for archive asset preparation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Restore prepared archive plates
         uses: actions/cache@v4
         with:
           path: dist/upstream/demos/archive-lighttable/assets/tex
-          key: cinema-archive-778323d96e6576ecf79928f37e62ce85b3148a31-v1
+          key: cinema-archive-778323d96e6576ecf79928f37e62ce85b3148a31-py312-v2
       - name: Prepare missing licensed original runtime assets
         run: node scripts/prepare-original-recovery.mjs --dist
       - name: Upload Pages artifact

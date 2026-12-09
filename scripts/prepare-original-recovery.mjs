@@ -135,6 +135,7 @@ const subsetSpecs={
 async function explicitFonts(p,r){
  const id=p.id;
  if(subsetSpecs[id]){
+  if(id==='instruction-manual')r.files.push(await putFont(id,'Inter-VF.ttf',gf+'/ofl/inter/Inter[opsz,wght].ttf','inter'));
   const all=await sourceChars(id),zh=[...all].filter(c=>c.codePointAt(0)>0x2e80).join('')+'，。：、？！（）0123456789';
   for(const [name,family,slug,scope] of subsetSpecs[id]){
    const chars=scope==='latin'?latin:scope==='cjk'?zh:all;

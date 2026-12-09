@@ -37,7 +37,7 @@ export function OriginalRuntimeReview(){
   }finally{if(run.current===controller){run.current=null;setBusy(false);}}
  }
  const values=Object.values(evidence),current=evidence[selected],source=findOriginalFilm(report?.target||selected);
- const remaining=originalTargets.filter(t=>{const e=evidence[t.id];return mode==='full'?e?.full!=='decoded':mode==='probe'?e?.probe!=='encoded':!e||e.sampleStatus==='failed';}).map(t=>t.id);
+ const remaining=originalTargets.filter(t=>{const e=evidence[t.id];return mode==='full'?e?.full!=='decoded':mode==='probe'?e?.probe!=='encoded':!e||e.sampleStatus!=='passed';}).map(t=>t.id);
  return <section className="space-y-4 rounded-xl border border-white/10 bg-[#121216] p-4">
   <div className="flex items-start justify-between gap-3"><div><h2 className="font-display text-lg font-semibold text-[#F4F4F0]">Original Runtime Completion</h2><p className="text-xs text-[#A1A1AA] mt-1">Browser-local evidence for all {originalTargets.length} live original engines. No checks run automatically. Full MP4 uses native resolution, native frame rate and every timeline frame, then decodes three positions.</p></div><button className={btn} aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded?'Collapse':'Open review'}</button></div>
   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">{[['Sampled',values.length],['Clean samples',values.filter(e=>e.sampleStatus==='passed').length],['MP4 probe encoded',values.filter(e=>e.probe==='encoded').length],['Full MP4 decoded',values.filter(e=>e.full==='decoded').length]].map(([label,n])=><div key={label} className="rounded-md bg-[#09090B] p-3"><p className="text-[#A1A1AA]">{label}</p><p className="text-xl text-[#F4F4F0] font-mono">{n}/{originalTargets.length}</p></div>)}</div>

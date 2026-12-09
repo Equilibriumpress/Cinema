@@ -205,10 +205,13 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
   let renderer: ProductionRenderer | null = null;
   let videoEncoder: VideoEncoder | null = null;
   let audioEncoder: AudioEncoder | null = null;
+  const disposeOnAbort=()=>{try{renderer?.dispose();}catch{}};
+  signal?.addEventListener('abort',disposeOnAbort,{once:true});
 
   try {
     report('initializing', 0, 'Initializing deterministic renderer…');
     renderer = await createRenderer();
+    if(signal?.aborted)throw new DOMException('Export cancelled','AbortError');
 
     const context: RenderContext = {
       canvas: stageCanvas,
@@ -222,6 +225,7 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
       isExporting: true,
     };
     await renderer.initialize(context);
+    if(signal?.aborted)throw new DOMException('Export cancelled','AbortError');
 
     const target = new ArrayBufferTarget();
     const muxer = new Muxer({
@@ -248,7 +252,7 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
 
     videoEncoder = new VideoEncoder({
       output: (chunk, meta) => {
-        muxer.addVideoChunk(chunk, meta);
+        try{muxer.addVideoChunk(chunk, meta);}catch(e){encoderError=e instanceof Error?e:new Error(String(e));}
       },
       error: (err) => {
         encoderError = err instanceof Error ? err : new Error(String(err));
@@ -267,7 +271,7 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
     if (audioBuffer && caps.aacSupported) {
       audioEncoder = new AudioEncoder({
         output: (chunk, meta) => {
-          muxer.addAudioChunk(chunk, meta);
+          try{muxer.addAudioChunk(chunk, meta);}catch(e){encoderError=e instanceof Error?e:new Error(String(e));}
         },
         error: (err) => {
           encoderError = err instanceof Error ? err : new Error(String(err));
@@ -292,6 +296,7 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
 
       const t = frameIdx / fps;
       await renderer.renderFrame(t, context);
+      if(signal?.aborted)throw new DOMException('Export cancelled','AbortError');
 
       let sourceCanvas = stageCanvas;
       if (renderer.captureCanvas) {
@@ -299,9 +304,12 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
         sourceCanvas = captureCanvas;
       }
 
+      if(signal?.aborted)throw new DOMException('Export cancelled','AbortError');
+      if(encoderError)throw encoderError;
       // Apply backpressure so VideoEncoder memory stays bounded
       while (videoEncoder.encodeQueueSize > 8) {
         await new Promise((r) => setTimeout(r, 4));
+        if(encoderError)throw encoderError;
         if (signal?.aborted) throw new DOMException('Export cancelled by user', 'AbortError');
       }
 
@@ -311,8 +319,7 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
         duration: frameDurationUs,
       });
 
-      videoEncoder.encode(frame, { keyFrame: frameIdx % keyFrameInterval === 0 });
-      frame.close();
+      try{videoEncoder.encode(frame, { keyFrame: frameIdx % keyFrameInterval === 0 });}finally{frame.close();}
 
       if (frameIdx % 4 === 0 || frameIdx === totalFrames - 1) {
         report(
@@ -370,6 +377,7 @@ export async function exportProductionToMp4(options: ExportOptions): Promise<{
       audioIncluded: Boolean(audioBuffer && audioEncoder),
     };
   } finally {
+    signal?.removeEventListener('abort',disposeOnAbort);
     try {
       if (videoEncoder && videoEncoder.state !== 'closed') videoEncoder.close();
     } catch {
