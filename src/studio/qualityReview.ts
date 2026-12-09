@@ -5,7 +5,7 @@ export interface QualityTarget {
  createRenderer:()=>ProductionRenderer|Promise<ProductionRenderer>;
 }
 export interface QualityFrame {time:number;hash:string;nonUniform:boolean;image:string;renderMs:number;captureMs:number;}
-export interface QualityReport {target:string;kind:string;browser:string;timestamp:string;resolution:string;expectedSamples:number;frames:QualityFrame[];repeatHash:string|null;seekMatch:boolean|null;varied:boolean|null;diagnostics:string[];error:string|null;mp4:{status:'not-requested'|'passed'|'failed';bytes?:number;codec?:string;error?:string;duration?:number};}
+export interface QualityReport {previewReady?:boolean;target:string;kind:string;browser:string;timestamp:string;resolution:string;expectedSamples:number;frames:QualityFrame[];repeatHash:string|null;seekMatch:boolean|null;varied:boolean|null;diagnostics:string[];error:string|null;mp4:{status:'not-requested'|'passed'|'failed';bytes?:number;codec?:string;error?:string;duration?:number};}
 function abort(signal:AbortSignal){if(signal.aborted)throw new DOMException('Review cancelled','AbortError');}
 function inspect(c:HTMLCanvasElement){
  const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Capture context unavailable');
@@ -36,7 +36,7 @@ export async function reviewTarget(target:QualityTarget,signal:AbortSignal,probe
   const times=[...new Set([first,last*.25,last*.5,last*.75,last,...(target.sampleTimes||[]),...(target.thumbnailTime===undefined?[]:[target.thumbnailTime])].filter(Number.isFinite).map(t=>Number(clampTime(t).toFixed(4))))].sort((a,b)=>a-b);
   report.expectedSamples=times.length;
   const sample=async(time:number,save:boolean)=>{
-   abort(signal);const started=performance.now();await renderer!.renderFrame(time,c);const renderMs=performance.now()-started;abort(signal);const captureStart=performance.now();
+   abort(signal);const started=performance.now();await renderer!.renderFrame(time,c);report.previewReady=true;const renderMs=performance.now()-started;abort(signal);const captureStart=performance.now();
    const ctx=capture.getContext('2d');if(!ctx)throw Error('Capture unavailable');ctx.clearRect(0,0,width,height);
    if(renderer!.captureCanvas)await renderer!.captureCanvas(capture);else ctx.drawImage(stage,0,0,width,height);
    const result=inspect(capture);const captureMs=performance.now()-captureStart;if(save)report.frames.push({time,...result,renderMs,captureMs,image:capture.toDataURL('image/png')});

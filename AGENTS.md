@@ -170,3 +170,6 @@ Read skills/cinema-original-engine/SKILL.md and showcase/ORIGINAL-ENGINE-LAB.md.
 
 ## Original Film versus Live Engine
 Read showcase/ORIGINAL-FILMS.md. Use original publisher-hosted finished films as the fidelity reference and the separate /live route for engine rendering. Do not claim original film playback proves source rendering or MP4 capture. Preserve rights-limited source-only entries, credits and original source links. Do not download or mirror the complete upstream movie library into Cinema.
+
+## Runtime completion evidence
+Use Original Runtime Completion for per-engine evidence. Distinguish returned render, captured samples, encoded probe, full native MP4 decoded at sampled positions, and human visual comparison. Do not claim a clean source audit or successful Pages build proves playback or full export. Use browser-local review on explicit user action; no new test workflows. Original soundtrack is not automatically included in live exports.

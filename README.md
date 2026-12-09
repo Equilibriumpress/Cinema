@@ -118,3 +118,5 @@ All 99 original published style films are cataloged using upstream's actual medi
 
 ## Runtime completion
 The original asset recovery now includes reviewed font recipes for the ten remaining failed styles and Archive Lighttable, plus its original archive preparation from LOC master scans and Wikimedia with a hash-checked copy of upstream prep.py. Only publication uses temporary Python dependencies; browser playback remains static. Prepared archive media is cached with provenance. See the recovery report for actual outcomes.
+
+Original Runtime Completion adds a manual sequential browser review for 98 live engines: sampled frame capture, repeat seeking, one-second probe or complete native MP4 encoding plus actual video decode. Browser-local result ledger and JSON export, manual comparison with publisher video, no automated test Actions. Full live exports are silent; original soundtrack remains available in the published reference film.
