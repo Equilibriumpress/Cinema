@@ -90,7 +90,7 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
             {upstream.styles.length}
           </p>
           <p className="text-xs text-[#A1A1AA] mt-1">
-            Upstream styles cataloged ({upstream.showcaseCounts.browserAdapted} browser-adapted)
+            Upstream styles cataloged ({upstream.showcaseCounts.browserAdapted} imported, unverified)
           </p>
         </button>
 
@@ -201,7 +201,7 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#F4F4F0]">
-              Playable Upstream Showcase
+              Imported Original Showcase
             </h2>
             <p className="text-xs text-[#A1A1AA] mt-1">
               Genuine MIT-licensed Lemo-Opuscar examples running directly via our deterministic browser adapter (commit{' '}
@@ -251,7 +251,7 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
                   <span aria-hidden="true">·</span>
                   <span>{item.renderingTechnique}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#E5A93B]">Playable</span>
+                  <span className="text-[#E5A93B]">Runtime unverified</span>
                 </div>
               </div>
             </button>

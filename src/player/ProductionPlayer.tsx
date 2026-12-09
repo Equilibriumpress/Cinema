@@ -94,6 +94,8 @@ export function ProductionPlayer({
   const rendererRef = useRef<ProductionRenderer | null>(null);
   const renderCtxRef = useRef<RenderContext | null>(null);
   const audioRef = useRef<StudioAudioPlayer | null>(null);
+  const frameQueueRef = useRef<{renderer: ProductionRenderer; next: number | null; task: Promise<void> | null} | null>(null);
+  const [runtimeWarnings, setRuntimeWarnings] = useState<string[]>([]);
 
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -153,17 +155,43 @@ export function ProductionPlayer({
     const clamped = Math.max(0, Math.min(duration, t));
     timeRef.current = clamped;
     setCurrentTime(clamped);
-    try {
-      void renderer.renderFrame(clamped, ctx);
-    } catch {
-      // keep studio UI resilient
+    let queue = frameQueueRef.current;
+    if (!queue || queue.renderer !== renderer) {
+      queue = { renderer, next: null, task: null };
+      frameQueueRef.current = queue;
     }
+    const currentQueue = queue;
+    currentQueue.next = clamped;
+    const drain = () => {
+      if (currentQueue.task || rendererRef.current !== renderer) return;
+      currentQueue.task = (async () => {
+        while (currentQueue.next !== null && rendererRef.current === renderer) {
+          const time = currentQueue.next;
+          currentQueue.next = null;
+          await renderer.renderFrame(time, ctx);
+        }
+      })().catch(error => {
+        currentQueue.next = null;
+        if (rendererRef.current !== renderer) return;
+        playingRef.current = false;
+        cancelAnimationFrame(rafRef.current);
+        audioRef.current?.stop();
+        setIsPlaying(false);
+        setLoadError(error instanceof Error ? error.message : String(error));
+      }).finally(() => {
+        currentQueue.task = null;
+        if (currentQueue.next !== null) drain();
+      });
+    };
+    drain();
   }, [duration]);
 
   const captureCurrentThumbnail = useCallback(async (): Promise<string | null> => {
     const renderer = rendererRef.current;
     const canvas = canvasRef.current;
     if (!renderer) return null;
+    await frameQueueRef.current?.task;
+    if (rendererRef.current !== renderer) return null;
 
     const capture = document.createElement('canvas');
     capture.width = width;
@@ -182,6 +210,8 @@ export function ProductionPlayer({
   // Initialize production or upstream showcase renderer & audio deterministically
   useEffect(() => {
     let cancelled = false;
+    let mountingRenderer: ProductionRenderer | null = null;
+    setRuntimeWarnings([]);
     setIsLoading(true);
     setLoadError(null);
     setIsPlaying(false);
@@ -227,6 +257,7 @@ export function ProductionPlayer({
           throw new Error('This showcase entry is cataloged for reference and does not have an adapted browser renderer yet.');
         }
 
+        mountingRenderer = renderer;
         if (cancelled) {
           renderer.dispose();
           return;
@@ -259,12 +290,13 @@ export function ProductionPlayer({
         timeRef.current = startAt;
         if (!cancelled) {
           setCurrentTime(startAt);
+          setRuntimeWarnings(renderer.getDiagnostics?.() || []);
           setIsLoading(false);
         }
 
         // Capture lightweight side-panel thumbnail asynchronously after first paint
         window.setTimeout(async () => {
-          if (cancelled || !rendererRef.current) return;
+          if (cancelled || rendererRef.current !== renderer || playingRef.current) return;
           try {
             const thumbW = Math.min(width, 480);
             const thumbH = Math.max(1, Math.round((height / width) * thumbW));
@@ -298,6 +330,9 @@ export function ProductionPlayer({
         }
       } catch (err) {
         if (!cancelled) {
+          mountingRenderer?.dispose();
+          rendererRef.current = null;
+          renderCtxRef.current = null;
           setLoadError(err instanceof Error ? err.message : 'Unable to initialize film renderer.');
           setIsLoading(false);
         }
@@ -318,12 +353,13 @@ export function ProductionPlayer({
       exportAbortRef.current?.abort();
       voAbortRef.current?.abort();
       try {
-        rendererRef.current?.dispose();
+        (rendererRef.current || mountingRenderer)?.dispose();
       } catch {
         // ignore
       }
       rendererRef.current = null;
       renderCtxRef.current = null;
+      frameQueueRef.current = null;
       audioPlayer.dispose();
       audioRef.current = null;
     };
@@ -383,7 +419,7 @@ export function ProductionPlayer({
   }, []);
 
   const startPlayback = useCallback(() => {
-    if (!rendererRef.current || isLoading) return;
+    if (!rendererRef.current || isLoading || loadError) return;
     if (timeRef.current >= duration - 0.05) {
       timeRef.current = 0;
     }
@@ -396,7 +432,8 @@ export function ProductionPlayer({
 
     const step = (now: number) => {
       if (!playingRef.current) return;
-      const dt = Math.min(0.1, (now - lastFrameTsRef.current) / 1000);
+      const dt = (now - lastFrameTsRef.current) / 1000;
+      if (dt < 0.95 / fps) { rafRef.current = requestAnimationFrame(step); return; }
       lastFrameTsRef.current = now;
       const nextTime = timeRef.current + dt;
       if (nextTime >= duration) {
@@ -408,7 +445,7 @@ export function ProductionPlayer({
       rafRef.current = requestAnimationFrame(step);
     };
     rafRef.current = requestAnimationFrame(step);
-  }, [audioReady, drawAtTime, duration, isLoading, stopPlayback]);
+  }, [audioReady, drawAtTime, duration, fps, isLoading, loadError, stopPlayback]);
 
   const togglePlay = useCallback(() => {
     if (playingRef.current) stopPlayback();
@@ -482,7 +519,9 @@ export function ProductionPlayer({
   };
 
   const handleDownloadThumbnail = async () => {
-    const dataUrl = await captureCurrentThumbnail();
+    let dataUrl: string | null;
+    try { dataUrl = await captureCurrentThumbnail(); }
+    catch (error) { setExportError(error instanceof Error ? error.message : String(error)); return; }
     if (!dataUrl) return;
     const res = await fetch(dataUrl);
     const blob = await res.blob();
@@ -692,6 +731,12 @@ export function ProductionPlayer({
         </div>
       </div>
 
+      {!isProduction && runtimeWarnings.length > 0 && (
+        <details className="rounded-lg border border-amber-500/30 p-3 text-xs text-amber-300">
+          <summary>Original runtime diagnostics ({runtimeWarnings.length})</summary>
+          {runtimeWarnings.map((warning) => <p key={warning} className="mt-1 break-all">{warning}</p>)}
+        </details>
+      )}
       {/* Main Screening Viewport & Transport Deck */}
       <div
         ref={stageWrapRef}

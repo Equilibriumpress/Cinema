@@ -51,7 +51,7 @@ export function StyleLibraryView({ onNavigate }: StyleLibraryViewProps) {
           Style Library
         </h1>
         <p className="text-sm text-[#A1A1AA] max-w-[70ch] leading-relaxed">
-          Complete machine-readable index of all {styles.length} upstream Lemo-Opuscar styles across 15 categories. {implementedCount} representative styles include live browser-playable and WebCodecs MP4-exportable reference adapters, {catalogedCount} are cataloged as style specifications for lightweight GitHub sync, and 1 entry remains excluded due to upstream third-party licensing restrictions.
+          Complete index of {styles.length} upstream styles. {implementedCount} have imported runtime entries awaiting verification; {catalogedCount} are reference specifications. Preview and MP4 compatibility must be established separately.
         </p>
       </header>
 
@@ -61,7 +61,7 @@ export function StyleLibraryView({ onNavigate }: StyleLibraryViewProps) {
           {(
             [
               ['all', `All (${styles.length})`, styles.length],
-              ['implemented', `Playable & MP4 (${implementedCount})`, implementedCount],
+              ['implemented', `Imported (${implementedCount})`, implementedCount],
               ['cataloged', `Cataloged Spec (${catalogedCount})`, catalogedCount],
               ['restricted', 'Restricted (1)', 1],
             ] as const
@@ -160,7 +160,7 @@ export function StyleLibraryView({ onNavigate }: StyleLibraryViewProps) {
                   }
                 >
                   {style.implementationStatus === 'implemented'
-                    ? 'Playable'
+                    ? 'Unverified'
                     : style.implementationStatus === 'restricted'
                       ? 'Restricted'
                       : 'Cataloged'}

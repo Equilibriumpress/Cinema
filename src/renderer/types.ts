@@ -29,6 +29,7 @@ export interface ProductionRenderer {
    * when rendering occurs inside a WebGL/Three.js canvas, SVG, or same-origin upstream iframe).
    */
   captureCanvas?(targetCanvas: HTMLCanvasElement): Promise<void> | void;
+  getDiagnostics?(): string[];
 }
 
 export interface ProductionAudioTrack {

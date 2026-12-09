@@ -17,7 +17,7 @@ type StatusFilter =
   | 'licensing-restricted';
 
 const STATUS_LABELS: Record<ShowcaseExample['status'], string> = {
-  'browser-adapted': 'Browser-Adapted (Playable)',
+  'browser-adapted': 'Imported · Runtime unverified',
   'requires-future-adaptation': 'Cataloged · Future Adaptation',
   'reference-only': 'Python/FFmpeg Reference',
   'licensing-restricted': 'Excluded · Licensing Restriction',
@@ -60,7 +60,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
           Original Lemo-Opuscar Showcase
         </h1>
         <p className="text-sm text-[#A1A1AA] max-w-[70ch] leading-relaxed">
-          All {showcaseCounts.total} upstream example productions are cataloged honestly by runtime status. {showcaseCounts.browserAdapted} curated MIT-licensed examples spanning Canvas 2D, SVG, WebGL/GLSL, and Three.js 3D are bundled locally for instant playback and WebCodecs H.264 MP4 export; {showcaseCounts.requiresFutureAdaptation} additional MIT examples remain cataloged with upstream provenance and posters for compact GitHub sync, and {showcaseCounts.licensingRestricted} entry remains excluded due to upstream third-party licensing restrictions.
+          {showcaseCounts.total} original examples are cataloged. {showcaseCounts.browserAdapted} have an imported browser entry, not a verified playback or MP4 result. Missing assets or unsupported capture paths are reported rather than replaced. {showcaseCounts.licensingRestricted} entry remains excluded.
         </p>
       </header>
 
@@ -69,7 +69,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
         <div className="flex flex-wrap items-center gap-1 p-1 bg-[#121216] border border-white/[0.08] rounded-lg w-fit">
           {(
             [
-              ['browser-adapted', `Playable & MP4 (${showcaseCounts.browserAdapted})`, showcaseCounts.browserAdapted],
+              ['browser-adapted', `Try original (${showcaseCounts.browserAdapted})`, showcaseCounts.browserAdapted],
               ['all', `All (${showcaseCounts.total})`, showcaseCounts.total],
               ['requires-future-adaptation', `Future Adaptation (${showcaseCounts.requiresFutureAdaptation})`, showcaseCounts.requiresFutureAdaptation],
               ['reference-only', `Python Ref (${showcaseCounts.referenceOnly})`, showcaseCounts.referenceOnly],
@@ -205,7 +205,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#09090B] bg-[#E5A93B] rounded-md hover:bg-[#EEB850] transition-colors cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Play in Browser</span>
+                      <span>Try original preview</span>
                     </button>
                   ) : (
                     <span className="text-[11px] text-[#71717A]">
