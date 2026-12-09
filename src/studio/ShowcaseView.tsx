@@ -1,4 +1,9 @@
 import { useMemo, useState } from 'react';
+import compatibility from '../../showcase/compatibility.json';
+
+const auditById = new Map(compatibility.entries.map(e => [e.id, e]));
+const techniqueFamilies = [...new Set(compatibility.entries.map(e => e.family))].sort();
+const staticLabels: Record<string,string> = {'excluded':'Rights restricted','missing-entry':'Entry missing','known-assets-missing':'Known assets missing','known-paths-present':'Listed paths present','entry-only':'Entry present · dependencies unchecked'};
 import { ExternalLink, Play, Search } from 'lucide-react';
 import { studioRegistry } from '../registry/studioRegistry';
 import { formatDuration, resolveAssetUrl } from '../renderer/math';
@@ -28,6 +33,8 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('browser-adapted');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [query, setQuery] = useState('');
+  const [techniqueFilter, setTechniqueFilter] = useState('All');
+  const [auditFilter, setAuditFilter] = useState('All');
 
   const categories = useMemo(() => {
     const unique = Array.from(new Set(showcaseExamples.map((e) => e.category))).sort();
@@ -39,6 +46,9 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
     return showcaseExamples.filter((ex) => {
       if (statusFilter !== 'all' && ex.status !== statusFilter) return false;
       if (categoryFilter !== 'All' && ex.category !== categoryFilter) return false;
+      const audit = auditById.get(ex.id);
+      if (techniqueFilter !== 'All' && audit?.family !== techniqueFilter) return false;
+      if (auditFilter !== 'All' && audit?.staticAudit !== auditFilter) return false;
       if (!q) return true;
       return (
         ex.title.toLowerCase().includes(q) ||
@@ -48,7 +58,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
         ex.description.toLowerCase().includes(q)
       );
     });
-  }, [showcaseExamples, statusFilter, categoryFilter, query]);
+  }, [showcaseExamples, statusFilter, categoryFilter, query, techniqueFilter, auditFilter]);
 
   return (
     <div className="space-y-8 pb-16">
@@ -64,6 +74,17 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
         </p>
       </header>
 
+      <section className="space-y-3 rounded-xl border border-white/[0.08] bg-[#121216] p-4">
+        <h2 className="font-display text-lg font-semibold text-[#F4F4F0]">Cinema Technique Lab</h2>
+        <p className="text-xs leading-relaxed text-[#A1A1AA]">Explore reusable original techniques. Static audit covers entry files and explicitly listed assets only. Playback, seeking and MP4 remain unverified.</p>
+        <div className="flex flex-wrap gap-2">
+          {['All', ...techniqueFamilies].map(f => <button key={f} onClick={() => setTechniqueFilter(f)} aria-pressed={techniqueFilter===f} className={`rounded-md px-3 py-2 text-xs border ${techniqueFilter===f?'border-[#E5A93B] text-[#E5A93B]':'border-white/10 text-[#D4D4D8]'}`}>{f} ({compatibility.entries.filter(e=>f==='All'||e.family===f).length})</button>)}
+        </div>
+        <select aria-label="Filter static compatibility" value={auditFilter} onChange={e=>setAuditFilter(e.target.value)} className="bg-[#09090B] text-[#F4F4F0] border border-white/10 rounded-md px-3 py-2 text-xs">
+          <option value="All">All static audit results</option>
+          {Object.entries(staticLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}
+        </select>
+      </section>
       {/* Interactive Status Filter Bar & Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1 p-1 bg-[#121216] border border-white/[0.08] rounded-lg w-fit">
@@ -126,6 +147,8 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
             onClick={() => {
               setStatusFilter('all');
               setCategoryFilter('All');
+              setTechniqueFilter('All');
+              setAuditFilter('All');
               setQuery('');
             }}
             className="mt-3 text-xs font-medium text-[#E5A93B] hover:underline cursor-pointer"
@@ -138,6 +161,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
           {filtered.map((item) => {
             const isPlayable = item.status === 'browser-adapted' && Boolean(item.demoEntryUrl);
             const isRestricted = item.status === 'licensing-restricted';
+            const audit = auditById.get(item.id);
 
             return (
               <article
@@ -193,6 +217,11 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
                       </span>
                       {' · '}Skill: <span className="font-mono">{item.relevantSkill}</span>
                     </p>
+                    {audit && <div className="text-[11px] text-[#A1A1AA] space-y-1">
+                      <p className="text-[#D4D4D8]">{audit.family} · {staticLabels[audit.staticAudit]}</p>
+                      {audit.knownMissing.length > 0 && <details><summary className="cursor-pointer text-[#E5A93B]">{audit.knownMissing.length} missing listed assets</summary><ul className="break-all pl-3">{audit.knownMissing.map(a=><li key={a}>{a}</li>)}</ul></details>}
+                      {!isRestricted && <p>Preview / seek / capture / MP4: unverified</p>}
+                    </div>}
                     <p className="text-[11px] text-[#71717A] line-clamp-2">{item.license}</p>
                   </div>
                 </div>

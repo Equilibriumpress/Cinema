@@ -34,3 +34,9 @@ Open each pilot in the Original Showcase, wait for the real READY signal, check 
 ## Implementation boundary
 
 The current changes are source-level and asset transfer verification only. The runtime has not been exercised in a live browser by the implementing agent; no complete MP4 or visual fidelity certification is asserted.
+
+## Runtime 3.0 — source-level changes
+
+The Technique Lab now classifies all 99 catalog entries in six editorial families and shows the static status from compatibility.json. The snapshot checks entry and explicitly listed asset paths against the inspected Git tree; it does not certify playback. Re-run npm run originals:compatibility -- --write in a local checkout to regenerate it. Original runtime waits for document fonts and outstanding fetches before readiness and serializes overlapping frame requests. Unsupported capture still fails explicitly. No original media was fabricated and missing asset paths remain visible.
+
+Swiss Motion and Blueprint are reference pilots, not browser-certified. Browser playback, seeking, capture and H.264 remain unverified. No new Actions were added.

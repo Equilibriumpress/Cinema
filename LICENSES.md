@@ -22,7 +22,7 @@ Cinema Studio is built upon an inspection of the upstream **Lemo-Opuscar** repos
 ### 2. Upstream Lemo-Opuscar Code & Browser-Adapted Showcase Demos
 - **Scope**:
   - `public/upstream/core/lib.js`, `public/upstream/core/post/crt.js`, `public/upstream/core/three/post.js`
-  - `public/upstream/core/studio-shim.js` (original Cinema Studio MIT shim enabling `preserveDrawingBuffer: true` for WebCodecs MP4 capture and procedural 404 fallbacks for `.gitignore`d upstream plates)
+  - `public/upstream/core/studio-shim.js` (original Cinema Studio MIT shim enabling `preserveDrawingBuffer: true` for WebCodecs MP4 capture; missing assets are reported without synthetic replacements)
   - `public/upstream/core/fonts/` (OFL-1.1 subsetted demo fonts from upstream `core/fonts/`)
   - `public/upstream/core/assets/polyhaven/` (CC0-1.0 textures and glTF desk props from upstream `core/assets/polyhaven/`, plus two original Cinema Studio procedural studio `.hdr` environment maps)
   - `public/upstream/demos/<slug>/` (**98 browser-adapted upstream examples**: 95 upstream HTML/Canvas/SVG/WebGL/Three.js demos with relative path rewrites, plus 3 faithful HTML5 Canvas 2D browser ports of upstream MIT Python engines: `firefly-pointillism`, `oscilloscope-math`, and `city-symphony`)
@@ -65,3 +65,7 @@ Per upstream `LICENSE` and `REUSE.toml`, the following upstream materials are **
 ## Original Runtime 2.0 restoration
 
 The lamp, tea set and walnut texture files were transferred byte-for-byte from the pinned upstream commit (matching Git blob SHA). Poly Haven CC0-1.0 attribution is listed in `public/upstream/core/assets/polyhaven/SOURCES.md`. Current Google Fonts distribution files for Jost, Archivo, UnifrakturMaguntia, DM Serif Display, Architects Daughter, B612, B612 Mono and Allura were imported unmodified, with matching Git blob SHA and corresponding OFL-1.1 notices in the demo font directories. They are the named families, not a claim of identical historic subsets. The original upstream HDRI and archive plates are not yet present. The old placeholder shim was removed; preceding compatibility and asset statements describe the earlier import, not verified runtime results.
+
+## The Art of Time (CIN-09)
+
+Reuses the original MIT gear geometry module from Lemo-Opuscar, Precise Mechanism, pinned commit 439b98af08b04400f8fd8a8dd19cd773c0c96532. See productions/the-art-of-time/UPSTREAM-LICENSE.md. All other film artwork, narrative and sound are newly authored procedural material; no original demo media or soundtrack is copied.

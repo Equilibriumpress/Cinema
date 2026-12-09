@@ -142,3 +142,7 @@ Minimal `productions/venice-in-paper/production.json`:
 ```
 
 Once committed and deployed, **Venice in Paper** appears automatically on the Dashboard, inside the **Paper Journeys** series page as Episode 02, inside the **Productions** catalog, and at `#/watch/production/venice-in-paper`.
+
+## Cinema Technique Lab workflow
+
+Before a new production, read skills/cinema-techniques/SKILL.md and the relevant cinema-technical-visualization or cinema-motion-design skill. Read skills/cinema-runtime-review/SKILL.md before release. Inspect showcase/compatibility.json for source-level evidence only. Preserve the existing automatic production discovery; no registry changes are needed for new films. Use original MIT code with notices, not unlicensed assets. Use in-review status until real visual and MP4 verification.

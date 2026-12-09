@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-art-of-time",
+  "code": "CIN-09",
+  "title": "The Art of Time",
+  "subtitle": "Inside a mechanical watch",
+  "description": "A cinematic schematic of the mainspring, gear train and regulating balance. Original 3D composition using Lemo-Opuscar involute gear geometry.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "precise-mechanism",
+  "styleName": "Color-Coded Mechanism",
+  "rendererId": "threejs",
+  "duration": 48,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 2.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "opening",
+      "title": "A watch without a battery",
+      "start": 0,
+      "end": 7,
+      "summary": "A brass and steel movement rotates slowly under studio lighting."
+    },
+    {
+      "id": "stored-energy",
+      "title": "01 / Store energy",
+      "start": 7,
+      "end": 16,
+      "summary": "The barrel rises to reveal the coiled mainspring."
+    },
+    {
+      "id": "gear-train",
+      "title": "02 / Transmit energy",
+      "start": 16,
+      "end": 26,
+      "summary": "A schematic gear train separates vertically and returns into mesh."
+    },
+    {
+      "id": "regulation",
+      "title": "03 / Regulate energy",
+      "start": 26,
+      "end": 37,
+      "summary": "The escape wheel and oscillating balance receive the spotlight; the coupling is simplified."
+    },
+    {
+      "id": "resolution",
+      "title": "The art of time",
+      "start": 37,
+      "end": 48,
+      "summary": "The model reassembles and the three systems are named together."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original synthesized clock ticks and restrained harmonic score."
+  },
+  "assets": [
+    {
+      "path": "procedural://involute-gears",
+      "type": "procedural",
+      "author": "Lemomo (LemoLab)",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 8000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural geometry and sound; upstream MIT gear module",
+    "attribution": "Cinema Studio / Lemo-Opuscar by Lemomo (LemoLab)"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "publishTitle": "The Art of Time | How a Mechanical Watch Works",
+  "shortDescription": "See how a mainspring, gears and a regulating balance work together inside a mechanical watch.",
+  "longDescription": "A cinematic 3D explanation of the three essential systems of a mechanical watch: stored energy, transmission and regulation. A schematic movement opens up to reveal the mainspring, meshing wheels and oscillating balance. The geometry is illustrative, not a reconstruction of a specific calibre.",
+  "tags": [
+    "mechanical watch",
+    "watchmaking",
+    "horology",
+    "mainspring",
+    "escapement",
+    "3D animation",
+    "engineering"
+  ],
+  "category": "Science & Technology",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "A watch without a battery"
+    },
+    {
+      "time": "00:07",
+      "title": "01 / Store energy"
+    },
+    {
+      "time": "00:16",
+      "title": "02 / Transmit energy"
+    },
+    {
+      "time": "00:26",
+      "title": "03 / Regulate energy"
+    },
+    {
+      "time": "00:37",
+      "title": "The art of time"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:07,000
+A mechanical watch needs no battery.
+
+2
+00:00:07,000 --> 00:00:16,000
+Winding coils the mainspring. Its tension drives the movement.
+
+3
+00:00:16,000 --> 00:00:26,000
+The gear train transfers rotation at different speeds.
+
+4
+00:00:26,000 --> 00:00:37,000
+The escapement meters energy; the balance oscillates.
+
+5
+00:00:37,000 --> 00:00:48,000
+Store energy. Transmit motion. Regulate the release.

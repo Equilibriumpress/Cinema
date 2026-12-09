@@ -84,3 +84,7 @@ See `LICENSES.md` for full upstream commit provenance (`439b98af08b04400f8fd8a8d
 ## Original Cinema Runtime 2.0
 
 The 98 imported showcase entries are not certified playable or exportable. Missing source assets are no longer replaced with invented plates or empty models. See [Original runtime recovery](showcase/ORIGINAL-RUNTIME.md) for the pilot, preparation and validation workflow. `npm run originals:audit` checks entry paths and explicitly known assets without network access. Local one-time asset preparation uses `npm run originals:prepare -- --polyhaven` or `--source /path/to/prepared/lemo-opuscar`; the usual Pages workflow does not download assets or run tests.
+
+## Cinema Technique Lab / Original Runtime 3.0
+
+The Original Showcase now includes six technique families, a static compatibility filter and per-example missing-path diagnostics. The compatibility snapshot is deliberately distinct from browser verification. Refresh locally with `npm run originals:compatibility -- --write`. The new Cinema skills appear automatically in the Skills library. Cinema Masters begins with The Art of Time (CIN-09), an original schematic film using the upstream Precise Mechanism gear geometry. No new Actions or backend are required.

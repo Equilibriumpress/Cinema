@@ -1,4 +1,4 @@
-/* Cinema Original Runtime 2.0: instrumentation only, never synthesize missing assets. */
+/* Cinema Original Runtime 3.0: instrumentation only, never synthesize missing assets. */
 (function () {
   if (window.__CINEMA_STUDIO_SHIM__) return;
   window.__CINEMA_STUDIO_SHIM__ = true;

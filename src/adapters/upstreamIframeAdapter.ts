@@ -23,6 +23,8 @@ export function createUpstreamIframeRenderer(
   let observer: ResizeObserver | null = null;
   let catalogDuration = 0;
   let rendering: Promise<void> | null = null;
+  let fontsReady = false;
+  let fontsWaiting = false;
 
   const win = () => iframe?.contentWindow as UpstreamWindow | null;
   const diagnostics = () => {
@@ -66,6 +68,9 @@ export function createUpstreamIframeRenderer(
       disposed = false;
       ready = false;
       catalogDuration = context.duration;
+      fontsReady = false;
+      fontsWaiting = false;
+      rendering = null;
       host = context.container;
       wrapper = document.createElement('div');
       Object.assign(wrapper.style, { position:'relative', overflow:'hidden', margin:'0 auto', background:'#050507' });
@@ -105,8 +110,15 @@ export function createUpstreamIframeRenderer(
               return finish(new Error(w.__CS_INIT_ERROR__ + (diagnostics().length ? ' | ' + diagnostics().slice(0,3).join(' | ') : '')));
             }
             if (w?.READY === true && typeof w.render === 'function') {
-              ready = true;
-              return finish();
+              if (!fontsWaiting) {
+                fontsWaiting = true;
+                const fontPromise = frame.contentDocument?.fonts?.ready;
+                Promise.resolve(fontPromise).then(() => { if (!disposed && iframe === frame) fontsReady = true; }).catch(error => finish(new Error('Original font initialization: ' + String(error))));
+              }
+              if (fontsReady && !(w.__CS_PENDING_FETCHES__?.size)) {
+                ready = true;
+                return finish();
+              }
             }
             if (performance.now() - started > 60000) {
               const pending = Array.from(w?.__CS_PENDING_FETCHES__ || []).slice(0,3);
@@ -123,10 +135,14 @@ export function createUpstreamIframeRenderer(
       });
     },
     async renderFrame(time: number) {
-      if (rendering) await rendering;
-      const w = assertHealthy();
-      const last = Number.isFinite(w.DUR) && w.DUR! > 0 ? Math.max(0, w.DUR! - 0.000001) : time;
-      const task = Promise.resolve().then(() => w.render!(Math.min(Math.max(0,time),last))).then(() => { assertHealthy(); });
+      if (!Number.isFinite(time)) throw new Error('Invalid original frame timestamp.');
+      const previous = rendering;
+      const task = (previous || Promise.resolve()).catch(() => undefined).then(async () => {
+        const w = assertHealthy();
+        const last = Number.isFinite(w.DUR) && w.DUR! > 0 ? Math.max(0, w.DUR! - 0.000001) : time;
+        await w.render!(Math.min(Math.max(0,time),last));
+        assertHealthy();
+      });
       rendering = task;
       try { await task; } finally { if (rendering === task) rendering = null; }
     },
@@ -137,7 +153,7 @@ export function createUpstreamIframeRenderer(
       const doc = iframe?.contentDocument;
       const ctx = target.getContext('2d');
       if (!doc || !ctx) throw new Error('Original frame capture unavailable.');
-      const notes = diagnostics().filter(n => /Font load failed|Resource failed|\.(?:png|jpe?g|webp|svg|gltf|bin|hdr|woff2?|ttf)(?:[?#]|$)/i.test(n));
+      const notes = diagnostics().filter(n => /Font load failed|Resource failed|Unexpected HTML response|Fetch failed|HTTP [45][0-9][0-9]|\.(?:png|jpe?g|webp|svg|gltf|bin|hdr|woff2?|ttf)(?:[?#]|$)/i.test(n));
       if (notes.length) throw new Error('Original frame has unresolved assets: ' + notes.slice(0,3).join(' | '));
       const sx = target.width/nativeWidth, sy = target.height/nativeHeight;
       const canvases = Array.from(doc.querySelectorAll('canvas')).filter(e => visible(e,w));
