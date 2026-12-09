@@ -3,15 +3,19 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import os from 'node:os';
+const exec=promisify(execFile);
 const root=fileURLToPath(new URL('../',import.meta.url));
 const plan=JSON.parse(await fs.readFile(path.join(root,'showcase/original-recovery-plan.json'),'utf8'));
 const dest=path.join(root,process.argv.includes('--dist')?'dist':'public');
 const upstream=path.join(dest,'upstream'),raw='https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/'+plan.upstreamCommit+'/',gf='https://raw.githubusercontent.com/google/fonts/'+plan.googleFontsCommit;
-const report={upstreamCommit:plan.upstreamCommit,scope:'Static asset preparation only; preview and MP4 unverified.',data:[],credits:[],fonts:[],models:[],known:[]};
+const report={upstreamCommit:plan.upstreamCommit,scope:'Static asset preparation only; preview and MP4 unverified.',data:[],credits:[],fonts:[],models:[],archive:null,known:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const exists=async p=>{try{return (await fs.stat(p)).size>0;}catch{return false;}};
 const save=async(p,b)=>{if(!p.startsWith(upstream+path.sep))throw Error('Unsafe output path');await fs.mkdir(path.dirname(p),{recursive:true});await fs.writeFile(p,b);};
-const allowed=new Set(['raw.githubusercontent.com','fonts.gstatic.com','fonts.googleapis.com','api.polyhaven.com','dl.polyhaven.org','cdn.polyhaven.com','polyhaven.com']);
+const allowed=new Set(['raw.githubusercontent.com','fonts.gstatic.com','fonts.googleapis.com','api.polyhaven.com','dl.polyhaven.org','cdn.polyhaven.com','polyhaven.com','tile.loc.gov','upload.wikimedia.org']);
 const memo=new Map();
 async function request(url,limit=25e6){
  const u=new URL(url);if(u.protocol!=='https:'||!allowed.has(u.hostname))throw Error('Unexpected asset host '+u.hostname);
@@ -38,7 +42,8 @@ const demo=id=>path.join(upstream,'demos',id);
 const fontOK=b=>b.length>1000&&['00010000','4f54544f','774f4646','774f4632','74746366'].includes(b.subarray(0,4).toString('hex'));
 async function googleLicence(id,family){
  if(!/^[a-z0-9]+$/.test(family))throw Error('Invalid family');
- const b=await request(gf+'/ofl/'+family+'/OFL.txt',100000);
+ const notice=family==='jetbrainsmono'?'https://raw.githubusercontent.com/JetBrains/JetBrainsMono/19371302b95d218af43299bce79ddbddd0bc364d/OFL.txt':family==='lxgwwenkai'?'https://raw.githubusercontent.com/lxgw/LxgwWenKai/v1.245.1/OFL.txt':gf+'/ofl/'+family+'/OFL.txt';
+ const b=await request(notice,100000);
  if(!/SIL OPEN FONT LICENSE/i.test(b.toString('utf8')))throw Error('OFL notice missing '+family);
  await save(path.join(demo(id),'fonts','licenses',family+'-OFL.txt'),b);
 }
@@ -102,10 +107,60 @@ async function regenerateCss(p,requests,filename,folder='fonts'){
  if(!actual.length)throw Error('No generated font slices');
  const where=path.join(demo(p.id),filename);await save(where,css);return {actual,where:path.relative(dest,where)};
 }
+
+const latin=Array.from({length:95},(_,i)=>String.fromCharCode(i+32)).join('')+'·—–−≈×→’“”…';
+async function sourceChars(id){
+ let result=latin;
+ const walk=async dir=>{for(const entry of await fs.readdir(dir,{withFileTypes:true}).catch(()=>[])){
+  if(entry.isDirectory()){if(!['assets','fonts','vendor','node_modules','stills','music','out'].includes(entry.name))await walk(path.join(dir,entry.name));}
+  else if(/\.(?:js|json|html)$/.test(entry.name)){const p=path.join(dir,entry.name);if((await fs.stat(p)).size<1000000)result+=await fs.readFile(p,'utf8');}
+ }};
+ await walk(demo(id));return [...new Set([...result].filter(ch=>ch.codePointAt(0)>=32&&ch.codePointAt(0)!==127))].sort().join('');
+}
+const subsetSpecs={
+ 'assembly-line-diagram':[
+ ...[900,700,500].map(w=>['sanssc'+w+'.woff2','Noto Sans SC:wght@'+w,'notosanssc','cjk']),
+ ...[900,800,700].map(w=>['bsd'+w+'.woff2','Big Shoulders Display:wght@'+w,'bigshouldersdisplay','latin']),
+ ...[800,600].map(w=>['arc'+w+'.woff2','Archivo:wght@'+w,'archivo','latin'])],
+ 'caption-news':[['sc900.woff2','Noto Sans SC:wght@900','notosanssc','all'],['sc500.woff2','Noto Sans SC:wght@500','notosanssc','all'],['it800.woff2','Inter Tight:wght@800','intertight','latin'],['it500.woff2','Inter Tight:wght@500','intertight','latin'],['it600i.woff2','Inter Tight:ital,wght@1,600','intertight','latin']],
+ 'instruction-manual':[['NotoSansSC-500.woff2','Noto Sans SC:wght@500','notosanssc','cjk']],
+ 'manga-panels':[['sanssc900.woff2','Noto Sans SC:wght@900','notosanssc','all'],['serifsc900.woff2','Noto Serif SC:wght@900','notoserifsc','all'],['dela.woff2','Dela Gothic One','delagothicone','all'],['barlow.woff2','Barlow Condensed:ital,wght@1,800','barlowcondensed','latin'],['barlow600.woff2','Barlow Condensed:wght@600','barlowcondensed','latin']],
+ 'news-package':[['sanssc900.woff2','Noto Sans SC:wght@900','notosanssc','all'],['sanssc700.woff2','Noto Sans SC:wght@700','notosanssc','all'],['barlow800.woff2','Barlow Condensed:wght@800','barlowcondensed','latin'],['barlow600.woff2','Barlow Condensed:wght@600','barlowcondensed','latin'],['barlow600i.woff2','Barlow Condensed:ital,wght@1,600','barlowcondensed','latin'],['plexmono500.woff2','IBM Plex Mono:wght@500','ibmplexmono','latin']],
+ 'text-flash-cuts':[['serifsc900.woff2','Noto Serif SC:wght@900','notoserifsc','all'],['sanssc900.woff2','Noto Sans SC:wght@900','notosanssc','all'],['corm600i.woff2','Cormorant Garamond:ital,wght@1,600','cormorantgaramond','latin']],
+ 'archive-lighttable':[
+ ...[400,500,600].map(w=>['NotoSansSC-'+w+'.woff2','Noto Sans SC:wght@'+w,'notosanssc','all']),
+ ['NotoSerifSC-600.woff2','Noto Serif SC:wght@600','notoserifsc','all'],
+ ...[400,500].flatMap(w=>[['IBMPlexSans-'+w+'.woff2','IBM Plex Sans:wght@'+w,'ibmplexsans','latin'],['IBMPlexMono-'+w+'.woff2','IBM Plex Mono:wght@'+w,'ibmplexmono','latin']])]
+};
+async function explicitFonts(p,r){
+ const id=p.id;
+ if(subsetSpecs[id]){
+  const all=await sourceChars(id),zh=[...all].filter(c=>c.codePointAt(0)>0x2e80).join('')+'，。：、？！（）0123456789';
+  for(const [name,family,slug,scope] of subsetSpecs[id]){
+   const chars=scope==='latin'?latin:scope==='cjk'?zh:all;
+   r.files.push(await subset(id,name,family,slug,chars));
+  }
+  await restoreDeclarations(p,r.declarations);return true;
+ }
+ if(id==='ipad-sketch'){
+  // Full original OFL font families retain the glyphs; unlike upstream's subset
+  // these files are not byte-identical static instances. Weight is chosen by CSS.
+  for(const [name,rel] of [['Caveat-Bold.ttf','caveat/Caveat[wght].ttf'],['Caveat-Medium.ttf','caveat/Caveat[wght].ttf'],['LongCang-subset.ttf','longcang/LongCang-Regular.ttf']])r.files.push(await putFont(id,name,gf+'/ofl/'+rel,rel.split('/')[0]));
+  r.files.push(await putFont(id,'LXGWWenKai-subset.ttf','https://raw.githubusercontent.com/lxgw/LxgwWenKai/v1.245.1/fonts/TTF/LXGWWenKai-Regular.ttf','lxgwwenkai'));
+  await restoreDeclarations(p,r.declarations);return true;
+ }
+ if(id==='sketchnote'){
+  for(const [name,rel] of [['Kalam-Bold.ttf','kalam/Kalam-Bold.ttf'],['PatrickHand-Regular.ttf','patrickhand/PatrickHand-Regular.ttf'],['ZCOOLKuaiLe-subset.ttf','zcoolkuaile/ZCOOLKuaiLe-Regular.ttf']])r.files.push(await putFont(id,name,gf+'/ofl/'+rel,rel.split('/')[0]));
+  await restoreDeclarations(p,r.declarations);return true;
+ }
+ return false;
+}
+
 await parallel(plan.fontPlans,async p=>{
  const r={id:p.id,status:'incomplete',files:[],declarations:[],errors:[]};
  try{
-  if(p.id==='paper-popup'){
+  if(await explicitFonts(p,r)){r.status='prepared-current-font-slices';}
+  else if(p.id==='paper-popup'){
    const text=await cjk(p.id,['story.js','hud.js','main.js','art.js']);
    const v=await regenerateCss(p,[{family:'ZCOOL KuaiLe',slug:'zcoolkuaile',text},{family:'Fredoka:wght@500;600;700',slug:'fredoka'},{family:'Lilita One',slug:'lilitaone'},{family:'IM Fell English:ital@0;1',slug:'imfellenglish'}],'fonts.css','demo');
    r.files=v.actual;r.declarations=[v.where];r.status='prepared-current-font-slices';
@@ -127,7 +182,8 @@ await parallel(plan.fontPlans,async p=>{
      const u=new URL(source);
      let family;
      if(u.hostname==='raw.githubusercontent.com'&&source.startsWith(gf+'/ofl/'))family=u.pathname.split('/')[5];
-     else if(u.hostname==='fonts.gstatic.com')family=u.pathname.split('/')[2];
+     else if(u.hostname==='fonts.gstatic.com')family=p.id==='ukiyoe'&&name==='shippori-kanji.woff2'?'shipporiminchob1':p.id==='ukiyoe'&&name==='yuji-kanji.woff2'?'yujisyuku':u.pathname.split('/')[2];
+     else if(source.startsWith('https://raw.githubusercontent.com/JetBrains/JetBrainsMono/19371302b95d218af43299bce79ddbddd0bc364d/'))family='jetbrainsmono';
      else throw Error('Unsupported font source '+source);
      jobs.push([name,source,family]);
     }
@@ -165,6 +221,60 @@ await parallel(['photo_studio_loft_hall','lythwood_lounge','alarm_clock_01','pot
  }catch(e){r.error=String(e);}
  report.models.push(r);console.log('ORIGINAL MODEL '+slug+': '+r.status+(r.error?' '+r.error:''));
 },2);
+
+const archiveFiles=['p1.jpg','p1_mask.png','p1_bg.jpg','p1_fly.png','p1_wil.png','p2.jpg','p2_mask.png','p3.jpg','p3_mask.png','tg.jpg','news.jpg','layers.json'];
+const archiveSources=[
+ ['loc_ppprs00626u.tif','https://tile.loc.gov/storage-services/master/pnp/ppprs/00600/00626u.tif'],
+ ['loc_ppprs00629u.tif','https://tile.loc.gov/storage-services/master/pnp/ppprs/00600/00629u.tif'],
+ ['loc_ppprs00610u.tif','https://tile.loc.gov/storage-services/master/pnp/ppprs/00600/00610u.tif'],
+ ['loc_cph3b18080u.tif','https://tile.loc.gov/storage-services/master/pnp/cph/3b10000/3b18000/3b18000/3b18080u.tif'],
+ ['telegram_mcc061.jpg','https://upload.wikimedia.org/wikipedia/commons/7/72/Telegram_Orville_Wright_17_dec_1903.jpg']
+];
+const tex=path.join(demo('archive-lighttable'),'assets','tex');
+report.archive={status:'missing',files:[],source:'Original LOC scans and pinned Lemo-Opuscar prep.py; see original CREDITS.'};
+async function validArchive(dir){
+ for(const f of archiveFiles){
+  const b=await fs.readFile(path.join(dir,f));
+  if(f.endsWith('.jpg')&&(b[0]!==255||b[1]!==216))throw Error('Invalid archive JPEG '+f);
+  if(f.endsWith('.png')&&b.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('Invalid archive PNG '+f);
+  if(f.endsWith('.json')){const v=JSON.parse(b);if(!Array.isArray(v.fly)||!Array.isArray(v.wil))throw Error('Invalid layer metadata');}
+  if(!b.length)throw Error('Empty archive asset');
+ }
+}
+let temp;
+try{
+ let cached=false;
+ try{await validArchive(tex);const provenance=JSON.parse(await fs.readFile(path.join(tex,'cinema-provenance.json'),'utf8'));
+  cached=provenance.upstreamCommit===plan.upstreamCommit&&provenance.prepBlob==='778323d96e6576ecf79928f37e62ce85b3148a31'&&provenance.outputs.length===archiveFiles.length;
+  if(cached)for(const f of archiveFiles){const b=await fs.readFile(path.join(tex,f));if(provenance.outputs.find(x=>x.file===f)?.sha256!==sha(b)){cached=false;break;}}
+ }catch{}
+ if(!cached){
+  temp=await fs.mkdtemp(path.join(os.tmpdir(),'cinema-archive-'));
+  const rdir=path.join(temp,'assets','raw');await fs.mkdir(rdir,{recursive:true});
+  const originals=[];
+  // Download sequentially so the large master TIFFs do not accumulate in the request memo.
+  for(const [file,url] of archiveSources){
+   const b=await request(url,150e6);memo.delete(url);
+   if(file.endsWith('.tif')&&!['49492a00','4d4d002a','49492b00','4d4d002b'].includes(b.subarray(0,4).toString('hex')))throw Error('Invalid TIFF '+file);
+   if(file.endsWith('.jpg')&&(b[0]!==255||b[1]!==216))throw Error('Invalid telegram JPEG');
+   await fs.writeFile(path.join(rdir,file),b);originals.push({file,url,sha256:sha(b),bytes:b.length});
+  }
+  const prep=path.join(root,'scripts','original-archive-prep.py'),code=await fs.readFile(prep);
+  if(createHash('sha1').update('blob '+code.length+'\0').update(code).digest('hex')!=='778323d96e6576ecf79928f37e62ce85b3148a31')throw Error('Archive prep source differs from pinned upstream');
+  // Python is exclusively for static publication assets, not a browser/backend dependency.
+  const venv=path.join(temp,'venv');
+  await exec('python3',['-m','venv',venv],{timeout:60000});
+  const py=path.join(venv,'bin','python');
+  await exec(py,['-m','pip','install','--disable-pip-version-check','--only-binary=:all:','numpy==2.2.6','Pillow==11.3.0','scipy==1.15.3'],{timeout:180000,maxBuffer:2e6});
+  const result=await exec(py,['-I',prep,temp],{timeout:240000,maxBuffer:2e6});console.log(result.stdout);
+  const out=path.join(temp,'assets','tex');await validArchive(out);const outputs=[];
+  for(const f of archiveFiles){const b=await fs.readFile(path.join(out,f));await save(path.join(tex,f),b);outputs.push({file:f,sha256:sha(b),bytes:b.length});}
+  await save(path.join(tex,'cinema-provenance.json'),JSON.stringify({upstreamCommit:plan.upstreamCommit,prepBlob:'778323d96e6576ecf79928f37e62ce85b3148a31',originals,outputs},null,2)+'\n');
+ }
+ await validArchive(tex);report.archive={status:'ready',files:archiveFiles,cached,source:report.archive.source};console.log('ORIGINAL ARCHIVE 12/12 ready'+(cached?' (verified cache)':''));
+}catch(e){report.archive.error=String(e);console.error('ORIGINAL ARCHIVE incomplete '+String(e));}
+finally{if(temp)await fs.rm(temp,{recursive:true,force:true});}
+
 // Reconcile the original explicit known-path audit against the prepared artifact.
 for(const [id,required] of Object.entries(plan.knownRequired)){
  const missing=[];
@@ -177,4 +287,4 @@ for(const [id,required] of Object.entries(plan.knownRequired)){
  }
  report.known.push({id,missing});}
 await fs.mkdir(upstream,{recursive:true});await save(path.join(upstream,'recovery-status.json'),JSON.stringify(report,null,2)+'\n');
-console.log('ORIGINAL RECOVERY SUMMARY '+JSON.stringify({data:report.data.filter(x=>x.status==='ready').length+'/'+report.data.length,credits:report.credits.filter(x=>x.status==='ready').length+'/'+report.credits.length,fonts:report.fonts.filter(x=>x.status.startsWith('prepared')).length+'/'+report.fonts.length,models:report.models.filter(x=>x.status==='ready').length+'/'+report.models.length,remainingKnown:report.known.reduce((n,r)=>n+r.missing.length,0)}));
+console.log('ORIGINAL RECOVERY SUMMARY '+JSON.stringify({data:report.data.filter(x=>x.status==='ready').length+'/'+report.data.length,credits:report.credits.filter(x=>x.status==='ready').length+'/'+report.credits.length,fonts:report.fonts.filter(x=>x.status.startsWith('prepared')).length+'/'+report.fonts.length,models:report.models.filter(x=>x.status==='ready').length+'/'+report.models.length,archive:report.archive?.status,remainingKnown:report.known.reduce((n,r)=>n+r.missing.length,0)}));

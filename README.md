@@ -115,3 +115,6 @@ Nine pinned source engines with observed query controls, a bounded preview loop,
 
 ## Official original films
 All 99 original published style films are cataloged using upstream's actual media manifest: 92 inline source-hosted native players, 7 source-only rights references. 98 interactive browser entries remain separate. Existing showcase player routes now default to the original finished movie when present; append /live to inspect the engine. Full-quality release links and credits are included. No extra Actions, video mirroring or backend. See showcase/ORIGINAL-FILMS.md.
+
+## Runtime completion
+The original asset recovery now includes reviewed font recipes for the ten remaining failed styles and Archive Lighttable, plus its original archive preparation from LOC master scans and Wikimedia with a hash-checked copy of upstream prep.py. Only publication uses temporary Python dependencies; browser playback remains static. Prepared archive media is cached with provenance. See the recovery report for actual outcomes.

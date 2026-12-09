@@ -1852,6 +1852,16 @@
           "dest": "upstream/demos/hd-2d/fonts/fonts.css"
         }
       ]
+    },
+    {
+      "id": "archive-lighttable",
+      "index": {
+        "path": "styles/archive-lighttable/demo/index.html",
+        "sha": "987302372e7b7e5a3fc8f6bbf21cd4b7d082e571",
+        "bytes": 1078,
+        "dest": "upstream/demos/archive-lighttable/index.html"
+      },
+      "css": []
     }
   ],
   "knownRequired": {
