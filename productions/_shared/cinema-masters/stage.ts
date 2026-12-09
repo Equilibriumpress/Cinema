@@ -37,7 +37,8 @@ export function editorial(ctx:CanvasRenderingContext2D,section:string,shots:read
  ctx.fillStyle='#8faab9';ctx.font='19px monospace';ctx.fillText(foot,90,1037);
  ctx.fillStyle='#52626e';ctx.fillRect(90,1054,1740,3);ctx.fillStyle=accent;ctx.fillRect(90,1054,1740*Math.max(0,Math.min(1,t/shots[shots.length-1].end)),3);ctx.restore();
 }
-export function makeStage(background:string,build:(stage:Stage)=>((t:number)=>void),options:{shadows?:boolean}={}):ProductionRenderer{
+export function makeStage(background:string,build:(stage:Stage)=>((t:number)=>void),options:{shadows?:boolean;logicalWidth?:number;logicalHeight?:number}={}):ProductionRenderer{
+ const lw=options.logicalWidth||W,lh=options.logicalHeight||H;
  let r:THREE.WebGLRenderer|null=null,s:THREE.Scene|null=null,c:THREE.PerspectiveCamera|null=null,overlay:HTMLCanvasElement|null=null,env:THREE.WebGLRenderTarget|null=null;
  let tick:((t:number)=>void)|null=null,w=W,h=H,clock=0,finish:Finish|null=null,surfaces:SurfaceLibrary|null=null;const gs=new Set<THREE.BufferGeometry>(),ms=new Set<THREE.Material>(),v=new THREE.Vector3();
  return {adapterId:'threejs',initialize(ctx:RenderContext){
@@ -50,9 +51,9 @@ export function makeStage(background:string,build:(stage:Stage)=>((t:number)=>vo
   finish=createFilmFinish(r,w,h);surfaces=createSurfaceLibrary();
   tick=build({scene:s,camera:c,hud,surfaces,geometry:g=>{gs.add(g);return g;},material:m=>{ms.add(m);return m;},
    mesh:(parent,g,m,x=0,y=0,z=0)=>{gs.add(g);ms.add(m);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o;},
-   draw:(lens)=>{finish!.draw(s!,c!,clock,lens);},snapshot:target=>{if(target.width!==w||target.height!==h){target.width=w;target.height=h;}const g=target.getContext('2d')!;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.drawImage(r!.domElement,0,0,w,h);g.drawImage(overlay!,0,0,w,h);},project:p=>{v.copy(p).project(c!);return [(v.x+1)*960,(1-v.y)*540];}});
+   draw:(lens)=>{finish!.draw(s!,c!,clock,lens);},snapshot:target=>{if(target.width!==w||target.height!==h){target.width=w;target.height=h;}const g=target.getContext('2d')!;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.drawImage(r!.domElement,0,0,w,h);g.drawImage(overlay!,0,0,w,h);},project:p=>{v.copy(p).project(c!);return [(v.x+1)*lw/2,(1-v.y)*lh/2];}});
   configureLighting(r,s,key,options.shadows??false);
- },getDiagnostics(){return finish?.diagnostics()||[];},renderFrame(t){if(!overlay||!tick)return;const ctx=overlay.getContext('2d')!;ctx.setTransform(w/W,0,0,h/H,0,0);ctx.clearRect(0,0,W,H);clock=t;tick(t);},
+ },getDiagnostics(){return finish?.diagnostics()||[];},renderFrame(t){if(!overlay||!tick)return;const ctx=overlay.getContext('2d')!;ctx.setTransform(w/lw,0,0,h/lh,0,0);ctx.clearRect(0,0,lw,lh);clock=t;tick(t);},
  resize(width,height){w=width;h=height;r?.setSize(w,h,false);finish?.resize(w,h);if(c){c.aspect=w/h;c.updateProjectionMatrix();}if(overlay){overlay.width=w;overlay.height=h;}},
  captureCanvas(target){const ctx=target.getContext('2d');if(!ctx||!r||!overlay)throw Error('Cinema frame capture unavailable');ctx.clearRect(0,0,target.width,target.height);ctx.drawImage(r.domElement,0,0,target.width,target.height);ctx.drawImage(overlay,0,0,target.width,target.height);},
  dispose(){tick=null;overlay?.remove();overlay=null;gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());gs.clear();ms.clear();surfaces?.dispose();surfaces=null;finish?.dispose();finish=null;env?.dispose();env=null;r?.dispose();r=null;s?.clear();s=null;c=null;}

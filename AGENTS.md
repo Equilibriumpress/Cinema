@@ -176,3 +176,6 @@ Use Original Runtime Completion for per-engine evidence. Distinguish returned re
 
 ## Cinema Geographic
 Read skills/cinema-geographic/SKILL.md and series/cinema-geographic/director.md for map films. Shared map renderer and data-preparation conventions live under productions/_shared/geographic. Keep real relief and schematic explanatory geometry distinct. Prepare film-specific assets in existing Pages publication; no backend or new workflows.
+
+## Travel Cinema
+Read skills/cinema-travel/SKILL.md. Shared geographic/travel.ts drives portrait city and road films with prepared licensed photographs and optional road/building geometry. No fabricated route or building fallback. Existing publication only.

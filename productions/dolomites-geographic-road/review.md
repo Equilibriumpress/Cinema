@@ -1,0 +1,2 @@
+# In review
+Source-level review only. 1800 requested frames, native portrait safe areas, shared absolute-time camera, four genuine photographs, bounded local assets and optional OSM geometry. Inspect 0.5, 3.8, 6, 9.5, 12, 16.5, 19.8, 22, 27.5, 33, 38.5, 44, 49.5, 55, 59.9; repeat seek and full H.264/AAC export. Real photo subject and license inherited from existing OpenMotion source manifests, but new downloads, crops, routing and actual rendered pixels not yet verified. No new Actions.

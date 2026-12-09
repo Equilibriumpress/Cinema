@@ -15,7 +15,7 @@ export async function loadWorld(){
  for(let y=cv.height/6;y<cv.height;y+=cv.height/6){c.beginPath();c.moveTo(0,y);c.lineTo(cv.width,y);c.stroke();}
  return cv;
 }
-export function buildGlobe(stage:Stage,world:HTMLCanvasElement,radius=6,regional?:{texture:THREE.Texture;mercator:[number,number,number,number];zoom:number}){
+export function buildGlobe(stage:Stage,world:HTMLCanvasElement,radius=6,regional?:{texture:THREE.Texture;mercator:[number,number,number,number];zoom:number},anchor:[number,number]=[29.08,41.12]){
  const group=new THREE.Group();stage.scene.add(group);
  const map=new THREE.CanvasTexture(world);map.colorSpace=THREE.SRGBColorSpace;
  const pos:number[]=[],uv:number[]=[],indices:number[]=[],nu=120,nv=60;
@@ -44,6 +44,6 @@ export function buildGlobe(stage:Stage,world:HTMLCanvasElement,radius=6,regional
  stage.mesh(group,geom,material);
  const atmosphere=stage.material(new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide,blending:THREE.AdditiveBlending,vertexShader:'varying vec3 n,p;void main(){n=normalize(mat3(modelMatrix)*normal);p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:'varying vec3 n,p;void main(){float r=pow(1.-clamp(dot(normalize(n),normalize(cameraPosition-p)),0.,1.),3.);gl_FragColor=vec4(.20,.49,.70,r*.55);}'}));
  stage.mesh(group,new THREE.SphereGeometry(radius*1.012,80,40),atmosphere);
- const marker=direction(29.08,41.12).multiplyScalar(radius+.002);const markerMesh=stage.mesh(group,new THREE.SphereGeometry(.055,12,8),stage.material(new THREE.MeshBasicMaterial({color:'#f9ce87'})),marker.x,marker.y,marker.z);
+ const marker=direction(anchor[0],anchor[1]).multiplyScalar(radius+.002);const markerMesh=stage.mesh(group,new THREE.SphereGeometry(.055,12,8),stage.material(new THREE.MeshBasicMaterial({color:'#f9ce87'})),marker.x,marker.y,marker.z);
  return {group,marker,markerMesh,radius,dispose(){map.dispose();}};
 }

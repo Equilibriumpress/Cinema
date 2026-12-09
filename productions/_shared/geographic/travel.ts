@@ -1,0 +1,124 @@
+import * as THREE from 'three';
+import type {ProductionRenderer,RenderContext} from '../../../src/renderer/types';
+import {resolveAssetUrl} from '../../../src/renderer/math';
+import {makeStage,smooth,windowAt,type Stage} from '../cinema-masters/stage';
+import {buildNestedRelief,loadMap} from './terrain';
+import {buildGlobe,loadWorld} from './globe';
+import {geographicTrack,mapCamera,globeCamera} from './camera';
+import {loadPhoto,makePhotoTransition,type PhotoPlate} from './travel-photo';
+import {buildTravelRoute,buildCityBuildings,type PreparedRoute,type Building} from './travel-route';
+const W=1080,H=1920;
+type Stop={id:string;name:string;lon:number;lat:number;caption:string};
+export type TravelConfig={mode:'city'|'road';country:string;title:string;subtitle:string;accent:string;stops:Stop[];routeMode:string};
+type Key=[number,[number,number,number,number,number]];
+const finite=(n:number)=>Number.isFinite(n);
+async function getJSON(path:string){const r=await fetch(resolveAssetUrl(path));if(!r.ok||/text\/html/i.test(r.headers.get('content-type')||''))throw Error('Missing local travel asset '+path);return r.json();}
+function validRoute(data:PreparedRoute,cfg:TravelConfig){return Array.isArray(data.segments)&&data.segments.length===cfg.stops.length-1&&finite(data.distanceMeters)&&data.distanceMeters>0&&data.segments.every((s,i)=>s.from===cfg.stops[i].id&&s.to===cfg.stops[i+1].id&&s.distanceMeters>0&&Array.isArray(s.coordinates)&&s.coordinates.length>1&&s.coordinates.every(p=>p.length===2&&p.every(finite)));}
+function splitLine(c:CanvasRenderingContext2D,text:string,maxWidth:number){const out:string[]=[];let line='';for(const word of text.split(' ')){const v=line?line+' '+word:word;if(line&&c.measureText(v).width>maxWidth){out.push(line);line=word;}else line=v;}if(line)out.push(line);return out;}
+function panel(c:CanvasRenderingContext2D,config:TravelConfig,t:number,title:string,copy:string,credit:string,photo:number,step:number,route:ReturnType<typeof buildTravelRoute>|null){
+ c.save();c.globalAlpha=1;c.textAlign='left';c.textBaseline='alphabetic';
+ const top=c.createLinearGradient(0,0,0,290);top.addColorStop(0,'rgba(6,15,23,.84)');top.addColorStop(1,'rgba(6,15,23,0)');c.fillStyle=top;c.fillRect(0,0,W,290);
+ const bottom=c.createLinearGradient(0,1190,0,H);bottom.addColorStop(0,'rgba(6,15,23,0)');bottom.addColorStop(.64,'rgba(6,15,23,.89)');bottom.addColorStop(1,'#081521');c.fillStyle=bottom;c.fillRect(0,1190,W,H-1190);
+ c.fillStyle=config.accent;c.font='500 23px monospace';c.fillText('GEOGRAPHIC '+(config.mode==='city'?'CITY':'ROAD')+' CINEMA',72,110);
+ c.font='500 27px sans-serif';c.fillStyle='#f6ead7';c.fillText(config.country,72,151);
+ c.textAlign='right';c.font='500 23px monospace';c.fillStyle=config.accent;c.fillText(step<0?'ARRIVAL':step>=config.stops.length?'JOURNEY':'0'+(step+1)+' / 04',1005,110);c.textAlign='left';
+ const textTop=t>=54&&route?1440:1510;
+ c.fillStyle=config.accent;c.font='500 25px monospace';c.fillText(t<10?config.subtitle.toUpperCase():t>=54?'THE JOURNEY':config.title.toUpperCase(),72,textTop-50,900);
+ c.fillStyle='#fff5e3';c.font='600 '+(t<10||t>=54?'92':'72')+'px Georgia, serif';c.fillText(title,72,textTop+37,936);
+ c.fillStyle='#dce7e9';c.font='34px sans-serif';splitLine(c,copy,905).slice(0,3).forEach((line,i)=>c.fillText(line,75,textTop+100+i*43));
+ if(t>=54&&route){
+  const profile=route.profile,lo=Math.min(...profile),hi=Math.max(...profile),span=Math.max(1,hi-lo);
+  const gx=76,gy=1650,gw=928,gh=80;c.strokeStyle='#81959a';c.lineWidth=1;c.beginPath();c.moveTo(gx,gy+gh);c.lineTo(gx+gw,gy+gh);c.stroke();
+  c.strokeStyle=config.accent;c.lineWidth=3;c.beginPath();profile.forEach((v,i)=>{const x=gx+gw*i/(profile.length-1),y=gy+gh-(v-lo)/span*gh;i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();
+  c.fillStyle='#dce7e9';c.font='20px sans-serif';c.fillText(Math.round(route.total/1000)+' km · DEM-derived terrain profile',gx,gy+gh+28);
+ }
+ c.fillStyle='#b7c8ce';c.font='19px sans-serif';splitLine(c,credit,920).slice(0,3).forEach((line,i)=>c.fillText(line,74,1773+i*25));
+ c.fillStyle='#394e59';c.fillRect(74,1870,932,3);c.fillStyle=config.accent;c.fillRect(74,1870,932*t/60,3);
+ c.restore();
+}
+export function createTravelRenderer(id:string,config:TravelConfig):ProductionRenderer{
+ let r:ProductionRenderer|null=null,disposed=false;const release:Array<()=>void>=[],notes:string[]=[];
+ return {adapterId:'threejs',async initialize(ctx:RenderContext){
+  disposed=false;const root='geographic/'+id+'/';
+  const [world,wideData,nearData,report]=await Promise.all([loadWorld(),loadMap(root,'regional'),loadMap(root,'local'),getJSON(root+'asset-status.json')]);
+  const photos=await Promise.all(config.stops.map(async stop=>{const x=report.photos?.find((p:{id:string})=>p.id===stop.id);return x?loadPhoto(root,x):null;}));
+  photos.forEach((p,i)=>{if(!p)notes.push('Missing authentic photo: '+config.stops[i].name);});
+  let routeData:PreparedRoute|null=null,buildingData:Building[]=[];
+  if(config.routeMode==='driving'){
+   try{if(report.route?.status!=='ready')throw Error('Road geometry not prepared');const d=await getJSON(root+'route.json');if(!validRoute(d,config))throw Error('Invalid road geometry');routeData=d;}catch(e){notes.push('Road route unavailable: '+String(e));}
+  }
+  if(config.mode==='city'){try{if(report.buildings?.status!=='ready')throw Error('OSM footprints not prepared');const d=await getJSON(root+'buildings.json');buildingData=d.features;if(!Array.isArray(buildingData))throw Error('Invalid OSM building data');}catch(e){notes.push('Buildings omitted: '+String(e));buildingData=[];}}
+  if(disposed)throw Error('Travel renderer disposed');
+  for(const a of [wideData,nearData])if(a.meta.imageSource==='terrain-only')notes.push(a.meta.id+': real terrain-only surface; satellite imagery unavailable.');
+  r=makeStage('#081521',s=>{
+   const map=buildNestedRelief(s,wideData,nearData);
+   const stops=config.stops,first=stops[0],last=stops[stops.length-1],anchor:[number,number]=[(first.lon+last.lon)/2,(first.lat+last.lat)/2];
+   const globe=buildGlobe(s,world,6,{texture:map.regionalTexture,mercator:map.meta.mercator,zoom:map.meta.zoom},anchor);
+   release.push(globe.dispose,map.dispose);
+   const route=routeData?buildTravelRoute(s,map,routeData,config.accent):null;
+   const buildings=buildingData.length?buildCityBuildings(s,map,buildingData):null;
+   const drawPhoto=makePhotoTransition(),snap=document.createElement('canvas');
+   const local=map.localWidth,close=local*(config.mode==='city'?.34:.53);
+   const pins=stops.map(stop=>{const p=map.point(stop.lon,stop.lat,local*.0035);const material=s.material(new THREE.MeshBasicMaterial({color:config.accent,transparent:true,opacity:1,depthWrite:false}));return {p,mesh:s.mesh(map.group,new THREE.SphereGeometry(local*.0043,12,8),material,p.x,p.y,p.z),material};});
+   s.camera.near=.0008;s.camera.far=180;s.camera.updateProjectionMatrix();
+   const keys:Key[]=[[0,[anchor[0]-3,anchor[1]-2,2800,12,0]],[2.5,[anchor[0]-2,anchor[1]-1,2100,13,0]],[4.5,[anchor[0]-.2,anchor[1]-.1,110,15,0]],[6.8,[anchor[0],anchor[1],54,20,0]],[8.7,[anchor[0],anchor[1],local*3.1,25,0]]];
+   stops.forEach((stop,i)=>{
+    const at=10+11*i,az=config.mode==='city'?10:20,tilt=config.mode==='city'?37:42;
+    keys.push([at+2.4,[stop.lon,stop.lat,close,tilt,i%2?az:-az]]);
+    keys.push([at+7.5,[stop.lon,stop.lat,close*.91,tilt+3,i%2?az+5:-az+5]]);
+    keys.push([at+9.2,[stop.lon,stop.lat,close*1.28,tilt-7,0]]);
+    if(i<stops.length-1){const next=stops[i+1];keys.push([at+11,[ (stop.lon+next.lon)/2,(stop.lat+next.lat)/2,Math.max(close*1.75,local*.7),29,0]]);}
+   });
+   keys.push([55,[anchor[0],anchor[1],local*3.35,22,0]],[60,[anchor[0],anchor[1],local*3.6,20,0]]);
+   const track=geographicTrack(keys);
+   const creditMap=(map.meta.imageSource==='terrain-only'||map.detailMeta.imageSource==='terrain-only'?'AWS Terrain Tiles · Some satellite imagery unavailable':'EOxCloudless · EOX / modified Copernicus Sentinel data 2016 & 2017 · AWS Terrain Tiles')+' · Relief ×'+map.meta.verticalExaggeration;
+   const screenLabels=(t:number,poseDistance:number,active:number)=>{
+    const c=s.hud,seen:Array<[number,number,number,number]>=[];
+    for(const [i,pin] of pins.entries()){
+     const [x,y]=s.project(pin.p),stop=stops[i];
+     if(x<85||x>995||y<245||y>1320)continue;
+     const a=t>=54?1:i===active?1:.55;if(t<8&&poseDistance>local*4)continue;
+     c.save();c.globalAlpha=a;c.font='600 25px sans-serif';const label=(i+1)+'  '+stop.name,ww=c.measureText(label).width+28;
+     const lx=Math.max(76,Math.min(W-76-ww,x-ww/2)),ly=y-40;
+     if(seen.some(q=>lx<q[2]&&lx+ww>q[0]&&ly<q[3]&&ly+40>q[1])){c.restore();continue;}seen.push([lx,ly,lx+ww,ly+40]);
+     c.fillStyle='rgba(6,15,23,.83)';c.fillRect(lx,ly,ww,40);c.fillStyle=i===active?config.accent:'#f5efdf';c.fillText(label,lx+14,ly+28);c.restore();
+    }
+   };
+   return t=>{
+    t=Math.max(0,Math.min(60,t));const step=t<10?-1:t>=54?4:Math.min(3,Math.floor((t-10)/11));const current=step<0?0:Math.min(step,3),start=10+11*current,stop=stops[current],pose=track(t);
+    // During each move, steer on the actual road segment. Blend into/out of its
+    // endpoints so a small OSRM snap does not create a visible jump.
+    if(route){route.segments.forEach((seg,j)=>{
+     const a=10+11*j+9.2,b=10+11*(j+1)+2.4,q=smooth(t,a,b);seg.reveal(t>=54?1:q);
+     if(t>=a&&t<=b){const [lon,lat]=seg.locate(q),w=windowAt(t,a,a+.55,b-.55,b);pose.lon+=(lon-pose.lon)*w;pose.lat+=(lat-pose.lat)*w;}
+    });}
+    if(buildings){buildings.mesh.visible=pose.distance<local*1.5;buildings.material.opacity=.82*(1-smooth(pose.distance,local*.75,local*1.5));}
+    pins.forEach((p,i)=>{p.material.opacity=i===current||t>=54?1:.6;p.mesh.scale.setScalar(i===current?1.22:1);});
+    function drawWorld(isGlobe:boolean){
+     globe.group.visible=isGlobe;map.group.visible=!isGlobe;s.hud.clearRect(0,0,W,H);
+     let focus:THREE.Vector3;
+     if(isGlobe){focus=globeCamera(s.camera,pose,globe.radius,map.unitsPerDegree);globe.markerMesh.visible=pose.distance>120;globe.markerMesh.scale.setScalar(Math.min(1,pose.distance/1400));}
+     else{focus=map.point(pose.lon,pose.lat);mapCamera(s.camera,pose,focus);}
+     s.draw({focus,aperture:0,bloom:.035,grain:.003,vignette:.07,warmth:.08});
+     if(!isGlobe)screenLabels(t,pose.distance,current);
+    }
+    const blend=smooth(t,5.1,6.8);
+    if(blend<=.001)drawWorld(true);
+    else if(blend>=.999)drawWorld(false);
+    else{drawWorld(true);s.snapshot(snap);drawWorld(false);s.hud.save();s.hud.globalAlpha=1-blend;s.hud.drawImage(snap,0,0,W,H);s.hud.restore();}
+    const photo=photos[current];let photoWeight=0,phase=0;
+    if(t<10){photoWeight=1-smooth(t,2.1,3.8);phase=t/3.8;}
+    else if(t<54){photoWeight=windowAt(t,start+2.3,start+3.9,start+7.8,start+9.4);phase=(t-start-2.3)/7.1;}
+    const pos:[number,number]=t<10?[W*.5,H*.44]:s.project(pins[current].p);
+    if(photo)drawPhoto(s.hud,photo,photoWeight,pos,phase);else photoWeight=0;
+    const title=t<10||t>=54?config.title:stop.name;
+    const copy=t<10?config.subtitle:t>=54?(config.mode==='road'?'Four stops through the mountains.':'Four views of a city shaped by the Tagus.'):stop.caption;
+    let credit=t<6.8?'Natural Earth · '+creditMap:creditMap;
+    if(route)credit+=' · © OpenStreetMap contributors / OSRM';
+    if(buildings&&buildings.mesh.visible)credit+=' · © OSM · Heights partly estimated';
+    if(photo&&photoWeight>.01){const p=photo.credit;credit=p.author+' · '+p.license+(photoWeight<.999?' · '+credit:'');}
+    panel(s.hud,config,t,title,copy,credit,photoWeight,step,route);
+   };
+  },{logicalWidth:W,logicalHeight:H});await r.initialize(ctx);
+ },renderFrame(t,c){if(!r)throw Error('Travel renderer not initialized');return r.renderFrame(t,c);},resize(w,h){r?.resize(w,h);},captureCanvas(c){if(!r?.captureCanvas)throw Error('Travel capture unavailable');return r.captureCanvas(c);},getDiagnostics(){return [...notes,...(r?.getDiagnostics?.()||[])];},dispose(){disposed=true;r?.dispose();r=null;release.splice(0).forEach(f=>f());notes.length=0;}};
+}

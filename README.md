@@ -123,3 +123,6 @@ Original Runtime Completion adds a manual sequential browser review for 98 live 
 
 ## Cinema Geographic
 The Bosporus (CIN-16) launches Cinema Geographic: globe, two geographic relief scales, conceptual cross-section and original score. Static prepared film assets and Natural Earth world geometry; no live tile server in preview/export. See productions/bosporus-explainer and the new skill. In-review until actual browser/export checks.
+
+## Travel Cinema
+Two vertical pilots (Lisbon CIN-17, Dolomites CIN-18) use shared geographic camera, nested relief, local photos, native photo transitions and optional prepared OSM road/building geometry. See source manifests and published asset-status reports. In-review until actual MP4 and visual checks.

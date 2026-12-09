@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "geographic-road-cinema",
+  "title": "Geographic Road Cinema",
+  "tagline": "Road journeys through real terrain.",
+  "description": "Vertical travel films with continuous geographic camera and destination photography.",
+  "styleId": "map-explainer",
+  "styleName": "Travel Cinema",
+  "rendererId": "threejs",
+  "aspectRatio": "9:16",
+  "defaultResolution": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "identity": {
+    "accentColor": "#edcf9f",
+    "paperTone": "#f4ecd8",
+    "inkTone": "#081521",
+    "displayFont": "Georgia",
+    "bodyFont": "sans-serif"
+  },
+  "thumbnailGuidelines": {
+    "composition": "Recognizable destination photograph, high-contrast large title",
+    "aspectRatio": "9:16",
+    "overlayRule": "Keep text within portrait safe margins"
+  },
+  "narrativeFormat": [
+    "Photo hook",
+    "Globe dive",
+    "Four geographically linked destinations",
+    "Route or city overview"
+  ],
+  "publicationTemplate": {
+    "titlePattern": "{Title} | Geographic Cinema",
+    "tags": [
+      "travel",
+      "geography",
+      "cinema"
+    ]
+  },
+  "license": "MIT code, source-specific media"
+}

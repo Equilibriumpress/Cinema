@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prepare bounded, film-specific geographic surfaces. No live tile service."""
-import argparse, concurrent.futures, hashlib, io, json, math, os, pathlib, tempfile, time, urllib.request
+import argparse, concurrent.futures, hashlib, io, json, math, os, pathlib, tempfile, time, urllib.request, urllib.parse, re
 from PIL import Image, ImageEnhance
 import numpy as np
 
@@ -76,25 +76,140 @@ def prepare_map(spec,config,folder):
     meta={"id":spec["id"],"bounds":spec["bounds"],"zoom":z,"mercator":list(box),"grid":n,"textureSize":list(size),"verticalExaggeration":config["terrain"]["verticalExaggeration"],"heightMin":float(grid.min()),"heightMax":float(grid.max()),"imageSource":image_source,"imageError":photo_error,"terrainTiles":count,"imageryTiles":icount,"sha256":{f:hashlib.sha256((folder/f).read_bytes()).hexdigest() for f in ("height.bin","surface.jpg")}}
     (folder/"meta.json").write_text(json.dumps(meta,indent=2)+"\n")
     return meta
-def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--dist",action="store_true");args=parser.parse_args()
-    config=json.loads((ROOT/"productions/bosporus-explainer/sources.json").read_text())
-    root=ROOT/("dist" if args.dist else "public")/"geographic/bosporus-explainer";root.mkdir(parents=True,exist_ok=True)
-    results=[]
+
+def http_bytes(url,limit,timeout=22,data=None):
+    req=urllib.request.Request(url,data=data,headers={"User-Agent":"CinemaStudio/2.0 (https://github.com/Equilibriumpress/Cinema; static licensed travel film preparation)","Accept":"*/*"})
+    with urllib.request.urlopen(req,timeout=timeout) as response:
+        b=response.read(limit+1)
+    if not b or len(b)>limit: raise ValueError("Invalid response size")
+    return b
+def original_url(url):
+    u=urllib.parse.urlparse(url)
+    if u.hostname not in ("upload.wikimedia.org","thumb.wikimedia.org"): raise ValueError("Unapproved photo host")
+    p=u.path
+    if "/wikipedia/commons/thumb/" in p:
+        p=p.replace("/wikipedia/commons/thumb/","/wikipedia/commons/",1).rsplit("/",1)[0]
+    return "https://upload.wikimedia.org"+p
+def prepare_photo(stop,root):
+    errors=[]
+    for photo in [stop["photo"]]+stop.get("alternatives",[]):
+        for url in dict.fromkeys([photo["url"],original_url(photo["url"])]):
+            for attempt in range(2):
+                try:
+                    b=http_bytes(url,45_000_000)
+                    with Image.open(io.BytesIO(b)) as img:
+                        img.load()
+                        if min(img.size)<650 or max(img.size)<1100: raise ValueError("Insufficient photo resolution "+str(img.size))
+                        from PIL import ImageOps
+                        img=ImageOps.exif_transpose(img).convert("RGB")
+                        original_size=img.size
+                        # Preserve the selected original photo, not an AI-expanded crop.
+                        img.thumbnail((3000,3000),Image.Resampling.LANCZOS)
+                        out=root/"photos"/(stop["id"]+".jpg");out.parent.mkdir(parents=True,exist_ok=True)
+                        img.save(out,quality=94,subsampling=0,optimize=True)
+                    return {"id":stop["id"],"status":"ready","file":"photos/"+stop["id"]+".jpg","author":photo["author"],"license":photo["license"],"source":photo["source"],"url":url,"focus":photo["focus"],"originalSize":list(original_size),"size":list(img.size),"sha256":hashlib.sha256(out.read_bytes()).hexdigest()}
+                except Exception as exc:
+                    errors.append(str(exc))
+    (root/"photos"/(stop["id"]+".jpg")).unlink(missing_ok=True)
+    return {"id":stop["id"],"status":"missing","errors":errors[-5:]}
+def km(a,b):
+    lon1,lat1=map(math.radians,a);lon2,lat2=map(math.radians,b)
+    q=math.sin((lat2-lat1)/2)**2+math.cos(lat1)*math.cos(lat2)*math.sin((lon2-lon1)/2)**2
+    return 12742*math.asin(math.sqrt(min(1,q)))
+def prepare_route(travel,root,bounds):
+    if travel["routeMode"]!="driving": return {"status":"not-requested"}
+    stops=travel["stops"];segments=[];errors=[]
+    servers=["https://router.project-osrm.org/route/v1/driving/","https://routing.openstreetmap.de/routed-car/route/v1/driving/"]
+    for i,(a,b) in enumerate(zip(stops,stops[1:])):
+        waypoints=[[a["lon"],a["lat"]]]+[[v["lon"],v["lat"]] for v in travel["vias"][i]]+[[b["lon"],b["lat"]]]
+        coord=";".join(f"{p[0]:.6f},{p[1]:.6f}" for p in waypoints)
+        success=None
+        for server in servers:
+            try:
+                url=server+coord+"?overview=full&geometries=geojson&steps=false"
+                doc=json.loads(http_bytes(url,8_000_000,30))
+                if doc.get("code")!="Ok" or not doc.get("routes"): raise ValueError("No OSRM road route")
+                route=doc["routes"][0];points=route["geometry"]["coordinates"]
+                if len(points)<2 or len(points)>40000 or route["distance"]<=0 or route["distance"]>1_000_000: raise ValueError("Invalid route size or distance")
+                if any(len(p)!=2 or not all(math.isfinite(v) for v in p) or not(bounds[0]<=p[0]<=bounds[2] and bounds[1]<=p[1]<=bounds[3]) for p in points): raise ValueError("Route outside prepared map")
+                snapped=doc.get("waypoints",[])
+                if len(snapped)!=len(waypoints) or any(km(p,w["location"])>1.5 for p,w in zip(waypoints,snapped)): raise ValueError("Waypoint snap exceeds 1.5km")
+                if km(waypoints[0],points[0])>1.5 or km(waypoints[-1],points[-1])>1.5: raise ValueError("Route endpoint mismatch")
+                if any(km(p,q)>2 for p,q in zip(points,points[1:])): raise ValueError("Discontinuous route")
+                success={"from":a["id"],"to":b["id"],"coordinates":points,"distanceMeters":route["distance"],"source":url}
+                break
+            except Exception as exc: errors.append(server+": "+str(exc))
+        if not success:
+            (root/"route.json").unlink(missing_ok=True)
+            return {"status":"missing","errors":errors[-6:],"failedSegment":i+1}
+        segments.append(success)
+    result={"segments":segments,"distanceMeters":sum(s["distanceMeters"] for s in segments),"attribution":"© OpenStreetMap contributors · ODbL · OSRM","routeType":"road-matched, publication-time snapshot"}
+    (root/"route.json").write_text(json.dumps(result,separators=(",",":"))+"\n")
+    return {"status":"ready","segments":len(segments),"distanceMeters":result["distanceMeters"],"sha256":hashlib.sha256((root/"route.json").read_bytes()).hexdigest()}
+def prepare_buildings(travel,root):
+    spec=travel.get("buildings")
+    if not spec:return {"status":"not-requested"}
+    w,s,e,n=spec["bounds"];query=f'[out:json][timeout:25];way["building"]({s},{w},{n},{e});out tags geom;'
+    errors=[]
+    for endpoint in ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]:
+        try:
+            doc=json.loads(http_bytes(endpoint,18_000_000,40,urllib.parse.urlencode({"data":query}).encode()))
+            if doc.get("remark") and not doc.get("elements"):raise ValueError(doc["remark"])
+            features=[]
+            for item in doc.get("elements",[]):
+                if item.get("type")!="way":continue
+                ring=[[p["lon"],p["lat"]] for p in item.get("geometry",[])]
+                if len(ring)<4 or len(ring)>200 or ring[0]!=ring[-1]:continue
+                if any(not all(math.isfinite(v) for v in p) or not(w-.005<=p[0]<=e+.005 and s-.005<=p[1]<=n+.005) for p in ring):continue
+                tags=item.get("tags",{})
+                if tags.get("building") in ("no","roof","ruins","construction"):continue
+                h=tags.get("height","");level=tags.get("building:levels","")
+                estimated=True
+                if re.fullmatch(r"\d+(?:\.\d+)?\s*(?:m)?",h.strip()):height=float(h.strip().removesuffix("m").strip());estimated=False
+                elif re.fullmatch(r"\d+(?:\.\d+)?",level.strip()):height=float(level)*3.1
+                else:height=8
+                if not 2<=height<=95:continue
+                cx=sum(p[0] for p in ring[:-1])/(len(ring)-1);cy=sum(p[1] for p in ring[:-1])/(len(ring)-1)
+                features.append({"id":item["id"],"ring":ring,"height":height,"estimated":estimated,"center":[cx,cy]})
+            if len(features)<20:raise ValueError("Insufficient real building footprints")
+            features.sort(key=lambda f:km(f["center"],[-9.1335,38.712]))
+            features=features[:spec["maxFeatures"]]
+            result={"source":endpoint,"bounds":spec["bounds"],"attribution":"© OpenStreetMap contributors · ODbL","features":features}
+            (root/"buildings.json").write_text(json.dumps(result,separators=(",",":"))+"\n")
+            return {"status":"ready","features":len(features),"estimatedHeights":sum(f["estimated"] for f in features),"sha256":hashlib.sha256((root/"buildings.json").read_bytes()).hexdigest()}
+        except Exception as exc:errors.append(str(exc))
+    (root/"buildings.json").unlink(missing_ok=True)
+    return {"status":"missing","errors":errors}
+def prepare_production(config,root,production):
+    root.mkdir(parents=True,exist_ok=True);results=[]
     for spec in config["maps"]:
         try:
             with tempfile.TemporaryDirectory() as tmp:
-                folder=pathlib.Path(tmp)
-                meta=prepare_map(spec,config,folder)
+                folder=pathlib.Path(tmp);meta=prepare_map(spec,config,folder)
                 out=root/spec["id"];out.mkdir(parents=True,exist_ok=True)
                 for f in ("height.bin","surface.jpg","meta.json"): os.replace(folder/f,out/f)
             results.append({"id":spec["id"],"status":"ready","imageSource":meta["imageSource"],"heightRange":[meta["heightMin"],meta["heightMax"]],"imageryError":meta["imageError"]})
-            print("GEOGRAPHIC READY",spec["id"],meta["imageSource"],flush=True)
+            print("GEOGRAPHIC READY",production,spec["id"],meta["imageSource"],flush=True)
         except Exception as exc:
             for f in ("height.bin","surface.jpg","meta.json"): (root/spec["id"]/f).unlink(missing_ok=True)
             results.append({"id":spec["id"],"status":"missing","error":str(exc)})
-            print("GEOGRAPHIC MISSING",spec["id"],str(exc),flush=True)
+            print("GEOGRAPHIC MISSING",production,spec["id"],str(exc),flush=True)
     report={"complete":all(x["status"]=="ready" for x in results),"maps":results}
+    if "travel" in config:
+        travel=config["travel"]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+            photos=list(pool.map(lambda stop:prepare_photo(stop,root),travel["stops"]))
+        report["photos"]=photos;report["complete"]=report["complete"] and all(p["status"]=="ready" for p in photos)
+        report["route"]=prepare_route(travel,root,config["maps"][0]["bounds"])
+        report["buildings"]=prepare_buildings(travel,root)
+        print("TRAVEL MEDIA",production,"photos",sum(p["status"]=="ready" for p in photos),"/",len(photos),"route",report["route"],"buildings",report["buildings"],flush=True)
     (root/"asset-status.json").write_text(json.dumps(report,indent=2)+"\n")
-    print("GEOGRAPHIC SUMMARY",json.dumps(report),flush=True)
+    print("GEOGRAPHIC SUMMARY",production,json.dumps(report),flush=True)
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument("--dist",action="store_true");args=parser.parse_args()
+    for source in sorted((ROOT/"productions").glob("*/sources.json")):
+        config=json.loads(source.read_text())
+        if not all(k in config for k in ("world","terrain","imagery","maps")):continue
+        root=ROOT/("dist" if args.dist else "public")/"geographic"/source.parent.name
+        prepare_production(config,root,source.parent.name)
 if __name__=="__main__": main()

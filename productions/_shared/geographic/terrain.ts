@@ -89,5 +89,5 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  stage.mesh(group,geometry(xs,ys,false),regionalMaterial);
  stage.mesh(group,geometry(px,py,true),detailMaterial);
  stage.mesh(group,new THREE.BoxGeometry(width,.12,depth),stage.material(new THREE.MeshStandardMaterial({color:'#162f3d',roughness:1})),0,-.07,0);
- return {group,point,sea,coords,width,depth,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),dispose(){regionalTexture.dispose();localTexture.dispose();}};
+ return {group,point,sea,coords,width,depth,elevationMeters:(lon:number,lat:number)=>{const [u,v]=coords(lon,lat);return elevation(u,v);},verticalScale:vertical,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),dispose(){regionalTexture.dispose();localTexture.dispose();}};
 }

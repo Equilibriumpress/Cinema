@@ -90,3 +90,6 @@ The native player uses unmodified publisher-hosted files with attribution and or
 
 ## Cinema Geographic
 Natural Earth land GeoJSON (public domain), AWS Terrain Tiles (source-specific attribution https://github.com/tilezen/joerd/blob/master/docs/attribution.md), EOxCloudless 2016 derived scene textures (CC BY 4.0; attribution in each film), original procedural audio. Lemo-Opuscar MIT globe method and shared interpolation retain notice. No upstream Hormuz regional imagery or narration reused.
+
+## Travel Cinema pilots
+Individual Wikimedia Commons photo credits in each CREDITS.md and prepared photo manifest. Crops/animation retain source license terms, including ShareAlike. OpenStreetMap-derived road geometry and buildings ODbL, attribution on screen. Terrain and imagery as Cinema Geographic.
