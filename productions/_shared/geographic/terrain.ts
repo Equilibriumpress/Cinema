@@ -39,3 +39,55 @@ export function buildRelief(stage:Stage,asset:Awaited<ReturnType<typeof loadMap>
  stage.mesh(group,new THREE.BoxGeometry(width,.18,depth),stage.material(new THREE.MeshStandardMaterial({color:'#162f3d',roughness:1})),0,-.10,0);
  return {group,point,sea,coords,width,depth,meta,dispose(){texture.dispose();}};
 }
+
+
+// Single Mercator frame with a higher-resolution patch replacing coarse cells.
+export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loadMap>>,detail:Awaited<ReturnType<typeof loadMap>>,width=22){
+ const m=wide.meta,d=detail.meta,[x0,y0,x1,y1]=m.mercator;
+ const depth=width*(y1-y0)/(x1-x0),centerLat=(m.bounds[1]+m.bounds[3])*.5;
+ const meters=(x1-x0)*40075016.686/(256*2**m.zoom)*Math.cos(centerLat*rad);
+ const vertical=width/meters*m.verticalExaggeration;
+ const coords=(lon:number,lat:number)=>{const [x,y]=merc(lon,lat,m.zoom);return [(x-x0)/(x1-x0),(y-y0)/(y1-y0)] as const;};
+ const [u0,v0]=coords(d.bounds[0],d.bounds[3]),[u1,v1]=coords(d.bounds[2],d.bounds[1]);
+ if(!(u0>0&&v0>0&&u1<1&&v1<1&&u1>u0&&v1>v0))throw Error('Local relief must lie inside regional extent');
+ const sample=(a:typeof wide,u:number,v:number)=>{const n=a.meta.grid,x=Math.max(0,Math.min(n-1,u*(n-1))),y=Math.max(0,Math.min(n-1,v*(n-1))),i=Math.min(n-2,Math.floor(x)),j=Math.min(n-2,Math.floor(y)),f=x-i,g=y-j;
+ return (a.buf[j*n+i]*(1-f)+a.buf[j*n+i+1]*f)*(1-g)+(a.buf[(j+1)*n+i]*(1-f)+a.buf[(j+1)*n+i+1]*f)*g;};
+ const ease=(v:number)=>{const t=Math.max(0,Math.min(1,v/.09));return t*t*(3-2*t);};
+ const elevation=(u:number,v:number)=>{const coarse=sample(wide,u,v);if(u<u0||u>u1||v<v0||v>v1)return coarse;
+ const a=(u-u0)/(u1-u0),b=(v-v0)/(v1-v0),q=ease(Math.min(a,b,1-a,1-b));return coarse+(sample(detail,a,b)-coarse)*q;};
+ const point=(lon:number,lat:number,lift=0)=>{const [u,v]=coords(lon,lat);return new THREE.Vector3((u-.5)*width,Math.max(0,elevation(u,v))*vertical+lift,(v-.5)*depth);};
+ const sea=(lon:number,lat:number,lift=0)=>{const [u,v]=coords(lon,lat);return new THREE.Vector3((u-.5)*width,lift,(v-.5)*depth);};
+ const texture=(img:HTMLImageElement)=>{const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;return t;};
+ const regionalTexture=texture(wide.img),localTexture=texture(detail.img);
+ const ordered=(a:number[])=>a.sort((x,y)=>x-y).filter((x,i,arr)=>i===0||x-arr[i-1]>1e-10);
+ const axis=(n:number,a=0,b=1)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+ const xs=ordered([...axis(m.grid),u0,u1]),ys=ordered([...axis(m.grid),v0,v1]);
+ const px=ordered([...axis(d.grid,u0,u1),...xs.filter(u=>u>=u0&&u<=u1)]),py=ordered([...axis(d.grid,v0,v1),...ys.filter(v=>v>=v0&&v<=v1)]);
+ const geometry=(x:number[],y:number[],local:boolean)=>{
+  const pos:number[]=[],uv:number[]=[],idx:number[]=[];
+  for(const v of y)for(const u of x){pos.push((u-.5)*width,Math.max(0,elevation(u,v))*vertical,(v-.5)*depth);uv.push(local?(u-u0)/(u1-u0):u,local?1-(v-v0)/(v1-v0):1-v);}
+  for(let j=0;j<y.length-1;j++)for(let i=0;i<x.length-1;i++){
+   const u=(x[i]+x[i+1])/2,v=(y[j]+y[j+1])/2;if(!local&&u>u0&&u<u1&&v>v0&&v<v1)continue;
+   const a=j*x.length+i,b=a+x.length;idx.push(a,b,a+1,b,b+1,a+1);
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
+ };
+ const group=new THREE.Group();stage.scene.add(group);
+ const regionalMaterial=stage.material(new THREE.MeshStandardMaterial({map:regionalTexture,roughness:.98}));
+ const detailMaterial=stage.material(new THREE.MeshStandardMaterial({map:localTexture,roughness:.98}));
+ detailMaterial.onBeforeCompile=shader=>{
+  shader.uniforms.regionalMap={value:regionalTexture};shader.uniforms.regionalRect={value:new THREE.Vector4(u0,1-v1,u1-u0,v1-v0)};
+  shader.fragmentShader='uniform sampler2D regionalMap; uniform vec4 regionalRect;\n'+shader.fragmentShader.replace('#include <map_fragment>',[
+   'vec4 detailColor=texture2D(map,vMapUv);',
+   'vec4 coarseColor=texture2D(regionalMap,regionalRect.xy+vMapUv*regionalRect.zw);',
+   'vec2 edge=min(vMapUv,1.-vMapUv);',
+   'float weight=smoothstep(0.,.09,min(edge.x,edge.y));',
+   'diffuseColor*=mix(coarseColor,detailColor,weight);'
+  ].join('\n'));
+ };
+ detailMaterial.customProgramCacheKey=()=> 'cinema-nested-relief-v1';
+ stage.mesh(group,geometry(xs,ys,false),regionalMaterial);
+ stage.mesh(group,geometry(px,py,true),detailMaterial);
+ stage.mesh(group,new THREE.BoxGeometry(width,.12,depth),stage.material(new THREE.MeshStandardMaterial({color:'#162f3d',roughness:1})),0,-.07,0);
+ return {group,point,sea,coords,width,depth,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),dispose(){regionalTexture.dispose();localTexture.dispose();}};
+}

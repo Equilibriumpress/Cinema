@@ -16,7 +16,7 @@ export interface Stage {
  mesh:(parent:THREE.Object3D,g:THREE.BufferGeometry,m:THREE.Material,x?:number,y?:number,z?:number)=>THREE.Mesh;
  geometry:(g:THREE.BufferGeometry)=>THREE.BufferGeometry;
  material:<T extends THREE.Material>(m:T)=>T;
- surfaces:SurfaceLibrary; draw:(lens?:Lens)=>void; project:(v:THREE.Vector3)=>[number,number];
+ surfaces:SurfaceLibrary; draw:(lens?:Lens)=>void; snapshot:(target:HTMLCanvasElement)=>void; project:(v:THREE.Vector3)=>[number,number];
 }
 export function line(ctx:CanvasRenderingContext2D,points:readonly (readonly number[])[],color:string,width=2){
  if(points.length<2)return;ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';points.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.stroke();
@@ -50,7 +50,7 @@ export function makeStage(background:string,build:(stage:Stage)=>((t:number)=>vo
   finish=createFilmFinish(r,w,h);surfaces=createSurfaceLibrary();
   tick=build({scene:s,camera:c,hud,surfaces,geometry:g=>{gs.add(g);return g;},material:m=>{ms.add(m);return m;},
    mesh:(parent,g,m,x=0,y=0,z=0)=>{gs.add(g);ms.add(m);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o;},
-   draw:(lens)=>{finish!.draw(s!,c!,clock,lens);},project:p=>{v.copy(p).project(c!);return [(v.x+1)*960,(1-v.y)*540];}});
+   draw:(lens)=>{finish!.draw(s!,c!,clock,lens);},snapshot:target=>{if(target.width!==w||target.height!==h){target.width=w;target.height=h;}const g=target.getContext('2d')!;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.drawImage(r!.domElement,0,0,w,h);g.drawImage(overlay!,0,0,w,h);},project:p=>{v.copy(p).project(c!);return [(v.x+1)*960,(1-v.y)*540];}});
   configureLighting(r,s,key,options.shadows??false);
  },getDiagnostics(){return finish?.diagnostics()||[];},renderFrame(t){if(!overlay||!tick)return;const ctx=overlay.getContext('2d')!;ctx.setTransform(w/W,0,0,h/H,0,0);ctx.clearRect(0,0,W,H);clock=t;tick(t);},
  resize(width,height){w=width;h=height;r?.setSize(w,h,false);finish?.resize(w,h);if(c){c.aspect=w/h;c.updateProjectionMatrix();}if(overlay){overlay.width=w;overlay.height=h;}},
