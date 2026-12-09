@@ -179,3 +179,6 @@ Read skills/cinema-geographic/SKILL.md and series/cinema-geographic/director.md 
 
 ## Travel Cinema
 Read skills/cinema-travel/SKILL.md. Shared geographic/travel.ts drives portrait city and road films with prepared licensed photographs and optional road/building geometry. No fabricated route or building fallback. Existing publication only.
+
+## Geographic Fidelity R2
+Read docs/GEOGRAPHIC-FIDELITY.md and the geographic-asset-director, terrain-cinematography, city-cinema-director and road-cinema-director skills. Keep baseline and revised productions distinct. Do not equate enlarged texture dimensions with sensor detail. Check publication reports and actual native matched captures before declaring quality improvement. No extra Actions.

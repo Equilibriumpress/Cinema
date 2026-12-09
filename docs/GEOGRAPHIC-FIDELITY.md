@@ -1,0 +1,8 @@
+# Travel Cinema 2.0 — Geographic Fidelity
+
+R1 baseline source: 17878f94d82115077ee7a12f11e0d510858697e4. R2 separate productions CIN-19 Lisbon and CIN-20 Dolomites. Original camera, duration, audio and photo logic retained. R1/R2 share the same prepared photos and route bytes within each publication; previous published road hash is recorded and compared, not assumed unchanged.
+
+## Benchmark
+Pinned Lemo-Opuscar 439b98af08b04400f8fd8a8dd19cd773c0c96532 styles/map-explainer/demo: local albedo 4952×4700, wide 8920×5089; local grid 1238×1175, wide 2230×1272; anisotropy 16, SSAA 2, separate baked shadow/water maps. Browser adaptation is smaller. R2 is a bounded implementation inspired by those techniques, not a byte-identical port. Regional grid 257, local 513. Destination imagery overlays blend into local surface, not additional independent geometry or adaptive triangulation. Real imagery limited by fetched native extent and nominal 10m Sentinel-2 data. Shadow and water candidate masks are saved independently, applied in the prepared texture; no claimed survey. GPU profiles 1/1.5/2 supersampling, 4/8/16 requested anisotropy with GPU cap, texture pixel budget. R2 shader omits grain and reduces bloom on maps. No live tiles during playback.
+
+Publication report lists actual native and output pixels, zoom, estimated meters per pixel, hashes, patch status, route hash and building status. Lower source zoom is reported rather than enlarged. Building fallback is a smaller real OSM query. R1 is not upgraded. No new workflow. Quality Lab under Original Showcase offers actual matched native frames, contrast-sensitive edge proxy, profile selection, full MP4 with audio and three-position decode. User-triggered only. No visual verification yet.

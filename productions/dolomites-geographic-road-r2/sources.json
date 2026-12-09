@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "world": {
+    "path": "geographic/world-land.geojson",
+    "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson",
+    "blobSha": "04811d72fff2701ec67587e30ad8942675b511e3",
+    "license": "Public domain"
+  },
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "verticalExaggeration": 1.55
+  },
+  "imagery": {
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "license": "CC BY 4.0 (2016 layer)",
+    "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)",
+    "use": "Cropped, color-graded, relief-shaded single-purpose film surfaces only; no source tile archive or tile service."
+  },
+  "maps": [
+    {
+      "id": "regional",
+      "bounds": [
+        10.75,
+        45.95,
+        12.95,
+        47.05
+      ],
+      "zoom": 10,
+      "grid": 257,
+      "textureWidth": 3072,
+      "imageryZoom": 11
+    },
+    {
+      "id": "local",
+      "bounds": [
+        11.52,
+        46.32,
+        12.45,
+        46.86
+      ],
+      "zoom": 12,
+      "grid": 513,
+      "textureWidth": 4096,
+      "imageryZoom": 12
+    }
+  ],
+  "travel": {
+    "mode": "road",
+    "country": "ITALY",
+    "title": "The Dolomites",
+    "subtitle": "An Alpine Road Journey",
+    "accent": "#edcf9f",
+    "stops": [
+      {
+        "id": "ortisei",
+        "name": "Ortisei",
+        "lon": 11.671228,
+        "lat": 46.574966,
+        "caption": "Start beneath the peaks of Val Gardena.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Italy_Ortisei_panorama.JPG",
+          "source": "https://commons.wikimedia.org/wiki/File:Italy_Ortisei_panorama.JPG",
+          "author": "Pufacz",
+          "license": "Public domain",
+          "focus": [
+            0.48,
+            0.5
+          ]
+        },
+        "alternatives": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Parish_church_Urtijei.JPG",
+            "source": "https://commons.wikimedia.org/wiki/File:Parish_church_Urtijei.JPG",
+            "author": "Moroder",
+            "license": "CC BY 2.5",
+            "focus": [
+              0.5,
+              0.45
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gardena",
+        "name": "Passo Gardena",
+        "lon": 11.80944,
+        "lat": 46.55,
+        "caption": "Climb toward the rocky walls of the pass.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Passo_Gardena_-_Dolomites%2C_Italy_2025.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Passo_Gardena_-_Dolomites%2C_Italy_2025.jpg",
+          "author": "Dmitry Djouce",
+          "license": "CC BY 4.0",
+          "focus": [
+            0.5,
+            0.54
+          ]
+        },
+        "alternatives": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/20130702_03_Passo_Gardena_(9230184794).jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:20130702_03_Passo_Gardena_(9230184794).jpg",
+            "author": "Sjaak Kempe",
+            "license": "CC BY 2.0",
+            "focus": [
+              0.5,
+              0.5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "giau",
+        "name": "Passo Giau",
+        "lon": 12.05389,
+        "lat": 46.4825,
+        "caption": "Follow the mountain roads beneath Ra Gusela.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Ra_Gusela_3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Ra_Gusela_3.jpg",
+          "author": "kallerna",
+          "license": "CC BY-SA 4.0",
+          "focus": [
+            0.5,
+            0.42
+          ]
+        },
+        "alternatives": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Passo_Giau_SP638.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Passo_Giau_SP638.jpg",
+            "author": "kallerna",
+            "license": "CC BY-SA 4.0",
+            "focus": [
+              0.5,
+              0.5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "braies",
+        "name": "Lago di Braies",
+        "lon": 12.084711,
+        "lat": 46.700047,
+        "caption": "Finish on the shores of the alpine lake.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Lake_Lago_di_Braies.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Lake_Lago_di_Braies.jpg",
+          "author": "Maxagace",
+          "license": "CC BY-SA 4.0",
+          "focus": [
+            0.5,
+            0.48
+          ]
+        },
+        "alternatives": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Lake_of_Braies_in_2024.25.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Lake_of_Braies_in_2024.25.jpg",
+            "author": "CAPTAIN RAJU",
+            "license": "CC0 1.0",
+            "focus": [
+              0.5,
+              0.5
+            ]
+          }
+        ]
+      }
+    ],
+    "routeMode": "driving",
+    "vias": [
+      [],
+      [
+        {
+          "lon": 11.870876,
+          "lat": 46.550279
+        },
+        {
+          "lon": 12.008836,
+          "lat": 46.519292
+        }
+      ],
+      [
+        {
+          "lon": 12.13769,
+          "lat": 46.53842
+        }
+      ]
+    ],
+    "buildings": null,
+    "routeSource": "https://router.project-osrm.org/route/v1/driving/",
+    "editorialSource": "https://github.com/Equilibriumpress/OpenMotion/blob/main/public/travel-packs/dolomites.json"
+  },
+  "fidelity": {
+    "version": 2,
+    "baselineId": "dolomites-geographic-road",
+    "sourceLimitMeters": 10,
+    "expectedRouteSha256": "8b723e54ca485cd1afb485b83f9884f1a600a6060ea6909cf87880accb3d9e7e",
+    "patches": [
+      {
+        "id": "detail-ortisei",
+        "stopId": "ortisei",
+        "bounds": [
+          11.616228,
+          46.53096600000001,
+          11.726227999999999,
+          46.618966
+        ],
+        "zoom": 12,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      },
+      {
+        "id": "detail-gardena",
+        "stopId": "gardena",
+        "bounds": [
+          11.75444,
+          46.506,
+          11.86444,
+          46.593999999999994
+        ],
+        "zoom": 12,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      },
+      {
+        "id": "detail-giau",
+        "stopId": "giau",
+        "bounds": [
+          11.998890000000001,
+          46.438500000000005,
+          12.10889,
+          46.5265
+        ],
+        "zoom": 12,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      },
+      {
+        "id": "detail-braies",
+        "stopId": "braies",
+        "bounds": [
+          12.029711,
+          46.656047,
+          12.139711,
+          46.744046999999995
+        ],
+        "zoom": 12,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      }
+    ]
+  }
+}

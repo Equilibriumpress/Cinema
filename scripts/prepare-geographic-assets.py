@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prepare bounded, film-specific geographic surfaces. No live tile service."""
-import argparse, concurrent.futures, hashlib, io, json, math, os, pathlib, tempfile, time, urllib.request, urllib.parse, re
+import argparse, concurrent.futures, hashlib, io, json, math, os, pathlib, tempfile, time, urllib.request, urllib.parse, re, shutil
 from PIL import Image, ImageEnhance
 import numpy as np
 
@@ -22,11 +22,11 @@ def get(url):
             error=exc
             if attempt==0: time.sleep(.2)
     raise RuntimeError(f"{url}: {error}")
-def mosaic(template,z,box):
+def mosaic(template,z,box,max_tiles=64):
     x0,y0,x1,y1=box
     a,b,c,d=math.floor(x0/256),math.floor(y0/256),math.ceil(x1/256)-1,math.ceil(y1/256)-1
     jobs=[(x,y) for y in range(b,d+1) for x in range(a,c+1)]
-    if not jobs or len(jobs)>64: raise ValueError("Invalid bounded tile count")
+    if not jobs or len(jobs)>max_tiles: raise ValueError("Invalid bounded tile count")
     result=Image.new("RGB",((c-a+1)*256,(d-b+1)*256))
     def tile(pos):
         x,y=pos
@@ -146,14 +146,16 @@ def prepare_route(travel,root,bounds):
     result={"segments":segments,"distanceMeters":sum(s["distanceMeters"] for s in segments),"attribution":"© OpenStreetMap contributors · ODbL · OSRM","routeType":"road-matched, publication-time snapshot"}
     (root/"route.json").write_text(json.dumps(result,separators=(",",":"))+"\n")
     return {"status":"ready","segments":len(segments),"distanceMeters":result["distanceMeters"],"sha256":hashlib.sha256((root/"route.json").read_bytes()).hexdigest()}
-def prepare_buildings(travel,root):
+def prepare_buildings(travel,root,small=False):
     spec=travel.get("buildings")
     if not spec:return {"status":"not-requested"}
-    w,s,e,n=spec["bounds"];query=f'[out:json][timeout:25];way["building"]({s},{w},{n},{e});out tags geom;'
+    w,s,e,n=spec["bounds"]
+    if small:w,s,e,n=-9.139,38.705,-9.125,38.716
+    query=f'[out:json][timeout:25];way["building"]({s},{w},{n},{e});out tags geom;'
     errors=[]
     for endpoint in ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]:
         try:
-            doc=json.loads(http_bytes(endpoint,18_000_000,40,urllib.parse.urlencode({"data":query}).encode()))
+            doc=json.loads(http_bytes(endpoint+"?"+urllib.parse.urlencode({"data":query}),18_000_000,35) if small else http_bytes(endpoint,18_000_000,40,urllib.parse.urlencode({"data":query}).encode()))
             if doc.get("remark") and not doc.get("elements"):raise ValueError(doc["remark"])
             features=[]
             for item in doc.get("elements",[]):
@@ -205,11 +207,117 @@ def prepare_production(config,root,production):
         print("TRAVEL MEDIA",production,"photos",sum(p["status"]=="ready" for p in photos),"/",len(photos),"route",report["route"],"buildings",report["buildings"],flush=True)
     (root/"asset-status.json").write_text(json.dumps(report,indent=2)+"\n")
     print("GEOGRAPHIC SUMMARY",production,json.dumps(report),flush=True)
+
+def fidelity_surface(spec,config,folder):
+    """Native source-resolution surface, bounded tile budget, stable directional terrain shadows."""
+    west,south,east,north=spec["bounds"];z=spec["zoom"];n=spec["grid"]
+    x0,y0=merc(west,north,z);x1,y1=merc(east,south,z);box=(x0,y0,x1,y1)
+    dem,crop,count=mosaic(config["terrain"]["url"],z,box,160)
+    rgb=np.asarray(dem,dtype=np.float32);height=rgb[:,:,0]*256+rgb[:,:,1]+rgb[:,:,2]/256-32768
+    del rgb,dem
+    f=Image.fromarray(height.astype("float32"))
+    grid=np.asarray(f.transform((n,n),Image.Transform.EXTENT,crop,Image.Resampling.BILINEAR),dtype="<f4")
+    if not np.all(np.isfinite(grid)) or grid.min()<-12000 or grid.max()>10000:raise ValueError("Invalid elevation grid")
+    err=None;native=None;actual_zoom=None
+    for iz in range(spec["imageryZoom"],max(8,spec["imageryZoom"]-3),-1):
+        try:
+            a,b=merc(west,north,iz);c,d=merc(east,south,iz)
+            im,icrop,icount=mosaic(config["imagery"]["url"],iz,(a,b,c,d),160)
+            native=(c-a,d-b);actual_zoom=iz
+            break
+        except Exception as exc:err=str(exc)
+    if actual_zoom is None:raise RuntimeError("No licensed source imagery: "+str(err))
+    lat=(south+north)*.5
+    width_m=(east-west)*111319.49079327358*math.cos(math.radians(lat))
+    # Never enlarge imagery above native sampled source pixels or Sentinel-2's nominal 10 m.
+    width=max(2,min(spec["textureWidth"],math.floor(native[0]),math.floor(width_m/10)))
+    size=image_size(width,box)
+    if size[1]>4096:
+        width=math.floor(width*4096/size[1]);size=image_size(width,box)
+    im=im.transform(size,Image.Transform.EXTENT,icrop,Image.Resampling.BICUBIC)
+    albedo=np.asarray(ImageEnhance.Color(im).enhance(.88),dtype=np.float32)/255
+    del im
+    relief=np.asarray(f.transform(size,Image.Transform.EXTENT,crop,Image.Resampling.BILINEAR),dtype=np.float32)
+    # A bounded, deterministic horizon shadow from the northwest. Compute on the
+    # terrain grid, resample to image pixels. No animated runtime shadow maps.
+    land=np.maximum(grid,0)*config["terrain"]["verticalExaggeration"]
+    cell=width_m/max(1,n-1);dz=cell*(y1-y0)/(x1-x0)
+    gy,gx=np.gradient(land,dz,cell)
+    sun=np.array([-.61,.66,-.44],dtype=np.float32);sun/=np.linalg.norm(sun)
+    incidence=np.clip((-gx*sun[0]+sun[1]-gy*sun[2])/np.sqrt(1+gx*gx+gy*gy),0,1)
+    occlusion=np.zeros_like(land)
+    for k in (1,2,3,5,8,12,18,26,38,54):
+        sx=k;sy=max(1,round(k*.72*cell/max(dz,1e-6)))
+        if sx>=n or sy>=n:continue
+        rise=land[:-sy,:-sx]-land[sy:,sx:]
+        threshold=math.hypot(sx*cell,sy*dz)*sun[1]/math.hypot(sun[0],sun[2])
+        occlusion[sy:,sx:]=np.maximum(occlusion[sy:,sx:],np.clip((rise-threshold)/max(cell*2,1),0,1))
+    shade=(.76+.32*incidence)*(1-.29*occlusion)
+    shade=np.asarray(Image.fromarray(shade.astype("float32")).resize(size,Image.Resampling.BILINEAR))
+    # Conservative spectral water candidate; city additionally uses negative elevation.
+    r,g,b=albedo[:,:,0],albedo[:,:,1],albedo[:,:,2]
+    lum=.2126*r+.7152*g+.0722*b
+    water=(b>r+.025)&(g>r+.008)&(lum<.36)&(relief<max(2,relief.max())+1)
+    if config["travel"]["mode"]=="city":water&=(relief<4)
+    else:water&=(b>g*.88)&(lum<.26)
+    # Mask is inferred, not a survey: only use subtle tonal change, do not flatten terrain.
+    mask=Image.fromarray(water.astype("uint8")*255)
+    shadow=Image.fromarray(np.clip(shade*220,0,255).astype("uint8"))
+    tint=np.array([.055,.16,.22],dtype=np.float32)
+    color=np.clip(albedo*.96+.018,0,1)
+    color*=shade[...,None]
+    color[water]=color[water]*.73+tint*.27
+    folder.mkdir(parents=True,exist_ok=True)
+    (folder/"height.bin").write_bytes(grid.tobytes(order="C"))
+    Image.fromarray(np.clip(color*255,0,255).astype("uint8")).save(folder/"surface.jpg",quality=95,subsampling=0,optimize=True)
+    mask.save(folder/"water.png",optimize=True);shadow.save(folder/"shadow.png",optimize=True)
+    names=("height.bin","surface.jpg","water.png","shadow.png")
+    meta={"id":spec["id"],"stopId":spec.get("stopId"),"bounds":spec["bounds"],"zoom":z,"mercator":list(box),"grid":n,"textureSize":list(size),"verticalExaggeration":config["terrain"]["verticalExaggeration"],"heightMin":float(grid.min()),"heightMax":float(grid.max()),"imageSource":"sentinel-2-cloudless-2016-fidelity","imageryZoom":actual_zoom,"requestedImageryZoom":spec["imageryZoom"],"nativeSourcePixels":[round(v,1) for v in native],"effectiveMetersPerPixel":round(width_m/width,2),"terrainTiles":count,"imageryTiles":icount,"waterMask":"inferred spectral candidate","lighting":"bounded baked northwest horizon shadows","sha256":{name:hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in names}}
+    (folder/"meta.json").write_text(json.dumps(meta,indent=2)+"\n")
+    return meta
+
+def prepare_fidelity(config,root,production,baseline):
+    root.mkdir(parents=True,exist_ok=True)
+    report={"fidelityVersion":2,"baseline":config["fidelity"]["baselineId"],"maps":[],"patches":[]}
+    for spec in config["maps"]+config["fidelity"]["patches"]:
+        entry={"id":spec["id"],"stopId":spec.get("stopId")}
+        target=report["patches"] if spec.get("stopId") else report["maps"]
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                folder=pathlib.Path(tmp);meta=fidelity_surface(spec,config,folder)
+                out=root/spec["id"];out.mkdir(parents=True,exist_ok=True)
+                for name in ("height.bin","surface.jpg","water.png","shadow.png","meta.json"):os.replace(folder/name,out/name)
+            entry.update(meta);entry["status"]="ready"
+        except Exception as exc:
+            shutil.rmtree(root/spec["id"],ignore_errors=True)
+            entry.update(status="missing",error=str(exc))
+        target.append(entry)
+        print("FIDELITY MAP",production,entry["id"],entry["status"],entry.get("textureSize"),entry.get("effectiveMetersPerPixel"),entry.get("error",""),flush=True)
+    # R1 and R2 use exactly the same prepared photos and route within this deployment.
+    prior=json.loads((baseline/"asset-status.json").read_text())
+    for name in ("photos","route.json","buildings.json"):
+        src=baseline/name;dst=root/name
+        if dst.is_dir():shutil.rmtree(dst)
+        elif dst.exists():dst.unlink()
+        if src.is_dir():shutil.copytree(src,dst)
+        elif src.is_file():shutil.copy2(src,dst)
+    for name in ("photos","route","buildings"):report[name]=prior.get(name,{"status":"not-requested"})
+    expected=config["fidelity"].get("expectedRouteSha256")
+    report["routeMatchesPreviousPublished"]=report["route"].get("sha256")==expected if expected else None
+    # Retry a smaller OSM footprint request using GET if baseline endpoint failed.
+    if config["travel"]["mode"]=="city" and report["buildings"].get("status")!="ready":
+        report["buildings"]=prepare_buildings(config["travel"],root,small=True)
+    report["complete"]=all(m["status"]=="ready" for m in report["maps"]) and all(p["status"]=="ready" for p in report["photos"])
+    (root/"asset-status.json").write_text(json.dumps(report,indent=2)+"\n")
+    print("FIDELITY SUMMARY",production,json.dumps({"maps":[(m["id"],m["status"],m.get("textureSize")) for m in report["maps"]],"patches":[(m["id"],m["status"]) for m in report["patches"]],"routeMatchesPreviousPublished":report["routeMatchesPreviousPublished"],"buildings":report["buildings"],"complete":report["complete"]}),flush=True)
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--dist",action="store_true");args=parser.parse_args()
     for source in sorted((ROOT/"productions").glob("*/sources.json")):
         config=json.loads(source.read_text())
         if not all(k in config for k in ("world","terrain","imagery","maps")):continue
         root=ROOT/("dist" if args.dist else "public")/"geographic"/source.parent.name
-        prepare_production(config,root,source.parent.name)
+        if "fidelity" in config:
+            prepare_fidelity(config,root,source.parent.name,root.parent/config["fidelity"]["baselineId"])
+        else:prepare_production(config,root,source.parent.name)
 if __name__=="__main__": main()

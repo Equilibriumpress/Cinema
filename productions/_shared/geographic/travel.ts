@@ -5,6 +5,7 @@ import {makeStage,smooth,windowAt,type Stage} from '../cinema-masters/stage';
 import {buildNestedRelief,loadMap} from './terrain';
 import {buildGlobe,loadWorld} from './globe';
 import {geographicTrack,mapCamera,globeCamera} from './camera';
+import {getGeographicQuality,geographicProfiles} from './fidelity-profile';
 import {loadPhoto,makePhotoTransition,type PhotoPlate} from './travel-photo';
 import {buildTravelRoute,buildCityBuildings,type PreparedRoute,type Building} from './travel-route';
 const W=1080,H=1920;
@@ -36,11 +37,14 @@ function panel(c:CanvasRenderingContext2D,config:TravelConfig,t:number,title:str
  c.fillStyle='#394e59';c.fillRect(74,1870,932,3);c.fillStyle=config.accent;c.fillRect(74,1870,932*t/60,3);
  c.restore();
 }
-export function createTravelRenderer(id:string,config:TravelConfig):ProductionRenderer{
+export function createTravelRenderer(id:string,config:TravelConfig,options:{fidelity?:boolean}={}):ProductionRenderer{
  let r:ProductionRenderer|null=null,disposed=false;const release:Array<()=>void>=[],notes:string[]=[];
  return {adapterId:'threejs',async initialize(ctx:RenderContext){
   disposed=false;const root='geographic/'+id+'/';
   const [world,wideData,nearData,report]=await Promise.all([loadWorld(),loadMap(root,'regional'),loadMap(root,'local'),getJSON(root+'asset-status.json')]);
+  const quality=options.fidelity?geographicProfiles[getGeographicQuality(Boolean(ctx.isExporting))]:undefined;
+  const patchAssets:Awaited<ReturnType<typeof loadMap>>[]=[];
+  if(quality?.patches){for(const p of report.patches||[]){if(p.status!=='ready'){notes.push('Detail zone missing: '+p.id);continue;}try{patchAssets.push(await loadMap(root,p.id));}catch(e){notes.push('Detail zone unavailable: '+String(e));}}}
   const photos=await Promise.all(config.stops.map(async stop=>{const x=report.photos?.find((p:{id:string})=>p.id===stop.id);return x?loadPhoto(root,x):null;}));
   photos.forEach((p,i)=>{if(!p)notes.push('Missing authentic photo: '+config.stops[i].name);});
   let routeData:PreparedRoute|null=null,buildingData:Building[]=[];
@@ -51,7 +55,8 @@ export function createTravelRenderer(id:string,config:TravelConfig):ProductionRe
   if(disposed)throw Error('Travel renderer disposed');
   for(const a of [wideData,nearData])if(a.meta.imageSource==='terrain-only')notes.push(a.meta.id+': real terrain-only surface; satellite imagery unavailable.');
   r=makeStage('#081521',s=>{
-   const map=buildNestedRelief(s,wideData,nearData);
+   const map=buildNestedRelief(s,wideData,nearData,22,quality,patchAssets);
+   if(quality)notes.push('Geographic fidelity: '+JSON.stringify(map.fidelityDiagnostics));
    const stops=config.stops,first=stops[0],last=stops[stops.length-1],anchor:[number,number]=[(first.lon+last.lon)/2,(first.lat+last.lat)/2];
    const globe=buildGlobe(s,world,6,{texture:map.regionalTexture,mercator:map.meta.mercator,zoom:map.meta.zoom},anchor);
    release.push(globe.dispose,map.dispose);
@@ -99,7 +104,7 @@ export function createTravelRenderer(id:string,config:TravelConfig):ProductionRe
      let focus:THREE.Vector3;
      if(isGlobe){focus=globeCamera(s.camera,pose,globe.radius,map.unitsPerDegree);globe.markerMesh.visible=pose.distance>120;globe.markerMesh.scale.setScalar(Math.min(1,pose.distance/1400));}
      else{focus=map.point(pose.lon,pose.lat);mapCamera(s.camera,pose,focus);}
-     s.draw({focus,aperture:0,bloom:.035,grain:.003,vignette:.07,warmth:.08});
+     s.draw({focus,aperture:0,bloom:options.fidelity?.012:.035,grain:options.fidelity?0:.003,vignette:.07,warmth:.08});
      if(!isGlobe)screenLabels(t,pose.distance,current);
     }
     const blend=smooth(t,5.1,6.8);
@@ -119,6 +124,6 @@ export function createTravelRenderer(id:string,config:TravelConfig):ProductionRe
     if(photo&&photoWeight>.01){const p=photo.credit;credit=p.author+' · '+p.license+(photoWeight<.999?' · '+credit:'');}
     panel(s.hud,config,t,title,copy,credit,photoWeight,step,route);
    };
-  },{logicalWidth:W,logicalHeight:H});await r.initialize(ctx);
+  },{logicalWidth:W,logicalHeight:H,supersampling:quality?.supersampling||1});await r.initialize(ctx);
  },renderFrame(t,c){if(!r)throw Error('Travel renderer not initialized');return r.renderFrame(t,c);},resize(w,h){r?.resize(w,h);},captureCanvas(c){if(!r?.captureCanvas)throw Error('Travel capture unavailable');return r.captureCanvas(c);},getDiagnostics(){return [...notes,...(r?.getDiagnostics?.()||[])];},dispose(){disposed=true;r?.dispose();r=null;release.splice(0).forEach(f=>f());notes.length=0;}};
 }

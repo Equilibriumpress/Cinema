@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "world": {
+    "path": "geographic/world-land.geojson",
+    "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson",
+    "blobSha": "04811d72fff2701ec67587e30ad8942675b511e3",
+    "license": "Public domain"
+  },
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "verticalExaggeration": 2.2
+  },
+  "imagery": {
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "license": "CC BY 4.0 (2016 layer)",
+    "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)",
+    "use": "Cropped, color-graded, relief-shaded single-purpose film surfaces only; no source tile archive or tile service."
+  },
+  "maps": [
+    {
+      "id": "regional",
+      "bounds": [
+        -10,
+        38.05,
+        -8.55,
+        39.12
+      ],
+      "zoom": 10,
+      "grid": 257,
+      "textureWidth": 3072,
+      "imageryZoom": 11
+    },
+    {
+      "id": "local",
+      "bounds": [
+        -9.245,
+        38.665,
+        -9.085,
+        38.775
+      ],
+      "zoom": 13,
+      "grid": 513,
+      "textureWidth": 4096,
+      "imageryZoom": 14
+    }
+  ],
+  "travel": {
+    "mode": "city",
+    "country": "PORTUGAL",
+    "title": "Lisbon",
+    "subtitle": "From the Tagus to the Old Town",
+    "accent": "#f0bc78",
+    "stops": [
+      {
+        "id": "alfama",
+        "name": "Alfama",
+        "lon": -9.1305,
+        "lat": 38.7117,
+        "caption": "Rooftops, tiled facades and steep lanes.",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Lissabon_-_Santa_Luzia_-_Igreja_de_Santo_Estevao.jpg/1920px-Lissabon_-_Santa_Luzia_-_Igreja_de_Santo_Estevao.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Lissabon_-_Santa_Luzia_-_Igreja_de_Santo_Estevao.jpg",
+          "author": "Ingo Mehling",
+          "license": "CC BY-SA 4.0",
+          "focus": [
+            0.52,
+            0.48
+          ]
+        },
+        "alternatives": []
+      },
+      {
+        "id": "tram",
+        "name": "Tram 28",
+        "lon": -9.1295,
+        "lat": 38.7129,
+        "caption": "A yellow tram threads the old quarter.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon%2C_20250606_1958_0419.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon%2C_20250606_1958_0419.jpg",
+          "author": "Jakub Hałun",
+          "license": "CC BY 4.0",
+          "focus": [
+            0.51,
+            0.49
+          ]
+        },
+        "alternatives": []
+      },
+      {
+        "id": "baixa",
+        "name": "Baixa",
+        "lon": -9.13655,
+        "lat": 38.70775,
+        "caption": "Arcades open onto Praça do Comércio.",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Lissabon_-_Praca_do_Comercio_-_Arcades.jpg/1920px-Lissabon_-_Praca_do_Comercio_-_Arcades.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Lissabon_-_Praca_do_Comercio_-_Arcades.jpg",
+          "author": "Ingo Mehling",
+          "license": "CC BY-SA 4.0",
+          "focus": [
+            0.5,
+            0.49
+          ]
+        },
+        "alternatives": []
+      },
+      {
+        "id": "belem",
+        "name": "Belém Tower",
+        "lon": -9.216,
+        "lat": 38.6916,
+        "caption": "A landmark on the banks of the Tagus.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Belem_Tower.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Belem_Tower.jpg",
+          "author": "César Torres",
+          "license": "CC BY-SA 3.0",
+          "focus": [
+            0.52,
+            0.48
+          ]
+        },
+        "alternatives": []
+      }
+    ],
+    "routeMode": "none",
+    "vias": [],
+    "buildings": {
+      "bounds": [
+        -9.143,
+        38.704,
+        -9.124,
+        38.721
+      ],
+      "maxFeatures": 1200
+    },
+    "routeSource": null,
+    "editorialSource": "https://github.com/Equilibriumpress/OpenMotion/tree/main/projects/premium-city-breaks-001-lisbon"
+  },
+  "fidelity": {
+    "version": 2,
+    "baselineId": "lisbon-geographic-city",
+    "sourceLimitMeters": 10,
+    "patches": [
+      {
+        "id": "detail-alfama",
+        "stopId": "alfama",
+        "bounds": [
+          -9.1485,
+          38.6973,
+          -9.112499999999999,
+          38.7261
+        ],
+        "zoom": 13,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      },
+      {
+        "id": "detail-tram",
+        "stopId": "tram",
+        "bounds": [
+          -9.1475,
+          38.698499999999996,
+          -9.1115,
+          38.7273
+        ],
+        "zoom": 13,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      },
+      {
+        "id": "detail-baixa",
+        "stopId": "baixa",
+        "bounds": [
+          -9.15455,
+          38.693349999999995,
+          -9.118549999999999,
+          38.72215
+        ],
+        "zoom": 13,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      },
+      {
+        "id": "detail-belem",
+        "stopId": "belem",
+        "bounds": [
+          -9.234,
+          38.6772,
+          -9.197999999999999,
+          38.706
+        ],
+        "zoom": 13,
+        "imageryZoom": 14,
+        "grid": 129,
+        "textureWidth": 1536
+      }
+    ]
+  }
+}

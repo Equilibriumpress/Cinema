@@ -126,3 +126,6 @@ The Bosporus (CIN-16) launches Cinema Geographic: globe, two geographic relief s
 
 ## Travel Cinema
 Two vertical pilots (Lisbon CIN-17, Dolomites CIN-18) use shared geographic camera, nested relief, local photos, native photo transitions and optional prepared OSM road/building geometry. See source manifests and published asset-status reports. In-review until actual MP4 and visual checks.
+
+## Travel Cinema Geographic Fidelity R2
+Separate R2 editions preserve the R1 films. Higher native source sampling, 257/513 DEM grids, four destination texture patches, baked terrain lighting and inferred water masks, bounded GPU profiles and Geographic Quality Lab. See docs/GEOGRAPHIC-FIDELITY.md.

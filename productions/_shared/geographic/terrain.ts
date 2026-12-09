@@ -42,7 +42,7 @@ export function buildRelief(stage:Stage,asset:Awaited<ReturnType<typeof loadMap>
 
 
 // Single Mercator frame with a higher-resolution patch replacing coarse cells.
-export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loadMap>>,detail:Awaited<ReturnType<typeof loadMap>>,width=22){
+export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loadMap>>,detail:Awaited<ReturnType<typeof loadMap>>,width=22,quality?:{anisotropy:number;texturePixels:number;patches:boolean},patchAssets:Awaited<ReturnType<typeof loadMap>>[]=[]){
  const m=wide.meta,d=detail.meta,[x0,y0,x1,y1]=m.mercator;
  const depth=width*(y1-y0)/(x1-x0),centerLat=(m.bounds[1]+m.bounds[3])*.5;
  const meters=(x1-x0)*40075016.686/(256*2**m.zoom)*Math.cos(centerLat*rad);
@@ -57,8 +57,23 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  const a=(u-u0)/(u1-u0),b=(v-v0)/(v1-v0),q=ease(Math.min(a,b,1-a,1-b));return coarse+(sample(detail,a,b)-coarse)*q;};
  const point=(lon:number,lat:number,lift=0)=>{const [u,v]=coords(lon,lat);return new THREE.Vector3((u-.5)*width,Math.max(0,elevation(u,v))*vertical+lift,(v-.5)*depth);};
  const sea=(lon:number,lat:number,lift=0)=>{const [u,v]=coords(lon,lat);return new THREE.Vector3((u-.5)*width,lift,(v-.5)*depth);};
- const texture=(img:HTMLImageElement)=>{const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;return t;};
+ const gpu=stage.renderer.capabilities;
+ const cap=gpu.maxTextureSize,maxAniso=gpu.getMaxAnisotropy();
+ const budget=quality?.texturePixels??Infinity;
+ const allPixels=wide.img.naturalWidth*wide.img.naturalHeight+detail.img.naturalWidth*detail.img.naturalHeight+(quality?.patches?patchAssets.reduce((n,a)=>n+a.img.naturalWidth*a.img.naturalHeight,0):0);
+ const ratio=Math.min(1,Math.sqrt(budget/allPixels));
+ const texture=(img:HTMLImageElement)=>{
+  const scale=Math.min(1,ratio,cap/img.naturalWidth,cap/img.naturalHeight);
+  let source:HTMLImageElement|HTMLCanvasElement=img;
+  if(scale<.999){const c=document.createElement('canvas');c.width=Math.max(2,Math.floor(img.naturalWidth*scale));c.height=Math.max(2,Math.floor(img.naturalHeight*scale));c.getContext('2d')!.drawImage(img,0,0,c.width,c.height);source=c;}
+  const t=new THREE.Texture(source);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(maxAniso,quality?.anisotropy??4);t.needsUpdate=true;return t;
+ };
  const regionalTexture=texture(wide.img),localTexture=texture(detail.img);
+ const patches=(quality?.patches?patchAssets:[]).slice(0,4).map(a=>{
+  const [a0,b0]=coords(a.meta.bounds[0],a.meta.bounds[3]),[a1,b1]=coords(a.meta.bounds[2],a.meta.bounds[1]);
+  return {texture:texture(a.img),rect:new THREE.Vector4((a0-u0)/(u1-u0),1-(b1-v0)/(v1-v0),(a1-a0)/(u1-u0),(b1-b0)/(v1-v0))};
+ });
+ const patchUniforms=patches.map(p=>({image:{value:p.texture},rect:{value:p.rect}}));
  const ordered=(a:number[])=>a.sort((x,y)=>x-y).filter((x,i,arr)=>i===0||x-arr[i-1]>1e-10);
  const axis=(n:number,a=0,b=1)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
  const xs=ordered([...axis(m.grid),u0,u1]),ys=ordered([...axis(m.grid),v0,v1]);
@@ -77,17 +92,25 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  const detailMaterial=stage.material(new THREE.MeshStandardMaterial({map:localTexture,roughness:.98}));
  detailMaterial.onBeforeCompile=shader=>{
   shader.uniforms.regionalMap={value:regionalTexture};shader.uniforms.regionalRect={value:new THREE.Vector4(u0,1-v1,u1-u0,v1-v0)};
-  shader.fragmentShader='uniform sampler2D regionalMap; uniform vec4 regionalRect;\n'+shader.fragmentShader.replace('#include <map_fragment>',[
-   'vec4 detailColor=texture2D(map,vMapUv);',
+  for(const [i,p] of patchUniforms.entries()){shader.uniforms['patchMap'+i]=p.image;shader.uniforms['patchRect'+i]=p.rect;}
+  const patchDefs=patchUniforms.map((_,i)=>'uniform sampler2D patchMap'+i+'; uniform vec4 patchRect'+i+';').join('\n');
+  const patchCode=patchUniforms.map((_,i)=>[
+   'vec2 q'+i+'=(vMapUv-patchRect'+i+'.xy)/patchRect'+i+'.zw;',
+   'vec2 pe'+i+'=min(q'+i+',1.-q'+i+');',
+   'float pw'+i+'=smoothstep(0.,.16,min(pe'+i+'.x,pe'+i+'.y));',
+   'detailColor=mix(detailColor,texture2D(patchMap'+i+',clamp(q'+i+',0.,1.)),pw'+i+');'
+  ].join('\n'));
+  shader.fragmentShader='uniform sampler2D regionalMap; uniform vec4 regionalRect;\n'+patchDefs+'\n'+shader.fragmentShader.replace('#include <map_fragment>',[
+   'vec4 detailColor=texture2D(map,vMapUv);',...patchCode,
    'vec4 coarseColor=texture2D(regionalMap,regionalRect.xy+vMapUv*regionalRect.zw);',
    'vec2 edge=min(vMapUv,1.-vMapUv);',
    'float weight=smoothstep(0.,.09,min(edge.x,edge.y));',
    'diffuseColor*=mix(coarseColor,detailColor,weight);'
   ].join('\n'));
  };
- detailMaterial.customProgramCacheKey=()=> 'cinema-nested-relief-v1';
+ detailMaterial.customProgramCacheKey=()=> 'cinema-nested-relief-v2-'+patches.length;
  stage.mesh(group,geometry(xs,ys,false),regionalMaterial);
  stage.mesh(group,geometry(px,py,true),detailMaterial);
  stage.mesh(group,new THREE.BoxGeometry(width,.12,depth),stage.material(new THREE.MeshStandardMaterial({color:'#162f3d',roughness:1})),0,-.07,0);
- return {group,point,sea,coords,width,depth,elevationMeters:(lon:number,lat:number)=>{const [u,v]=coords(lon,lat);return elevation(u,v);},verticalScale:vertical,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),dispose(){regionalTexture.dispose();localTexture.dispose();}};
+ return {group,point,sea,coords,width,depth,elevationMeters:(lon:number,lat:number)=>{const [u,v]=coords(lon,lat);return elevation(u,v);},verticalScale:vertical,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),fidelityDiagnostics:{anisotropy:localTexture.anisotropy,textureScale:ratio,patches:patches.length,texturePixels:Math.round(allPixels*ratio*ratio)},dispose(){regionalTexture.dispose();localTexture.dispose();patches.forEach(p=>p.texture.dispose());}};
 }
