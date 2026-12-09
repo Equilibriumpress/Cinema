@@ -30,6 +30,6 @@ export function followRoad(pose:GeoPose,locate:(f:number)=>[number,number],q:num
  if(Math.hypot(dx,dy)>1e-8){
   const bearing=-Math.atan2(dx,dy)*180/Math.PI;
   const delta=((bearing-pose.bearing+540)%360)-180;
-  pose.bearing+=Math.max(-55,Math.min(55,delta))*w*.8;
+  pose.bearing+=55*Math.sin(delta*Math.PI/180)*w*.8;
  }
 }

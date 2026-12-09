@@ -25,7 +25,7 @@ function panel(c:CanvasRenderingContext2D,config:TravelConfig,t:number,title:str
  c.fillStyle=config.accent;c.font='500 23px monospace';c.fillText('GEOGRAPHIC '+(config.mode==='city'?'CITY':'ROAD')+' CINEMA',72,110);
  c.font='500 27px sans-serif';c.fillStyle='#f6ead7';c.fillText(config.country,72,151);
  c.textAlign='right';c.font='500 23px monospace';c.fillStyle=config.accent;c.fillText(step<0?'ARRIVAL':step>=config.stops.length?'JOURNEY':'0'+(step+1)+' / 04',1005,110);c.textAlign='left';
- const textTop=t>=finaleStart&&route?1400:1510;
+ const textTop=t>=finaleStart&&route?(directed?1400:1440):1510;
  c.fillStyle=config.accent;c.font='500 25px monospace';c.fillText(t<arrivalEnd?config.subtitle.toUpperCase():t>=finaleStart?'THE JOURNEY':config.title.toUpperCase(),72,textTop-50,900);
  c.fillStyle='#fff5e3';c.font='600 '+(t<arrivalEnd||t>=finaleStart?'92':'72')+'px Georgia, serif';c.fillText(title,72,textTop+37,936);
  c.fillStyle='#dce7e9';c.font='34px sans-serif';splitLine(c,copy,905).slice(0,3).forEach((line,i)=>c.fillText(line,75,textTop+100+i*43));
@@ -33,7 +33,7 @@ function panel(c:CanvasRenderingContext2D,config:TravelConfig,t:number,title:str
   const profile=route.profile,lo=Math.min(...profile),hi=Math.max(...profile),span=Math.max(1,hi-lo);
   const gx=76,gy=1650,gw=928,gh=80;c.strokeStyle='#81959a';c.lineWidth=1;c.beginPath();c.moveTo(gx,gy+gh);c.lineTo(gx+gw,gy+gh);c.stroke();
   c.strokeStyle=config.accent;c.lineWidth=3;c.beginPath();profile.forEach((v,i)=>{const x=gx+gw*i/(profile.length-1),y=gy+gh-(v-lo)/span*gh;i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();
-  c.fillStyle='#dce7e9';c.font='20px sans-serif';c.fillText(Math.round(route.total/1000)+' km · Approximate terrain profile',gx,gy+gh+28);
+  c.fillStyle='#dce7e9';c.font='20px sans-serif';c.fillText(Math.round(route.total/1000)+(directed?' km · Approximate terrain profile':' km · DEM-derived terrain profile'),gx,gy+gh+28);
  }
  if(directed&&route&&t>=arrivalEnd&&t<finaleStart){const km=Math.round(route.total*progress/1000);c.fillStyle=config.accent;c.font='500 23px monospace';c.fillText(km+' / '+Math.round(route.total/1000)+' km',76,1420);const profile=route.profile,lo=Math.min(...profile),hi=Math.max(...profile),span=Math.max(1,hi-lo);c.strokeStyle='rgba(220,231,233,.55)';c.lineWidth=2;c.beginPath();profile.forEach((v,i)=>{const x=76+440*i/(profile.length-1),y=1392-53*(v-lo)/span;i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();const k=Math.max(0,Math.min(profile.length-1,Math.round(progress*(profile.length-1))));c.fillStyle=config.accent;c.beginPath();c.arc(76+440*k/(profile.length-1),1392-53*(profile[k]-lo)/span,5,0,Math.PI*2);c.fill();}
  c.fillStyle='#b7c8ce';c.font='19px sans-serif';splitLine(c,credit,920).slice(0,3).forEach((line,i)=>c.fillText(line,74,1773+i*25));
@@ -126,7 +126,7 @@ export function createTravelRenderer(id:string,config:TravelConfig,options:{fide
     if(photo)drawPhoto(s.hud,photo,photoWeight,pos,phase,director?photoAt(director,t,step).mode:'iris');else photoWeight=0;
     const title=t<arrivalEnd||t>=finaleStart?config.title:stop.name;
     const copy=t<arrivalEnd?config.subtitle:t>=finaleStart?(director?.finalCopy??(config.mode==='road'?'Four stops through the mountains.':'Four views of a city shaped by the Tagus.')):(director?.shots[current].copy??stop.caption);
-    let credit=t<6.8?'Natural Earth · '+creditMap:creditMap;
+    let credit=t<(director?.globeBlend[1]??6.8)?'Natural Earth · '+creditMap:creditMap;
     if(route)credit+=' · © OpenStreetMap contributors / OSRM';
     if(buildings&&buildings.mesh.visible)credit+=' · © OSM · Heights partly estimated';
     if(photo&&photoWeight>.01){const p=photo.credit;credit=p.author+' · '+p.license+(photoWeight<.999?' · '+credit:'');}

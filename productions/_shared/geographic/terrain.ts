@@ -88,9 +88,10 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  const axis=(n:number,a=0,b=1)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
  const xs=ordered([...axis(m.grid),u0,u1]),ys=ordered([...axis(m.grid),v0,v1]);
  const px=ordered([...axis(d.grid,u0,u1),...xs.filter(u=>u>=u0&&u<=u1),...zones.flatMap(z=>[z.a,z.c])]),py=ordered([...axis(d.grid,v0,v1),...ys.filter(v=>v>=v0&&v<=v1),...zones.flatMap(z=>[z.b,z.d])]);
- const geometry=(x:number[],y:number[],local:boolean,zone=false)=>{
+ const edgeHeight=(axis:number[],v:number,f:(a:number)=>number)=>{let lo=0,hi=axis.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(axis[mid]<=v)lo=mid;else hi=mid;}const a=axis[lo],b=axis[hi],q=Math.max(0,Math.min(1,(v-a)/Math.max(1e-12,b-a)));return f(a)+(f(b)-f(a))*q;};
+ const geometry=(x:number[],y:number[],local:boolean,zone?:typeof zones[number])=>{
   const pos:number[]=[],uv:number[]=[],idx:number[]=[];
-  for(const v of y)for(const u of x){pos.push((u-.5)*width,Math.max(0,elevation(u,v))*vertical,(v-.5)*depth);uv.push(local?(u-u0)/(u1-u0):u,local?1-(v-v0)/(v1-v0):1-v);}
+  for(const v of y)for(const u of x){let h=Math.max(0,elevation(u,v));if(zone){if(Math.abs(u-zone.a)<1e-10||Math.abs(u-zone.c)<1e-10)h=edgeHeight(py,v,y=>Math.max(0,elevation(u,y)));else if(Math.abs(v-zone.b)<1e-10||Math.abs(v-zone.d)<1e-10)h=edgeHeight(px,u,x=>Math.max(0,elevation(x,v)));}pos.push((u-.5)*width,h*vertical,(v-.5)*depth);uv.push(local?(u-u0)/(u1-u0):u,local?1-(v-v0)/(v1-v0):1-v);}
   for(let j=0;j<y.length-1;j++)for(let i=0;i<x.length-1;i++){
    const u=(x[i]+x[i+1])/2,v=(y[j]+y[j+1])/2;if(!local&&u>u0&&u<u1&&v>v0&&v<v1)continue;if(local&&!zone&&zones.some(z=>u>z.a&&u<z.c&&v>z.b&&v<z.d))continue;
    const a=j*x.length+i,b=a+x.length;idx.push(a,b,a+1,b,b+1,a+1);
@@ -123,7 +124,7 @@ export function buildNestedRelief(stage:Stage,wide:Awaited<ReturnType<typeof loa
  stage.mesh(group,geometry(px,py,true),detailMaterial);
  // Detail geometry is localized; border vertices are shared with the base grid.
  // Fade the added sampling to the base elevation at each edge.
- for(const z of zones){const xx=ordered([...axis(z.asset.meta.grid,z.a,z.c),...px.filter(u=>u>=z.a&&u<=z.c)]),yy=ordered([...axis(z.asset.meta.grid,z.b,z.d),...py.filter(v=>v>=z.b&&v<=z.d)]);stage.mesh(group,geometry(xx,yy,true,true),detailMaterial);}
+ for(const z of zones){const xx=ordered([...axis(z.asset.meta.grid,z.a,z.c),...px.filter(u=>u>=z.a&&u<=z.c)]),yy=ordered([...axis(z.asset.meta.grid,z.b,z.d),...py.filter(v=>v>=z.b&&v<=z.d)]);stage.mesh(group,geometry(xx,yy,true,z),detailMaterial);}
  stage.mesh(group,new THREE.BoxGeometry(width,.12,depth),stage.material(new THREE.MeshStandardMaterial({color:'#162f3d',roughness:1})),0,-.07,0);
  return {group,point,sea,coords,width,depth,groundAtWorld:(x:number,z:number)=>Math.max(0,elevation(x/width+.5,z/depth+.5))*vertical,elevationMeters:(lon:number,lat:number)=>{const [u,v]=coords(lon,lat);return elevation(u,v);},verticalScale:vertical,localWidth:(u1-u0)*width,regionalTexture,meta:m,detailMeta:d,unitsPerDegree:width/(m.bounds[2]-m.bounds[0]),fidelityDiagnostics:{anisotropy:localTexture.anisotropy,textureScale:ratio,patches:patches.length,detailGeometry:zones.map(z=>({id:z.asset.meta.id,grid:z.asset.meta.grid})),texturePixels:Math.round(allPixels*ratio*ratio)},dispose(){regionalTexture.dispose();localTexture.dispose();patches.forEach(p=>p.texture.dispose());}};
 }
