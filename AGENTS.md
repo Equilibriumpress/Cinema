@@ -161,3 +161,6 @@ Read skills/cinema-cinematography-4/SKILL.md and productions/_shared/cinema-mast
 
 ## Cinema Landscapes
 Read skills/cinema-landscape/SKILL.md. Real licensed photos and geographic terrain only. For local development run npm run landscapes:prepare. Existing Pages publication packages local media and records asset-status.json; missing assets fail only the dependent film. No extra workflow. Keep status in-review until rendered evidence.
+
+## Original Studies
+Use showcase/studies.json and showcase/ORIGINAL-STUDIES.md for reusable original test modes and still references. Do not count studies as additional full demos. Review source licensing and all runtime dependencies; actual playback and export remain separate evidence. No new Actions.

@@ -105,3 +105,7 @@ All six Masters films received a source-level director pass. The five 3D films u
 
 ## Cinema 4.1 — Cinema Landscapes
 CIN-15 Cinematic Alps uses three credited Wikimedia photos and a nine-tile real Mapzen/AWS DEM. npm run landscapes:prepare downloads static media for local development. The existing Pages workflow packages media into dist and records landscapes/cinematic-alps/asset-status.json. Missing media is explicit and unrelated films remain available. No AI imagery, backend or extra workflow. Full browser and MP4 review pending.
+
+## Original Studies library
+
+21 additional live source-engine studies (8 motion, 13 model sheets), 29 additional pinned original frames, and 87 original SRT source references. Separate from the 98 full demo entries. Local stills packaged by the existing Pages workflow, validated by original Git blob identity. No runtime external assets for these stills. See showcase/ORIGINAL-STUDIES.md. Actual preview/export not certified.

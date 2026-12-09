@@ -43,3 +43,7 @@ Swiss Motion and Blueprint are reference pilots, not browser-certified. Browser 
 
 ## 3.1 follow-up
 Swiss Motion and Blueprint entry module imports, direct JSON fetches and font CSS have been added to the explicit path plan. The optional local literal scanner is separate from known-path audit and does not establish runtime success. The 26 known missing prepared assets are still missing; the pinned upstream tree does not contain those generated/downloaded files. Quality Lab adds sampled browser evidence without running Actions.
+
+## Original Studies
+
+See ORIGINAL-STUDIES.md for separate motion studies, model sheets and exact original frame archive. Short study timing is intentional; the adapter suppresses only the full-film duration mismatch for explicit csStudy URLs. All other readiness and capture diagnostics remain active.

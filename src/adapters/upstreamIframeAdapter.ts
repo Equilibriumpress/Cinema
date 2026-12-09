@@ -22,6 +22,7 @@ export function createUpstreamIframeRenderer(
   let cancelInit: (() => void) | null = null;
   let observer: ResizeObserver | null = null;
   let catalogDuration = 0;
+  const isStudy = new URLSearchParams(demoEntryUrl.split('?')[1]||'').get('csStudy')==='1';
   let rendering: Promise<void> | null = null;
   let fontsReady = false;
   let fontsWaiting = false;
@@ -30,7 +31,7 @@ export function createUpstreamIframeRenderer(
   const diagnostics = () => {
     const w = win();
     const warnings = [...(w?.__CS_RESOURCE_ERRORS__ || [])];
-    if (w?.DUR && Math.abs(w.DUR - catalogDuration) > 0.1) {
+    if (!isStudy && w?.DUR && Math.abs(w.DUR - catalogDuration) > 0.1) {
       warnings.push('Original duration ' + w.DUR + 's differs from catalog ' + catalogDuration + 's');
     }
     return warnings;

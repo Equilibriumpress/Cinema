@@ -80,3 +80,7 @@ Shared upstream core/lib.js is copied unchanged. Flow Field hash3 and Lowpoly Is
 
 ## Cinema Landscapes / Cinematic Alps
 See productions/cinematic-alps/CREDITS.md and sources.json for photograph creators, CC0 / CC BY 4.0 terms and source-specific Mapzen/AWS terrain attribution. Code and score are MIT, not the licensed images. Static publication validates file signatures, published SHA-1 where available and reports SHA-256. No generated imagery.
+
+## Original Studies
+
+Original test code remains upstream MIT; existing style-specific media and font terms apply. Additional stills are exact CC BY 4.0 upstream files selected from reviewed groups, with individual attribution and pinned source in showcase/studies.json. Contributed crayon-world credits 2nd1st and Lemomo; memphis-diorama credits EianLu and Lemomo. No restricted mascot or ambiguous engine logo stills, no third-party photo filter/redraw stills. SRTs are source links only. No AI imagery generated or introduced into original Cinema productions.

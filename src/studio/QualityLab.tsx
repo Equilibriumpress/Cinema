@@ -3,7 +3,7 @@ import {studioRegistry} from '../registry/studioRegistry';
 import {createUpstreamIframeRenderer} from '../adapters/upstreamIframeAdapter';
 import {reviewTarget,type QualityTarget,type QualityReport} from './qualityReview';
 const targets:QualityTarget[]=[
- ...studioRegistry.upstream.showcaseExamples.filter(e=>e.status==='browser-adapted'&&e.demoEntryUrl).map(e=>({id:e.id,title:e.title,width:e.width,height:e.height,fps:e.fps,duration:e.duration,kind:'original' as const,createRenderer:()=>createUpstreamIframeRenderer(e.demoEntryUrl!,e.width,e.height)})),
+ ...[...studioRegistry.upstream.showcaseExamples,...studioRegistry.upstream.originalStudies].filter(e=>e.status==='browser-adapted'&&e.demoEntryUrl).map(e=>({id:e.id,title:e.title,width:e.width,height:e.height,fps:e.fps,duration:e.duration,kind:'original' as const,createRenderer:()=>createUpstreamIframeRenderer(e.demoEntryUrl!,e.width,e.height)})),
  ...studioRegistry.productions.map(p=>({id:p.manifest.id,title:p.manifest.title,width:p.manifest.width,height:p.manifest.height,fps:p.manifest.fps,duration:p.manifest.duration,kind:'production' as const,thumbnailTime:p.manifest.thumbnailTime,sampleTimes:p.manifest.scenes.slice(1).flatMap(s=>[s.start-1/p.manifest.fps,s.start+.15]),createRenderer:p.loadRenderer}))
 ];
 const key=(t:QualityTarget)=>t.kind+':'+t.id;

@@ -1,5 +1,6 @@
 import upstreamStylesCatalog from '../../styles/upstream/catalog.json';
 import showcaseCatalog from '../../showcase/catalog.json';
+import studiesCatalog from '../../showcase/studies.json';
 import type {
   CustomStyleEntry,
   CustomStyleManifest,
@@ -218,6 +219,9 @@ export const studioRegistry = {
     styles: upstreamStylesCatalog.styles as UpstreamStyleManifest[],
     showcaseCounts: showcaseCatalog.counts,
     showcaseExamples: showcaseCatalog.examples as ShowcaseExample[],
+    originalStudies: studiesCatalog.studies as (ShowcaseExample & {studyKind:'motion'|'sheet';parentId:string;studySource:string})[],
+    originalStills: studiesCatalog.stills,
+    originalSubtitleReferences: studiesCatalog.subtitleReferences,
   },
   productions: discoveredProductions,
   series: discoveredSeries,
@@ -234,7 +238,7 @@ export const studioRegistry = {
   },
 
   getShowcaseById(id: string): ShowcaseExample | undefined {
-    return (showcaseCatalog.examples as ShowcaseExample[]).find((e) => e.id === id);
+    return (showcaseCatalog.examples as ShowcaseExample[]).find((e) => e.id === id) || (studiesCatalog.studies as ShowcaseExample[]).find(e=>e.id===id);
   },
 
   getUpstreamStyleById(id: string): UpstreamStyleManifest | undefined {
