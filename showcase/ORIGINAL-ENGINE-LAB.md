@@ -1,0 +1,5 @@
+# Original Engine Lab
+
+Nine existing original engines, pinned at 439b98af08b04400f8fd8a8dd19cd773c0c96532. The control catalog is showcase/engine-lab.json. Every engine control maps to an observed original URL query parameter; some are relevant only in a particular mode. Whiteboard exposes its actual time-driven drawing timeline, not arbitrary synthetic brush controls. Speed and frame stepping are Cinema preview tools. Apply changes reloads once, while scrubbing uses the original render(t) function. The lab permits one in-flight frame and pauses/disposes preview before MP4 export. PNG/MP4 uses the existing capture adapter; unsupported mixed DOM or missing assets fail explicitly. MP4 is silent and uses the selected study window at native frame rate, not preview speed. Model sheets are not full films.
+
+Recipes are local JSON with pinned commit and whitelisted controls. Import validates version, engine and values; no arbitrary URL or script execution. Save applied recipe and share with ChatGPT for future production development. No external runtime dependencies added. No automatic tests or new Actions. Actual browser, visual fidelity and MP4 checks pending.

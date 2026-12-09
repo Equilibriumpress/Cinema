@@ -87,6 +87,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
           {Object.entries(staticLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}
         </select>
       </section>
+      <section className="rounded-xl border border-white/10 bg-[#121216] p-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-display text-lg font-semibold text-[#F4F4F0]">Original Engine Lab</h2><p className="text-xs text-[#A1A1AA]">Adjust real original engine parameters, scrub time, and save reproducible study recipes.</p></div><button onClick={()=>onNavigate({view:'engine-lab'})} className="rounded-md bg-[#E5A93B] px-4 py-2 text-xs font-semibold text-[#09090B]">Open Engine Lab</button></section>
       <OriginalStudies onNavigate={onNavigate}/>
       <QualityLab />
       {/* Interactive Status Filter Bar & Search */}

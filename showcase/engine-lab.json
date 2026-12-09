@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "presets": [
+    {
+      "id": "cel-anime-80s",
+      "title": "Cel Anime / Character & CRT",
+      "group": "Character",
+      "source": "main.js",
+      "duration": 6,
+      "controls": [
+        {
+          "key": "test",
+          "label": "Study",
+          "type": "select",
+          "default": "side",
+          "options": [
+            {
+              "value": "side",
+              "label": "Rider cycle"
+            },
+            {
+              "value": "model",
+              "label": "Expression sheet"
+            },
+            {
+              "value": "close",
+              "label": "Facial close-ups"
+            }
+          ]
+        },
+        {
+          "key": "raw",
+          "label": "Disable CRT finish",
+          "type": "flag",
+          "default": false
+        },
+        {
+          "key": "v",
+          "label": "Model-sheet version",
+          "type": "select",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            }
+          ]
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/cel-anime-80s/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/cel-anime-80s/demo/main.js",
+      "parentId": "cel-anime-80s",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "shadow-puppet",
+      "title": "Shadow Puppet / Rig & Light",
+      "group": "Character",
+      "source": "test.js",
+      "duration": 6,
+      "controls": [
+        {
+          "key": "test",
+          "label": "Study",
+          "type": "select",
+          "default": "hands",
+          "options": [
+            {
+              "value": "hands",
+              "label": "Articulated hands"
+            },
+            {
+              "value": "model",
+              "label": "Model sheet"
+            },
+            {
+              "value": "frame",
+              "label": "Lighting composition"
+            }
+          ]
+        },
+        {
+          "key": "v",
+          "label": "Model-sheet version",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            }
+          ]
+        },
+        {
+          "key": "f",
+          "label": "Lighting frame",
+          "type": "select",
+          "default": "ten",
+          "options": [
+            {
+              "value": "ten",
+              "label": "Ten suns"
+            },
+            {
+              "value": "one",
+              "label": "Alternate frame"
+            }
+          ]
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/shadow-puppet/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/shadow-puppet/demo/test.js",
+      "parentId": "shadow-puppet",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "ink-wash",
+      "title": "Ink Wash / Brush & Pose",
+      "group": "Drawing",
+      "source": "test.js",
+      "duration": 1,
+      "controls": [
+        {
+          "key": "test",
+          "label": "Study",
+          "type": "select",
+          "default": "pose",
+          "options": [
+            {
+              "value": "pose",
+              "label": "Character poses"
+            },
+            {
+              "value": "faces",
+              "label": "Expressions"
+            },
+            {
+              "value": "shui",
+              "label": "Calligraphy"
+            },
+            {
+              "value": "sheet",
+              "label": "Model sheet"
+            },
+            {
+              "value": "hero",
+              "label": "Character turnaround"
+            }
+          ]
+        },
+        {
+          "key": "p",
+          "label": "Pose arrangement",
+          "type": "select",
+          "default": "leap,touch,skid",
+          "options": [
+            {
+              "value": "leap,touch,skid",
+              "label": "Leap / touch / skid"
+            },
+            {
+              "value": "front,stand,back",
+              "label": "Front / stand / back"
+            },
+            {
+              "value": "draw,bow,backWrite",
+              "label": "Draw / bow / write"
+            }
+          ]
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/ink-wash/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ink-wash/demo/test.js",
+      "parentId": "ink-wash",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "papercut-red",
+      "title": "Paper Cut / Character & Transmission",
+      "group": "Material",
+      "source": "test.js",
+      "duration": 1,
+      "controls": [
+        {
+          "key": "test",
+          "label": "Study",
+          "type": "select",
+          "default": "nian",
+          "options": [
+            {
+              "value": "nian",
+              "label": "Nian character"
+            },
+            {
+              "value": "tuan",
+              "label": "Paper transmission"
+            },
+            {
+              "value": "sheet_girl",
+              "label": "Girl sheet"
+            },
+            {
+              "value": "sheet_nian",
+              "label": "Nian sheet"
+            },
+            {
+              "value": "frame",
+              "label": "Climax"
+            }
+          ]
+        },
+        {
+          "key": "s",
+          "label": "Character scale",
+          "type": "number",
+          "default": 0.9,
+          "min": 0.55,
+          "max": 1.15,
+          "step": 0.05
+        },
+        {
+          "key": "y",
+          "label": "Character vertical position",
+          "type": "number",
+          "default": 560,
+          "min": 430,
+          "max": 700,
+          "step": 10
+        },
+        {
+          "key": "jaw",
+          "label": "Jaw opening",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 0.7,
+          "step": 0.05
+        },
+        {
+          "key": "eye",
+          "label": "Eye expression",
+          "type": "select",
+          "default": "normal",
+          "options": [
+            {
+              "value": "normal",
+              "label": "normal"
+            },
+            {
+              "value": "squint",
+              "label": "squint"
+            }
+          ]
+        },
+        {
+          "key": "lit",
+          "label": "Climax lighting",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/papercut-red/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/papercut-red/demo/test.js",
+      "parentId": "papercut-red",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "impasto",
+      "title": "Impasto / Painted Surface & Camera",
+      "group": "Material",
+      "source": "test.js",
+      "duration": 1,
+      "controls": [
+        {
+          "key": "scene",
+          "label": "Scene",
+          "type": "select",
+          "default": "cellmed",
+          "options": [
+            {
+              "value": "wide",
+              "label": "Wide painting"
+            },
+            {
+              "value": "cellmed",
+              "label": "Cellist medium"
+            },
+            {
+              "value": "girlc",
+              "label": "Girl close-up"
+            }
+          ]
+        },
+        {
+          "key": "zoom",
+          "label": "Camera zoom",
+          "type": "number",
+          "default": 1,
+          "min": 0.8,
+          "max": 1.6,
+          "step": 0.05
+        },
+        {
+          "key": "grey",
+          "label": "Underpainting / colour",
+          "type": "select",
+          "default": "0",
+          "options": [
+            {
+              "value": "0",
+              "label": "Colour"
+            },
+            {
+              "value": "1",
+              "label": "Greyscale"
+            }
+          ]
+        },
+        {
+          "key": "p",
+          "label": "Cellist bow position",
+          "type": "number",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "key": "look",
+          "label": "Girl gaze",
+          "type": "number",
+          "default": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.1
+        },
+        {
+          "key": "lift",
+          "label": "Girl arm lift",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.1
+        },
+        {
+          "key": "open",
+          "label": "Girl arm opening",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.1
+        }
+      ],
+      "fixed": {
+        "test": "1"
+      },
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/impasto/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/impasto/demo/test.js",
+      "parentId": "impasto",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "woodcut",
+      "title": "Woodcut / Print & Scene",
+      "group": "Material",
+      "source": "test.js",
+      "duration": 1,
+      "controls": [
+        {
+          "key": "test",
+          "label": "Study",
+          "type": "select",
+          "default": "pour",
+          "options": [
+            {
+              "value": "pour",
+              "label": "Foundry"
+            },
+            {
+              "value": "village",
+              "label": "Snowy village"
+            },
+            {
+              "value": "char",
+              "label": "Character poses"
+            },
+            {
+              "value": "sheetA",
+              "label": "Model sheet A"
+            },
+            {
+              "value": "sheetB",
+              "label": "Model sheet B"
+            }
+          ]
+        },
+        {
+          "key": "z",
+          "label": "Camera zoom",
+          "type": "number",
+          "default": 1.18,
+          "min": 0.85,
+          "max": 1.35,
+          "step": 0.05
+        },
+        {
+          "key": "cx",
+          "label": "Foundry camera X",
+          "type": "number",
+          "default": 1000,
+          "min": 800,
+          "max": 1200,
+          "step": 20
+        },
+        {
+          "key": "cy",
+          "label": "Foundry camera Y",
+          "type": "number",
+          "default": 480,
+          "min": 400,
+          "max": 600,
+          "step": 20
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/woodcut/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/woodcut/demo/test.js",
+      "parentId": "woodcut",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "stained-glass",
+      "title": "Stained Glass / Lightbox Models",
+      "group": "Material",
+      "source": "test.js",
+      "duration": 1,
+      "controls": [
+        {
+          "key": "test",
+          "label": "Study",
+          "type": "select",
+          "default": "knight",
+          "options": [
+            {
+              "value": "knight",
+              "label": "Knight poses"
+            },
+            {
+              "value": "dragon",
+              "label": "Dragon poses"
+            },
+            {
+              "value": "sheet",
+              "label": "Material sheet"
+            }
+          ]
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/stained-glass/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stained-glass/demo/test.js",
+      "parentId": "stained-glass",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "whiteboard",
+      "title": "Whiteboard / Drawing Timeline",
+      "group": "Drawing",
+      "source": "test.js",
+      "duration": 8,
+      "controls": [],
+      "fixed": {
+        "scene": "test"
+      },
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/whiteboard/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/whiteboard/demo/test.js",
+      "parentId": "whiteboard",
+      "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "hd-2d",
+      "title": "HD-2D / Optical Finish",
+      "group": "Camera",
+      "source": "main.js",
+      "duration": 8,
+      "controls": [
+        {
+          "key": "ss",
+          "label": "Supersampling",
+          "type": "select",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "1× (lighter)"
+            },
+            {
+              "value": "2",
+              "label": "2× (original)"
+            }
+          ]
+        },
+        {
+          "key": "nobloom",
+          "label": "Disable bloom",
+          "type": "flag",
+          "default": false
+        },
+        {
+          "key": "nodof",
+          "label": "Disable depth of field",
+          "type": "flag",
+          "default": false
+        },
+        {
+          "key": "tilt",
+          "label": "Enable tilt-shift",
+          "type": "flag",
+          "default": false
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "entry": "upstream/demos/hd-2d/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hd-2d/demo/main.js",
+      "parentId": "hd-2d",
+      "license": "MIT engine; parent style media and font terms apply"
+    }
+  ]
+}

@@ -47,3 +47,6 @@ Swiss Motion and Blueprint entry module imports, direct JSON fetches and font CS
 ## Original Studies
 
 See ORIGINAL-STUDIES.md for separate motion studies, model sheets and exact original frame archive. Short study timing is intentional; the adapter suppresses only the full-film duration mismatch for explicit csStudy URLs. All other readiness and capture diagnostics remain active.
+
+## Original Engine Lab
+Nine source engines expose whitelisted original parameters through a separate route. See ORIGINAL-ENGINE-LAB.md. Native capture and MP4 remain unverified; preview time controls are distinct from source parameters.

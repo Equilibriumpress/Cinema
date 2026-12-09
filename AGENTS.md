@@ -164,3 +164,6 @@ Read skills/cinema-landscape/SKILL.md. Real licensed photos and geographic terra
 
 ## Original Studies
 Use showcase/studies.json and showcase/ORIGINAL-STUDIES.md for reusable original test modes and still references. Do not count studies as additional full demos. Review source licensing and all runtime dependencies; actual playback and export remain separate evidence. No new Actions.
+
+## Original Engine Lab
+Read skills/cinema-original-engine/SKILL.md and showcase/ORIGINAL-ENGINE-LAB.md. Use versioned recipe JSON as a reference for new production development, not as a replacement for production manifests. Only supported source parameters, no fake controls or external runtime assets. Keep existing publication workflow.

@@ -109,3 +109,6 @@ CIN-15 Cinematic Alps uses three credited Wikimedia photos and a nine-tile real 
 ## Original Studies library
 
 21 additional live source-engine studies (8 motion, 13 model sheets), 29 additional pinned original frames, and 87 original SRT source references. Separate from the 98 full demo entries. Local stills packaged by the existing Pages workflow, validated by original Git blob identity. No runtime external assets for these stills. See showcase/ORIGINAL-STUDIES.md. Actual preview/export not certified.
+
+## Original Engine Lab
+Nine pinned source engines with observed query controls, a bounded preview loop, frame stepping, native PNG/MP4 capture and versioned local recipe import/export. Open #/engine-lab. Separate from 98 demos and 21 studies. See showcase/ORIGINAL-ENGINE-LAB.md. Browser verification pending.
