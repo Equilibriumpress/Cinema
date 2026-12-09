@@ -40,15 +40,15 @@ export function createRenderer(){
  return t=>{
  t=Math.max(0,Math.min(54,t));const i=chapter(SHOTS,t);deck.visible=i===0||i===4;macro.visible=i===1||i===2;cartridge.visible=i===3;
  record.rotation.y=-t*Math.PI*2*33.333333/60;
- const travel=((t-9)*.95)%4;groove.position.z=travel;stylus.position.x=wave(-travel);
- const explode=windowAt(t,32,34,41,44);parts[0].position.y=.8+explode*1.25;parts[1].position.y=.25;parts[2].position.y=-.55-explode*.9;parts[2].position.x=wave(-t*.95)*.45;
+ const travel=Math.max(0,Math.min(23,t-9))*.30;groove.position.z=travel;stylus.position.x=wave(-travel);
+ const explode=windowAt(t,32,34,41,44);parts[0].position.y=.8+explode*1.25;parts[1].position.y=.25;parts[2].position.y=-.55-explode*.9;parts[2].position.x=wave(-t*.30)*.45;
  const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);draw();
  if(i===1||i===2)label(hud,project(V(stylus.position.x,.18,0)),1350,340,'STYLUS TIP');
  if(i===3){label(hud,project(V(.6,.25,0)),1350,290,'COILS');label(hud,project(V(0,parts[2].position.y,0)),120,390,'MOVING MAGNET');}
  if(i===2||i===3||i===4){
   const x=1150,y=585,bw=590,bh=175;hud.fillStyle='rgba(3,14,12,.87)';hud.fillRect(x,y,bw,bh);hud.strokeStyle='#4b7773';hud.strokeRect(x,y,bw,bh);
   for(let j=1;j<6;j++)line(hud,[[x+j*bw/6,y],[x+j*bw/6,y+bh]],'#183e3c',1);for(let j=1;j<4;j++)line(hud,[[x,y+j*bh/4],[x+bw,y+j*bh/4]],'#183e3c',1);
-  const phase=i===2?-travel:-t*.95;const values:number[][]=[];for(let j=0;j<=200;j++){const a=j/200;values.push([x+18+a*(bw-36),y+bh/2-wave(phase+a*6)*180]);}
+  const phase=i===2?-travel:-t*.30;const values:number[][]=[];for(let j=0;j<=200;j++){const a=j/200;values.push([x+18+a*(bw-36),y+bh/2-wave(phase+a*6)*180]);}
   phosphor(values,'#69e7bb','rgba(32,232,132,.15)',2.8);hud.font='20px monospace';hud.fillStyle='#9ee5d0';hud.fillText('ILLUSTRATIVE MONO SIGNAL',x+14,y-12);
  }
  editorial(hud,'ANALOG AUDIO',SHOTS,t,SHOTS[i].title,COPY[i],'#d7ad64','SCHEMATIC GROOVE / NOT TO SCALE');

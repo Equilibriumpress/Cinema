@@ -48,7 +48,7 @@ export function createRenderer(){
    net.visible=i===0||i===4;cell.visible=i===1||i===2;macro.visible=i===3;
    pulse.uniforms.clock.value=t;
    if(net.visible){for(let j=0;j<pointCount;j++){const curve=curves[Math.floor(j/3)],u=(t*.19+phases[j])%1,p=curve.getPointAt(u);positions[j*3]=p.x;positions[j*3+1]=p.y;positions[j*3+2]=p.z;}pg.attributes.position.needsUpdate=true;net.rotation.y=.07*Math.sin(t*.2);}
-   impulse.visible=i===2;impulse.position.copy(axon.getPointAt(((t-19)*.36+1)%1));impulse.scale.setScalar(.17+.05*Math.sin(t*7)**2);
+   impulse.visible=i===2;if(impulse.visible){const u=((t-19)*.36)%1;impulse.position.copy(axon.getPointAt(u));impulse.scale.setScalar(.17+.05*Math.sin(t*7)**2);}
    if(macro.visible){for(let j=0;j<molecules.length;j++){const a=((t-30)*.42+hash3(j,7,3))%1;const o=molecules[j];o.position.set(-.6+1.3*a,(hash3(j,3,6)-.5)*1.45,.35+(hash3(j,2,4)-.5)*.55);o.scale.setScalar((.06+.03*hash3(j,8,1))*(.5+.5*Math.sin(Math.PI*a)));}}
    const p=pose(t);camera.position.set(p[0],p[1],p[2]);camera.lookAt(p[3],p[4],p[5]);draw();
    if(i===1){label(hud,project(V(-3.9,.8,0)),100,320,'DENDRITES','#9de1dd');label(hud,project(V(1,0,0)),1440,390,'AXON','#9de1dd');}
