@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "originals:audit": "node scripts/prepare-original-assets.mjs",
     "originals:prepare": "node scripts/prepare-original-assets.mjs --prepare",
-    "originals:compatibility": "node scripts/audit-originals.mjs"
+    "originals:compatibility": "node scripts/audit-originals.mjs",
+    "originals:scan": "node scripts/scan-original-dependencies.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

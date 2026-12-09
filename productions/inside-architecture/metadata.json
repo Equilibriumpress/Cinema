@@ -1,0 +1,35 @@
+{
+  "publishTitle": "Inside Architecture | Cinema Masters",
+  "shortDescription": "How a building comes together",
+  "longDescription": "A sectional architectural pavilion reveals structure, envelope and a simplified service route. The model uses native 3D geometry with a blueprint-inspired projected drafting overlay. It is an illustrative design, not an engineering specification.",
+  "tags": [
+    "cinema masters",
+    "motion design",
+    "visual explanation",
+    "blueprint"
+  ],
+  "category": "Science & Technology",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Inside Architecture"
+    },
+    {
+      "time": "00:08",
+      "title": "01 / Structure"
+    },
+    {
+      "time": "00:19",
+      "title": "02 / Envelope"
+    },
+    {
+      "time": "00:30",
+      "title": "03 / Services"
+    },
+    {
+      "time": "00:40",
+      "title": "The building as a system"
+    }
+  ]
+}

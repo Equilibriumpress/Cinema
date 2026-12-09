@@ -8,10 +8,12 @@ export function createRenderer(): ProductionRenderer {
  let renderer: THREE.WebGLRenderer | null=null, scene: THREE.Scene | null=null, camera: THREE.PerspectiveCamera | null=null;
  let overlay: HTMLCanvasElement | null=null, env: THREE.WebGLRenderTarget | null=null;
  let w=1920,h=1080;
+ let hud:CanvasRenderingContext2D|null=null;
+ const marker=new THREE.Vector3();
  const model=new THREE.Group(), spring=new THREE.Group(), lid=new THREE.Group(), balance=new THREE.Group(), escapement=new THREE.Group();
  const wheels: THREE.Group[]=[];
  const geometries=new Set<THREE.BufferGeometry>(), materials=new Set<THREE.Material>();
- const coords=[[-2.25,0],[.15,0],[2.15,0]];
+ const coords=[[-2.25,0],[.15,0],[2.15,0]]; // pitch distances: 2.4 and 2.0
  const teeth=[40,20,30], moduleSize=.08;
  const mat=(color:string,metalness=.88,roughness=.28)=>{const m=new THREE.MeshStandardMaterial({color,metalness,roughness});materials.add(m);return m;};
  const mesh=(parent:THREE.Object3D,g:THREE.BufferGeometry,m:THREE.Material,x=0,y=0,z=0)=>{geometries.add(g);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o;};
@@ -56,7 +58,7 @@ export function createRenderer(): ProductionRenderer {
    disc(balance,.13,.18,ruby);mesh(balance,spiralStrip((theta:number)=>.12+theta*.023,3.5,.018,.035,65),blue,0,.13,0);
    // Jewel bearings and a restrained lower bridge.
    for(const [x,z] of [[-.85,1.65],[1.75,1.75],[-1.95,-2.4]]){disc(model,.23,.15,steel,x,-.01,z);disc(model,.12,.17,ruby,x,.02,z);}
-   overlay=document.createElement('canvas');overlay.width=w;overlay.height=h;
+   overlay=document.createElement('canvas');overlay.width=w;overlay.height=h;hud=overlay.getContext('2d');
    if(!context.isExporting){Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});context.container.appendChild(overlay);}
   },
   renderFrame(time:number){
@@ -68,22 +70,35 @@ export function createRenderer(): ProductionRenderer {
    const detail=ramp(t,26,29)*(1-ramp(t,34,37));
    lid.position.y=.55+open*2.35;spring.position.y=.25+open*.40;
    const angle=t*.42;
-   wheels.forEach((g,j)=>{g.position.y=.02+spread*(j+1)*.52;g.rotation.y=(j%2?-1:1)*angle*teeth[0]/teeth[j]+(j%2?Math.PI/teeth[j]:0);});
+   wheels.forEach((g,j)=>{g.position.y=.02+spread*(j+1)*.52;g.rotation.y=(j%2?-1:1)*angle*teeth[0]/teeth[j]+(j===1?Math.PI/teeth[j]:0);});
    escapement.position.y=.42+detail*.38;escapement.rotation.y=angle*teeth[0]/teeth[2];
    balance.position.y=.20+detail*.34;balance.rotation.y=Math.sin(t*Math.PI*3)*.65;
    // Continuous camera motion and feature framing, no frame-delta accumulation.
    const zoom=ramp(t,7,10)*(1-ramp(t,13,16));const close=detail;
    const cx=-2.0*zoom+1.25*close,cz=-1.05*close;
    const az=.34+.20*Math.sin(t*.12);
-   const distance=13.8-2.6*zoom-2.0*close+1.7*spread;
-   focus.set(cx,.15+.65*open+.35*spread,cz);
-   camera.position.set(cx+Math.sin(az)*distance,9.3-1.6*close+1.1*spread,cz+Math.cos(az)*distance);
+   const distance=16.2-4.1*zoom-3.1*close+1.7*spread;
+   focus.set(cx,.15+.75*open+.35*spread,cz+.70);
+   camera.position.set(cx+Math.sin(az)*distance,11.4-2.1*close+1.1*spread,cz+Math.cos(az)*distance);
    camera.lookAt(focus);renderer.render(scene,camera);
-   const ctx=overlay.getContext('2d');if(!ctx)return;
+   const ctx=hud;if(!ctx)return;
    ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/1920,h/1080);
    const grad=ctx.createLinearGradient(0,820,0,1080);grad.addColorStop(0,'rgba(9,15,20,0)');grad.addColorStop(1,'rgba(9,15,20,.96)');ctx.fillStyle=grad;ctx.fillRect(0,820,1920,260);
    ctx.fillStyle='#c9a35e';ctx.font='500 24px monospace';ctx.fillText('CINEMA MASTERS  /  HOROLOGY',90,72);
    ctx.textAlign='right';ctx.fillText('0'+(i+1)+' / 05',1830,72);ctx.textAlign='left';
+   // Project real object anchors into the captured overlay. One or two labels only.
+   const label=(obj:THREE.Object3D,text:string,x:number,y:number)=>{
+    obj.getWorldPosition(marker);marker.project(camera!);
+    const px=(marker.x+1)*960,py=(1-marker.y)*540;
+    if(px<120||px>1800||py<110||py>805)return;
+    ctx.strokeStyle='#e3bd78';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.lineTo(x+150,y);ctx.stroke();
+    ctx.fillStyle='#e3bd78';ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill();
+    ctx.font='25px monospace';ctx.fillText(text,x,y-13);
+   };
+   if(open>.7)label(spring,'MAINSPRING',115,370);
+   if(spread>.7)label(wheels[1],'GEAR TRAIN',120,350);
+   if(detail>.7){label(balance,'BALANCE',105,315);label(escapement,'ESCAPE WHEEL',1450,450);}
+
    const local=t-SHOTS[i].start;ctx.globalAlpha=i===0?1:Math.max(.15,ramp(local,0,.65));
    ctx.fillStyle='#f6f1e8';ctx.font=i===0||i===4?'600 68px Georgia, serif':'600 48px Georgia, serif';ctx.fillText(COPY[i][0],90,932);
    ctx.fillStyle='#d9e3eb';ctx.font='32px sans-serif';ctx.fillText(COPY[i][1],90,986);ctx.globalAlpha=1;
@@ -92,6 +107,6 @@ export function createRenderer(): ProductionRenderer {
   },
   resize(width:number,height:number){w=width;h=height;renderer?.setSize(w,h,false);if(camera){camera.aspect=w/h;camera.updateProjectionMatrix();}if(overlay){overlay.width=w;overlay.height=h;}},
   captureCanvas(target:HTMLCanvasElement){const ctx=target.getContext('2d');if(!ctx||!renderer||!overlay)throw Error('Watch frame capture unavailable');ctx.drawImage(renderer.domElement,0,0,target.width,target.height);ctx.drawImage(overlay,0,0,target.width,target.height);},
-  dispose(){overlay?.remove();overlay=null;geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());geometries.clear();materials.clear();env?.dispose();env=null;renderer?.dispose();renderer=null;scene=null;camera=null;model.clear();spring.clear();lid.clear();balance.clear();escapement.clear();wheels.length=0;}
+  dispose(){overlay?.remove();overlay=null;hud=null;geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());geometries.clear();materials.clear();env?.dispose();env=null;renderer?.dispose();renderer=null;scene=null;camera=null;model.clear();spring.clear();lid.clear();balance.clear();escapement.clear();wheels.length=0;}
  };
 }

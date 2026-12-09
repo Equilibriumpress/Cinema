@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-swiss-design-story",
+  "code": "CIN-10",
+  "title": "The Swiss Design Story",
+  "subtitle": "Grid, type, contrast and space",
+  "description": "An original motion-graphic essay on the principles of Swiss graphic design. Five chapters build a new poster through precise easing, typographic hierarchy, asymmetrical layout and negative space. Inspired by the pinned Swiss Motion example, with original compositions rather than a copy of its film.",
+  "seriesId": "cinema-masters",
+  "episodeNumber": 2,
+  "styleId": "swiss-motion",
+  "styleName": "Swiss Motion",
+  "rendererId": "canvas2d",
+  "duration": 50,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 45,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "grid",
+      "title": "Order before decoration",
+      "start": 0,
+      "end": 8,
+      "summary": "A cream grid assembles into a bold Swiss-style title."
+    },
+    {
+      "id": "type",
+      "title": "Typography as structure",
+      "start": 8,
+      "end": 19,
+      "summary": "Three typographic weights align on a shared baseline."
+    },
+    {
+      "id": "asymmetry",
+      "title": "Asymmetry and hierarchy",
+      "start": 19,
+      "end": 30,
+      "summary": "A red circle and staggered blocks demonstrate asymmetrical balance."
+    },
+    {
+      "id": "space",
+      "title": "Space as an active element",
+      "start": 30,
+      "end": 41,
+      "summary": "A dense composition opens into a restrained poster."
+    },
+    {
+      "id": "poster",
+      "title": "The Swiss Design Story",
+      "start": 41,
+      "end": 50,
+      "summary": "The elements resolve into an original poster."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural score and synchronized accents."
+  },
+  "assets": [
+    {
+      "path": "procedural://swiss-easing",
+      "type": "procedural",
+      "author": "Lemomo (LemoLab)",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 8000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural artwork and sound, with credited upstream MIT technique",
+    "attribution": "Cinema Studio / Lemomo (LemoLab)"
+  }
+}

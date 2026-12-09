@@ -146,3 +146,7 @@ Once committed and deployed, **Venice in Paper** appears automatically on the Da
 ## Cinema Technique Lab workflow
 
 Before a new production, read skills/cinema-techniques/SKILL.md and the relevant cinema-technical-visualization or cinema-motion-design skill. Read skills/cinema-runtime-review/SKILL.md before release. Inspect showcase/compatibility.json for source-level evidence only. Preserve the existing automatic production discovery; no registry changes are needed for new films. Use original MIT code with notices, not unlicensed assets. Use in-review status until real visual and MP4 verification.
+
+## Cinema Masters quality gate
+
+Read series/cinema-masters/director.md for series identity. Quality Lab is an explicit user-operated browser review, not an automatic CI test. A sampled pass is not full release approval. Keep evidence of actual full playback and MP4 review before marking released. Local literal dependency scan: npm run originals:scan. Confirm candidate paths with actual runtime evidence.

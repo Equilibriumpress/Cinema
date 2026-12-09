@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cinema-masters",
+  "title": "Cinema Masters",
+  "tagline": "The mechanics of design, nature and technology in motion.",
+  "description": "Short editorial films built with original-source motion techniques and new deterministic compositions. Each episode chooses the adapter that serves its subject.",
+  "styleId": "precise-mechanism",
+  "styleName": "Multi-technique editorial cinema",
+  "rendererId": "threejs",
+  "aspectRatio": "16:9",
+  "defaultResolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "identity": {
+    "accentColor": "#D7AD64",
+    "paperTone": "#F6F1E8",
+    "inkTone": "#101820",
+    "displayFont": "Georgia",
+    "bodyFont": "sans-serif"
+  },
+  "thumbnailGuidelines": {
+    "composition": "One prominent subject, clear silhouette or grid, consistent series signature.",
+    "aspectRatio": "16:9",
+    "overlayRule": "Only series label and subject title; no promotional badges."
+  },
+  "narrativeFormat": [
+    "Immediate subject reveal",
+    "Three explanatory beats with motivated movement",
+    "Final integrated view"
+  ],
+  "publicationTemplate": {
+    "titlePattern": "{Title} | Cinema Masters",
+    "tags": [
+      "cinema masters",
+      "motion design",
+      "visual explanation"
+    ]
+  },
+  "license": "MIT"
+}

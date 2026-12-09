@@ -88,3 +88,7 @@ The 98 imported showcase entries are not certified playable or exportable. Missi
 ## Cinema Technique Lab / Original Runtime 3.0
 
 The Original Showcase now includes six technique families, a static compatibility filter and per-example missing-path diagnostics. The compatibility snapshot is deliberately distinct from browser verification. Refresh locally with `npm run originals:compatibility -- --write`. The new Cinema skills appear automatically in the Skills library. Cinema Masters begins with The Art of Time (CIN-09), an original schematic film using the upstream Precise Mechanism gear geometry. No new Actions or backend are required.
+
+## Cinema Masters / Quality Lab 3.1
+
+Three episodes: The Art of Time, The Swiss Design Story and Inside Architecture. Original Swiss easing and Blueprint line-reveal functions are reused with source notices. The Quality Lab on Original Showcase samples captured frames, repeats a seek and optionally exports a one-second MP4 using the existing browser exporter. It is user-triggered and not a full release certificate. A local `npm run originals:scan` reports candidate literal dependencies. No extra Actions.

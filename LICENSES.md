@@ -69,3 +69,7 @@ The lamp, tea set and walnut texture files were transferred byte-for-byte from t
 ## The Art of Time (CIN-09)
 
 Reuses the original MIT gear geometry module from Lemo-Opuscar, Precise Mechanism, pinned commit 439b98af08b04400f8fd8a8dd19cd773c0c96532. See productions/the-art-of-time/UPSTREAM-LICENSE.md. All other film artwork, narrative and sound are newly authored procedural material; no original demo media or soundtrack is copied.
+
+## Cinema Masters episodes 2 and 3
+
+The Swiss Design Story copies Swiss Motion's MIT ease.js unchanged. Inside Architecture extracts Blueprint draw.js's pure plen/trunc functions unchanged. Source paths and MIT notices are recorded in each production. New artwork and audio are procedural. No original demo images or soundtrack are copied.

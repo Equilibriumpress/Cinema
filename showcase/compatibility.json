@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "upstreamCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
-  "inspectedCommit": "83dfa96bed5e0a307c1c4c352b8d703589d32bd8",
+  "inspectedCommit": "9228f11ef2d16a30acfaf4381e7ce1461bdc867f",
   "scope": "Nonempty Git blobs for entry and explicit asset plan only; not a browser test or full dependency scan.",
   "entries": [
     {

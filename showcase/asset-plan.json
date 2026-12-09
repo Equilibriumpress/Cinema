@@ -75,14 +75,31 @@
     "swiss-motion": [
       "fonts/Archivo-VF.ttf",
       "fonts/UnifrakturMaguntia-Book.ttf",
-      "fonts/DMSerifDisplay-Regular.ttf"
+      "fonts/DMSerifDisplay-Regular.ttf",
+      "ease.js",
+      "film.js",
+      "main.js",
+      "fonts/fonts.css",
+      "score.json",
+      "lines.json",
+      "voices/dur.json",
+      "voices/words_rel.json"
     ],
     "blueprint": [
       "fonts/ArchitectsDaughter-Regular.ttf",
       "fonts/B612-Regular.ttf",
       "fonts/B612-Bold.ttf",
       "fonts/B612Mono-Regular.ttf",
-      "fonts/Allura-Regular.ttf"
+      "fonts/Allura-Regular.ttf",
+      "main.js",
+      "draw.js",
+      "paper.js",
+      "film.js",
+      "machine.js",
+      "sheet.js",
+      "fonts/fonts.css",
+      "lines.json",
+      "voices/dur.json"
     ],
     "lowpoly-island": [
       "fonts/Qw3aZQNVED7rKGKxtqIqX5EUDXx4Vn8sig.woff2",

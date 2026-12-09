@@ -1,0 +1,35 @@
+{
+  "publishTitle": "The Swiss Design Story | Cinema Masters",
+  "shortDescription": "Grid, type, contrast and space",
+  "longDescription": "An original motion-graphic essay on the principles of Swiss graphic design. Five chapters build a new poster through precise easing, typographic hierarchy, asymmetrical layout and negative space. Inspired by the pinned Swiss Motion example, with original compositions rather than a copy of its film.",
+  "tags": [
+    "cinema masters",
+    "motion design",
+    "visual explanation",
+    "swiss-motion"
+  ],
+  "category": "Education",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Order before decoration"
+    },
+    {
+      "time": "00:08",
+      "title": "Typography as structure"
+    },
+    {
+      "time": "00:19",
+      "title": "Asymmetry and hierarchy"
+    },
+    {
+      "time": "00:30",
+      "title": "Space as an active element"
+    },
+    {
+      "time": "00:41",
+      "title": "The Swiss Design Story"
+    }
+  ]
+}
