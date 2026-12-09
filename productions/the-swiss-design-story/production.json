@@ -66,6 +66,12 @@
       "type": "procedural",
       "author": "Lemomo (LemoLab)",
       "license": "MIT"
+    },
+    {
+      "path": "upstream/demos/swiss-motion/fonts/Archivo-VF.ttf",
+      "type": "font",
+      "author": "Archivo font project / Omnibus-Type",
+      "license": "OFL-1.1; see public/upstream/demos/swiss-motion/fonts/OFL-Archivo.txt"
     }
   ],
   "export": {

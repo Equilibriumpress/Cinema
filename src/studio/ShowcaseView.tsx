@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { QualityLab } from './QualityLab';
 import compatibility from '../../showcase/compatibility.json';
 
 const auditById = new Map(compatibility.entries.map(e => [e.id, e]));
@@ -85,6 +86,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
           {Object.entries(staticLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}
         </select>
       </section>
+      <QualityLab />
       {/* Interactive Status Filter Bar & Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1 p-1 bg-[#121216] border border-white/[0.08] rounded-lg w-fit">
