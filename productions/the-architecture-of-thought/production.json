@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-architecture-of-thought",
+  "code": "CIN-12",
+  "title": "The Architecture of Thought",
+  "subtitle": "How neurons pass information",
+  "description": "Follow an illustrative network from a single neuron to electrical signaling along an axon and chemical transmission across a synapse. Fixed seeded paths and a native point shader make the signals visible. This is a conceptual model, not a reconstruction of a brain or a measurement of neural activity.",
+  "seriesId": "cinema-masters",
+  "episodeNumber": 4,
+  "styleId": "flow-field",
+  "styleName": "Flow Field / Neural Cinema",
+  "rendererId": "threejs",
+  "duration": 54,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "network",
+      "title": "A network of signals",
+      "start": 0,
+      "end": 8,
+      "summary": "Neurons and their connections emerge as points of light travel through the network."
+    },
+    {
+      "id": "neuron",
+      "title": "01 / The neuron",
+      "start": 8,
+      "end": 19,
+      "summary": "The camera isolates a cell body, branching dendrites and a long axon."
+    },
+    {
+      "id": "impulse",
+      "title": "02 / Electrical signal",
+      "start": 19,
+      "end": 30,
+      "summary": "A pulse travels along the axon in one direction."
+    },
+    {
+      "id": "synapse",
+      "title": "03 / Chemical synapse",
+      "start": 30,
+      "end": 43,
+      "summary": "A magnified schematic shows neurotransmitter molecules crossing a small gap."
+    },
+    {
+      "id": "together",
+      "title": "The architecture of thought",
+      "start": 43,
+      "end": 54,
+      "summary": "The view returns to a connected network."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural score and synchronized accents."
+  },
+  "assets": [
+    {
+      "path": "procedural://cinema-masters-shared",
+      "type": "procedural",
+      "author": "Cinema Studio / Lemomo (LemoLab)",
+      "license": "MIT; see shared source notice"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 8000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural geometry, animation and score with credited upstream code",
+    "attribution": "Cinema Studio / Lemo-Opuscar by Lemomo (LemoLab)"
+  }
+}

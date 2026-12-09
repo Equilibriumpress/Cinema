@@ -73,3 +73,7 @@ Reuses the original MIT gear geometry module from Lemo-Opuscar, Precise Mechanis
 ## Cinema Masters episodes 2 and 3
 
 The Swiss Design Story copies Swiss Motion's MIT ease.js unchanged. Inside Architecture extracts Blueprint draw.js's pure plen/trunc functions unchanged. Source paths and MIT notices are recorded in each production. New artwork and audio are procedural. No original demo images or soundtrack are copied.
+
+## Cinema Masters 4–6
+
+Shared upstream core/lib.js is copied unchanged. Flow Field hash3 and Lowpoly Island hex2w are extracted with MIT attribution. The phosphor path helper derives from the existing Oscilloscope Math Canvas browser port, not the original Python engine. See productions/_shared/cinema-masters/UPSTREAM-LICENSE.md. All new scene models, shaders, textures (if any), captions and scores are original procedural material. No upstream media or soundtrack copied.

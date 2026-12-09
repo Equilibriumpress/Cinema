@@ -94,3 +94,7 @@ The Original Showcase now includes six technique families, a static compatibilit
 Three episodes: The Art of Time, The Swiss Design Story and Inside Architecture. Original Swiss easing and Blueprint line-reveal functions are reused with source notices. The Quality Lab on Original Showcase samples captured frames, repeats a seek and optionally exports a one-second MP4 using the existing browser exporter. It is user-triggered and not a full release certificate. A local `npm run originals:scan` reports candidate literal dependencies. No extra Actions.
 
 Quality Lab lives inside Original Showcase and supports both original examples and all discovered own productions. Review evidence is local and downloadable. The MP4 probe is silent and at reduced resolution; inspect the full native film separately.
+
+## Cinema 3.2 — Advanced Motion Cinema
+
+Cinema Masters now has six episodes. Episodes 4–6 reuse shared native Three.js staging, deterministic upstream motion helpers, captured editorial overlays, and procedural sound. The new productions explore neural signal visualization, vinyl groove transduction and a fictional geological cross-section. All are in-review pending actual browser and full MP4 inspection. No additional Actions or backend.

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "from-groove-to-sound",
+  "code": "CIN-13",
+  "title": "From Groove to Sound",
+  "subtitle": "The hidden motion of a vinyl record",
+  "description": "A spinning record, a magnified illustrative mono groove, a stylus and a phosphor trace explain how groove motion becomes an electrical signal and then sound. Native 3D staging and a synchronized mathematical waveform share the same absolute-time model. The macro geometry and signal are illustrative, not a real recording.",
+  "seriesId": "cinema-masters",
+  "episodeNumber": 5,
+  "styleId": "teardown",
+  "styleName": "Teardown / Oscilloscope",
+  "rendererId": "threejs",
+  "duration": 54,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 4,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "record",
+      "title": "A record in motion",
+      "start": 0,
+      "end": 9,
+      "summary": "A rotating record and tonearm establish the physical instrument."
+    },
+    {
+      "id": "groove",
+      "title": "01 / The groove",
+      "start": 9,
+      "end": 20,
+      "summary": "A macro camera follows the two groove walls around a moving stylus."
+    },
+    {
+      "id": "stylus",
+      "title": "02 / The stylus",
+      "start": 20,
+      "end": 32,
+      "summary": "The stylus moves laterally with the same groove function used by the signal trace."
+    },
+    {
+      "id": "signal",
+      "title": "03 / The electrical signal",
+      "start": 32,
+      "end": 44,
+      "summary": "An exploded cartridge schematic and a synchronized phosphor trace reveal transduction."
+    },
+    {
+      "id": "sound",
+      "title": "From groove to sound",
+      "start": 44,
+      "end": 54,
+      "summary": "The camera returns to the rotating record as a waveform resolves."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural score and synchronized accents."
+  },
+  "assets": [
+    {
+      "path": "procedural://cinema-masters-shared",
+      "type": "procedural",
+      "author": "Cinema Studio / Lemomo (LemoLab)",
+      "license": "MIT; see shared source notice"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 8000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural geometry, animation and score with credited upstream code",
+    "attribution": "Cinema Studio / Lemo-Opuscar by Lemomo (LemoLab)"
+  }
+}

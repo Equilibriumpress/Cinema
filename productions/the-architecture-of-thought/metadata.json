@@ -1,0 +1,38 @@
+{
+  "publishTitle": "The Architecture of Thought | Cinema Masters",
+  "shortDescription": "How neurons pass information",
+  "longDescription": "Follow an illustrative network from a single neuron to electrical signaling along an axon and chemical transmission across a synapse. Fixed seeded paths and a native point shader make the signals visible. This is a conceptual model, not a reconstruction of a brain or a measurement of neural activity.",
+  "tags": [
+    "neurons",
+    "synapse",
+    "neuroscience",
+    "brain",
+    "action potential",
+    "3D animation",
+    "cinema masters"
+  ],
+  "category": "Science & Technology",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "A network of signals"
+    },
+    {
+      "time": "00:08",
+      "title": "01 / The neuron"
+    },
+    {
+      "time": "00:19",
+      "title": "02 / Electrical signal"
+    },
+    {
+      "time": "00:30",
+      "title": "03 / Chemical synapse"
+    },
+    {
+      "time": "00:43",
+      "title": "The architecture of thought"
+    }
+  ]
+}

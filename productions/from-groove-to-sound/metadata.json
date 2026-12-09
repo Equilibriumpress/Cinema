@@ -1,0 +1,39 @@
+{
+  "publishTitle": "From Groove to Sound | Cinema Masters",
+  "shortDescription": "The hidden motion of a vinyl record",
+  "longDescription": "A spinning record, a magnified illustrative mono groove, a stylus and a phosphor trace explain how groove motion becomes an electrical signal and then sound. Native 3D staging and a synchronized mathematical waveform share the same absolute-time model. The macro geometry and signal are illustrative, not a real recording.",
+  "tags": [
+    "vinyl",
+    "record groove",
+    "turntable",
+    "stylus",
+    "cartridge",
+    "analog sound",
+    "oscilloscope",
+    "cinema masters"
+  ],
+  "category": "Science & Technology",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "A record in motion"
+    },
+    {
+      "time": "00:09",
+      "title": "01 / The groove"
+    },
+    {
+      "time": "00:20",
+      "title": "02 / The stylus"
+    },
+    {
+      "time": "00:32",
+      "title": "03 / The electrical signal"
+    },
+    {
+      "time": "00:44",
+      "title": "From groove to sound"
+    }
+  ]
+}

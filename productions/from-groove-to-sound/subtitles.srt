@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:09,000
+A record stores sound as variations in a spiral groove.
+
+2
+00:00:09,000 --> 00:00:20,000
+The groove guides the tip of the stylus.
+
+3
+00:00:20,000 --> 00:00:32,000
+In this mono example, groove motion moves the stylus sideways.
+
+4
+00:00:32,000 --> 00:00:44,000
+A magnetic cartridge converts motion into an electrical signal.
+
+5
+00:00:44,000 --> 00:00:54,000
+Amplification and a loudspeaker turn the signal into sound.

@@ -150,3 +150,7 @@ Before a new production, read skills/cinema-techniques/SKILL.md and the relevant
 ## Cinema Masters quality gate
 
 Read series/cinema-masters/director.md for series identity. Quality Lab is an explicit user-operated browser review, not an automatic CI test. A sampled pass is not full release approval. Keep evidence of actual full playback and MP4 review before marking released. Local literal dependency scan: npm run originals:scan. Confirm candidate paths with actual runtime evidence.
+
+## Advanced Motion Cinema
+
+Read skills/cinema-advanced-motion/SKILL.md for shader, macro, terrain or shared 3D productions. Shared modules live under productions/_shared/cinema-masters; do not put production.json there. Keep original demos unchanged. Use explicit model limitations and document actual capture evidence before release.

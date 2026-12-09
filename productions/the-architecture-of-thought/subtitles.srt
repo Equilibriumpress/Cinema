@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:08,000
+Neurons communicate through connected networks.
+
+2
+00:00:08,000 --> 00:00:19,000
+Dendrites receive signals; the axon carries signals away.
+
+3
+00:00:19,000 --> 00:00:30,000
+An action potential travels along the axon.
+
+4
+00:00:30,000 --> 00:00:43,000
+Released neurotransmitters cross a chemical synapse.
+
+5
+00:00:43,000 --> 00:00:54,000
+Thought depends on activity across many connected cells.

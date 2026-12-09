@@ -5,6 +5,12 @@ A curated series of 45–60 second editorial films. Shared 1920 × 1080 / 30 fps
 - Episode 1: The Art of Time — Precise Mechanism / Three.js.
 - Episode 2: The Swiss Design Story — Swiss Motion / Canvas 2D.
 - Episode 3: Inside Architecture — Blueprint-inspired drafting and Three.js.
-- Future: The Architecture of Thought, From Groove to Sound, The Anatomy of a Mountain.
+- Episode 4: The Architecture of Thought — Flow Field inspired seeded paths, native point shader and conceptual synapse.
+- Episode 5: From Groove to Sound — Teardown-inspired native 3D and phosphor capture from the Oscilloscope Math browser port.
+- Episode 6: The Anatomy of a Mountain — Lowpoly Island lattice, morphing terrain and cross-section.
 
 Use the original MIT engine or exact reusable function where feasible. Explain source provenance and newly authored work. No AI images, remote runtime assets, extra Actions or backend. Every episode remains in-review until rendered visual and actual MP4 checks pass. Use Quality Lab for sampled evidence, followed by full playback and export inspection.
+
+## Advanced motion modules
+
+Use productions/_shared/cinema-masters for native 3D stage, camera keyframes, captured editorial overlay and procedural score. Exact upstream helpers and adapted port provenance are kept separately. Separate subject stages and camera cuts are allowed for explanatory macro shots. Avoid fake scientific measurements, geographical claims or simulated physics. Inspect full frames at chapter boundaries and thumbnails.

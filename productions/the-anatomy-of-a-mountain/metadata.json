@@ -1,0 +1,38 @@
+{
+  "publishTitle": "The Anatomy of a Mountain | Cinema Masters",
+  "shortDescription": "Uplift, weathering and erosion",
+  "longDescription": "A fictional geological landscape reveals uplift, weathering, erosion and a river valley through a faceted 3D relief and a layered cross-section. The terrain is an original mathematical illustration, not a map, DEM, or simulation of a specific mountain range.",
+  "tags": [
+    "mountains",
+    "geology",
+    "plate tectonics",
+    "erosion",
+    "terrain",
+    "3D cross section",
+    "cinema masters"
+  ],
+  "category": "Science & Technology",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "A mountain in layers"
+    },
+    {
+      "time": "00:09",
+      "title": "01 / Uplift"
+    },
+    {
+      "time": "00:21",
+      "title": "02 / Weathering and erosion"
+    },
+    {
+      "time": "00:33",
+      "title": "03 / Read the cross-section"
+    },
+    {
+      "time": "00:45",
+      "title": "The anatomy of a mountain"
+    }
+  ]
+}
