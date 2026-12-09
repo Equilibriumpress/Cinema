@@ -31,11 +31,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "newsreel",
@@ -57,11 +67,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "countdown",
@@ -83,11 +103,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "city-symphony",
@@ -109,11 +139,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported browser port (not the original Python renderer); runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Browser-adapted HTML5 Canvas 2D City Symphony renderer driven by the upstream texts.json timeline with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "browser-port",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "visual-investigation",
@@ -135,11 +175,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "kino-montage",
@@ -161,11 +211,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "telestrator",
@@ -187,11 +247,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "news-package",
@@ -213,11 +283,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "crayon-book",
@@ -239,11 +319,21 @@
       "rendererId": "webgl",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "watercolor",
@@ -265,11 +355,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Original fonts and runtime assets require audit.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "impasto",
@@ -291,11 +391,21 @@
       "rendererId": "webgl",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "urban-sketch",
@@ -317,11 +427,21 @@
       "rendererId": "webgl",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "colored-pencil",
@@ -343,11 +463,21 @@
       "rendererId": "threejs",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "one-line",
@@ -369,11 +499,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "whiteboard",
@@ -395,11 +535,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "chalkboard",
@@ -421,11 +571,21 @@
       "rendererId": "webgl",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "sketchnote",
@@ -447,11 +607,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "stick-explainer",
@@ -473,11 +643,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "ipad-sketch",
@@ -499,11 +679,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "marker-paper",
@@ -525,11 +715,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "ink-wash",
@@ -551,11 +751,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "shadow-puppet",
@@ -577,11 +787,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "ukiyoe",
@@ -603,11 +823,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "papercut-red",
@@ -629,11 +859,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "paper-lantern",
@@ -655,11 +895,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "stained-glass",
@@ -681,11 +931,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "gilded-illumination",
@@ -707,11 +967,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "risograph",
@@ -733,11 +1003,21 @@
       "rendererId": "webgl",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Original fonts and runtime assets require audit.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "halftone-dossier",
@@ -759,11 +1039,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "woodcut",
@@ -785,11 +1075,21 @@
       "rendererId": "webgl",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "engraving",
@@ -811,11 +1111,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "silkscreen-poster",
@@ -837,11 +1147,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "printed-long-take",
@@ -863,11 +1183,21 @@
       "rendererId": "threejs",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "pop-art",
@@ -889,11 +1219,21 @@
       "rendererId": "webgl",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "vintage-collage",
@@ -915,11 +1255,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "style-development",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "swiss-motion",
@@ -941,11 +1291,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Archivo, UnifrakturMaguntia and DM Serif Display restored from Google Fonts (current distributed versions).",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "spy-titles",
@@ -967,11 +1327,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "art-deco",
@@ -993,11 +1363,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "pictogram-motion",
@@ -1019,11 +1399,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "bauhaus-shapes",
@@ -1045,11 +1435,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Jost restored; original Noto Sans SC subset still missing.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "flat-space-explainer",
@@ -1071,11 +1471,21 @@
       "rendererId": "svg",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "SVG source imported; font fidelity and capture validation pending.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "text-flash-cuts",
@@ -1097,11 +1507,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Source imported; runtime asset and frame validation pending.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "silhouette-rhythm",
@@ -1123,11 +1543,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "blueprint",
@@ -1149,11 +1579,21 @@
       "rendererId": "webgl",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Architects Daughter, B612, B612 Mono and Allura restored from Google Fonts.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "iso-infographic",
@@ -1175,11 +1615,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "teardown",
@@ -1201,11 +1651,21 @@
       "rendererId": "threejs",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "hardcore-info",
@@ -1227,11 +1687,21 @@
       "rendererId": "threejs",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "precise-mechanism",
@@ -1253,11 +1723,21 @@
       "rendererId": "threejs",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "instruction-manual",
@@ -1279,11 +1759,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "pen-plotter",
@@ -1305,11 +1795,21 @@
       "rendererId": "threejs",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Source imported; runtime dependency validation pending.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "assembly-line-diagram",
@@ -1331,11 +1831,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "rubber-hose",
@@ -1357,11 +1867,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "cel-anime-80s",
@@ -1383,11 +1903,21 @@
       "rendererId": "webgl",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "scifi-toon",
@@ -1409,11 +1939,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "midcentury-toon",
@@ -1435,11 +1975,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "comic-history",
@@ -1461,11 +2011,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "manga-panels",
@@ -1487,11 +2047,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "pixel-rpg",
@@ -1513,11 +2083,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "hd-2d",
@@ -1539,11 +2119,21 @@
       "rendererId": "threejs",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "microgame",
@@ -1565,11 +2155,21 @@
       "rendererId": "webgl",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "game-show",
@@ -1591,11 +2191,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "animation",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "ascii-crt",
@@ -1617,11 +2227,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "silent-film",
@@ -1643,11 +2263,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "backrooms",
@@ -1669,11 +2299,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "scratch-film",
@@ -1695,11 +2335,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "double-exposure",
@@ -1721,11 +2371,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "dark-keynote",
@@ -1747,11 +2407,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "living-screencast",
@@ -1797,11 +2467,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "desktop-flythrough",
@@ -1823,11 +2503,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "spreadsheet",
@@ -1849,11 +2539,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "one-bit-dither",
@@ -1875,11 +2575,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "circuit-board",
@@ -1901,11 +2611,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "firefly-pointillism",
@@ -1927,11 +2647,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported browser port (not the original Python renderer); runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "browser-port",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "flow-field",
@@ -1953,11 +2683,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster); NOAA/CMA IBTrACS data cited per WMO Res. 40",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "oscilloscope-math",
@@ -1979,11 +2719,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported browser port (not the original Python renderer); runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "browser-port",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "neon-tubes",
@@ -2005,11 +2755,21 @@
       "rendererId": "webgl",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "brick-toy",
@@ -2031,11 +2791,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Original lamp, tea set and walnut textures restored; photo_studio_loft_hall_2k.hdr still required.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "paper-popup",
@@ -2057,11 +2827,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Original lamp, tea set and walnut textures restored; HDR, plant, clock and original font subsets still require preparation.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "tilt-shift",
@@ -2083,11 +2863,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "lowpoly-island",
@@ -2109,11 +2899,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Original Josefin Sans and Quicksand font files still require preparation.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "glass-product",
@@ -2135,11 +2935,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "memphis-diorama",
@@ -2161,11 +2971,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Memphis Diorama by EianLu, in Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "isometric-picture-book",
@@ -2187,11 +3007,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "crayon-world",
@@ -2213,11 +3043,21 @@
       "rendererId": "threejs",
       "relevantSkill": "cinematography",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Crayon World 3D by 2nd1st, in Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "satellite-briefing",
@@ -2239,11 +3079,21 @@
       "rendererId": "webgl",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "briefing-board",
@@ -2265,11 +3115,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "lidar-survey",
@@ -2291,11 +3151,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "microscope",
@@ -2317,11 +3187,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "archive-lighttable",
@@ -2343,11 +3223,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Eleven original archive plates/masks still require upstream tools/prep.py.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "partial-audit",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": true
+      }
     },
     {
       "id": "security-xray",
@@ -2369,11 +3259,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "dark-documentary",
@@ -2395,11 +3295,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "thermal-camera",
@@ -2421,11 +3331,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "dataviz",
@@ -2447,11 +3367,21 @@
       "rendererId": "canvas2d",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "white-model",
@@ -2473,11 +3403,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "data-physical",
@@ -2499,11 +3439,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster); NOAA/CMA IBTrACS data cited per WMO Res. 40",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "transit-map",
@@ -2525,11 +3475,21 @@
       "rendererId": "webgl",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "map-explainer",
@@ -2551,11 +3511,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     },
     {
       "id": "pip-simulation",
@@ -2577,11 +3547,21 @@
       "rendererId": "threejs",
       "relevantSkill": "director",
       "status": "browser-adapted",
-      "browserCompatibility": "Playable in browser (upstream MIT engine via Cinema Studio iframe adapter)",
-      "exportCompatibility": "WebCodecs H.264 MP4 export ready (video-only; upstream voice/music excluded)",
+      "browserCompatibility": "Imported original-source browser entry; runtime validation pending.",
+      "exportCompatibility": "Unverified; supported frame capture and actual H.264 encode must pass separately. Original soundtrack not included.",
       "license": "MIT (demo code); CC BY 4.0 (poster)",
       "attribution": "Lemo-Opuscar by Lemomo (LemoLab)",
-      "notes": "Runs the original upstream MIT browser renderer verbatim inside Cinema Studio with deterministic playback and WebCodecs MP4 export."
+      "notes": "Imported entry; strict runtime diagnostics enabled. Asset completeness, visual fidelity, seeking and MP4 have not been verified.",
+      "runtimeStatus": {
+        "source": "imported",
+        "assets": "unverified",
+        "preview": "unverified",
+        "seeking": "unverified",
+        "capture": "unverified",
+        "mp4": "unverified",
+        "audio": "original-not-bundled",
+        "pilot": false
+      }
     }
   ]
 }

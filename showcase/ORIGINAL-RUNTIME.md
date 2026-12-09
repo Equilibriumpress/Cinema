@@ -1,0 +1,36 @@
+# Original Cinema Runtime 2.0
+
+## Status
+
+98 imported entries, 1 rights-restricted entry. All imported entries are explicitly unverified for actual browser playback, seeking, capture and H.264 encoding. Three are browser ports rather than the original Python engines. No false procedural asset replacements.
+
+## Recovery pilot
+
+- bauhaus-shapes: Jost restored; original Noto Sans SC subset still missing.
+- swiss-motion: Archivo, UnifrakturMaguntia and DM Serif Display restored from Google Fonts (current distributed versions).
+- text-flash-cuts: Source imported; runtime asset and frame validation pending.
+- flat-space-explainer: SVG source imported; font fidelity and capture validation pending.
+- pen-plotter: Source imported; runtime dependency validation pending.
+- blueprint: Architects Daughter, B612, B612 Mono and Allura restored from Google Fonts.
+- brick-toy: Original lamp, tea set and walnut textures restored; photo_studio_loft_hall_2k.hdr still required.
+- lowpoly-island: Original Josefin Sans and Quicksand font files still require preparation.
+- paper-popup: Original lamp, tea set and walnut textures restored; HDR, plant, clock and original font subsets still require preparation.
+- archive-lighttable: Eleven original archive plates/masks still require upstream tools/prep.py.
+- watercolor: Original fonts and runtime assets require audit.
+- risograph: Original fonts and runtime assets require audit.
+
+## One-time preparation, outside deployment
+
+Run `npm run originals:audit` for the partial known-path audit. Exit 2 means known files are missing, not that all other files are verified. No tests or asset generation run in Pages Actions.
+
+For CC0 Poly Haven resources, run `npm run originals:prepare -- --polyhaven` in a network-enabled checkout. This downloads the 2k original-named HDRIs and the 1k plant/clock glTFs with included files, stores SHA-256 provenance, and never substitutes empty models.
+
+For prepared upstream fonts and archive plates, clone the pinned upstream commit `439b98af08b04400f8fd8a8dd19cd773c0c96532`. Follow the upstream demo build scripts for visual preparation only, not the full film build. Archive Lighttable specifically uses the LOC master scans and Wikimedia telegram, then tools/prep.py; see its build.sh and CREDITS. Do not copy restricted audio or arbitrary media. Run `npm run originals:prepare -- --source /absolute/path/to/that/checkout` to copy only the explicit allowlisted paths. Inspect the assets, their license notices and generated SHA-256 report before committing. Font license notices must accompany any newly prepared fonts. The script does not invoke upstream shell or Python automatically. Commit the prepared files once; regular builds only publish the static studio.
+
+## Browser verification
+
+Open each pilot in the Original Showcase, wait for the real READY signal, check the diagnostics, inspect opening, middle, late and end frames, seek back to the opening, play twice, and compare the resulting PNG with the visible preview. Test a real MP4 export in a supported browser, then review the exported frames. Record browser/version, time range, source identity, frame errors, asset warnings and actual result. A successfully opened iframe is not proof of a correct film. Unsupported mixed DOM capture must fail clearly rather than produce a blank export.
+
+## Implementation boundary
+
+The current changes are source-level and asset transfer verification only. The runtime has not been exercised in a live browser by the implementing agent; no complete MP4 or visual fidelity certification is asserted.

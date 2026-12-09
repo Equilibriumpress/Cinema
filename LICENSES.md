@@ -61,3 +61,7 @@ Per upstream `LICENSE` and `REUSE.toml`, the following upstream materials are **
 - **React, Vite, Tailwind CSS, Lucide Icons, Motion**: MIT / ISC Licenses.
 - **Subsetted Demo Fonts** inside `public/upstream/core/fonts/` and `public/upstream/demos/*/fonts/`: SIL Open Font License 1.1 (OFL-1.1) / Apache-2.0 as preserved in upstream `core/fonts/OFL.md`.
 - **Studio Web Fonts** (`Bricolage Grotesque`, `Fraunces`, `Plus Jakarta Sans`, `JetBrains Mono`): SIL Open Font License 1.1 (Google Fonts).
+
+## Original Runtime 2.0 restoration
+
+The lamp, tea set and walnut texture files were transferred byte-for-byte from the pinned upstream commit (matching Git blob SHA). Poly Haven CC0-1.0 attribution is listed in `public/upstream/core/assets/polyhaven/SOURCES.md`. Current Google Fonts distribution files for Jost, Archivo, UnifrakturMaguntia, DM Serif Display, Architects Daughter, B612, B612 Mono and Allura were imported unmodified, with matching Git blob SHA and corresponding OFL-1.1 notices in the demo font directories. They are the named families, not a claim of identical historic subsets. The original upstream HDRI and archive plates are not yet present. The old placeholder shim was removed; preceding compatibility and asset statements describe the earlier import, not verified runtime results.
