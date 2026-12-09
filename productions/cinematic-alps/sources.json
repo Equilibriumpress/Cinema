@@ -1,0 +1,54 @@
+{
+  "photos": [
+    {
+      "id": "mont-blanc",
+      "title": "Mont Blanc",
+      "author": "LiseFaron",
+      "license": "CC0-1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mont-Blanc.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Mont-Blanc.jpg",
+      "width": 4896,
+      "height": 2752,
+      "sha1": null
+    },
+    {
+      "id": "matterhorn",
+      "title": "Matterhorn",
+      "author": "Alarris2",
+      "license": "CC-BY-4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_The_Matterhorn_from_Gornergrat_Railway.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/View_of_The_Matterhorn_from_Gornergrat_Railway.jpg",
+      "width": 5184,
+      "height": 3888,
+      "sha1": "a73ff417a4e209c970f829d4de0b3893bf35d4b7"
+    },
+    {
+      "id": "aletsch",
+      "title": "Aletsch Glacier",
+      "author": "Ka23 13",
+      "license": "CC-BY-4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aletschgletscher_20130701_100352.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Aletschgletscher_20130701_100352.jpg",
+      "width": 3568,
+      "height": 2000,
+      "sha1": "7823bde17278be1fe77395e3df65fea042dba41e"
+    }
+  ],
+  "terrain": {
+    "zoom": 9,
+    "minX": 265,
+    "maxX": 267,
+    "minY": 180,
+    "maxY": 182,
+    "bounds": [
+      265.3,
+      180.9,
+      267.8,
+      182.8
+    ],
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium",
+    "source": "https://registry.opendata.aws/terrain-tiles/",
+    "license": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "verticalExaggeration": 4.5
+  }
+}

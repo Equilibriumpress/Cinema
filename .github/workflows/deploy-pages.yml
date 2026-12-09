@@ -35,6 +35,8 @@ jobs:
         env:
           VITE_BASE_PATH: "./"
         run: npm run build
+      - name: Package licensed landscape media into static site
+        run: node scripts/prepare-landscape-assets.mjs --dist --allow-partial
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

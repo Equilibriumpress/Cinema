@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cinematic-alps",
+  "code": "CIN-15",
+  "title": "Cinematic Alps",
+  "subtitle": "Mont Blanc · Matterhorn · Aletsch Glacier",
+  "description": "A landscape film with genuine Alpine photography, real regional terrain and original ambient music.",
+  "seriesId": "cinema-landscapes",
+  "episodeNumber": 1,
+  "styleId": "map-explainer",
+  "styleName": "Photographic Landscape Cinema",
+  "rendererId": "canvas2d",
+  "duration": 60,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 29,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "mont-blanc",
+      "title": "Cinematic Alps",
+      "start": 0,
+      "end": 11,
+      "summary": "Mont Blanc, with a restrained extracted foreground plane."
+    },
+    {
+      "id": "relief",
+      "title": "The Western Alps",
+      "start": 11,
+      "end": 25,
+      "summary": "Regional orbit of real elevation data with geographic landmark markers."
+    },
+    {
+      "id": "matterhorn",
+      "title": "Matterhorn",
+      "start": 25,
+      "end": 38,
+      "summary": "Photographic push toward the summit from Gornergrat."
+    },
+    {
+      "id": "aletsch",
+      "title": "Aletsch Glacier",
+      "start": 38,
+      "end": 51,
+      "summary": "Slow photographic traverse of the glacier."
+    },
+    {
+      "id": "finale",
+      "title": "Three landscapes. One mountain range.",
+      "start": 51,
+      "end": 60,
+      "summary": "Return to geographic relief from a higher viewpoint."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original ambient chamber score."
+  },
+  "assets": [
+    {
+      "path": "landscapes/cinematic-alps/mont-blanc.jpg",
+      "type": "texture",
+      "author": "LiseFaron",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "landscapes/cinematic-alps/matterhorn.jpg",
+      "type": "texture",
+      "author": "Alarris2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "landscapes/cinematic-alps/aletsch.jpg",
+      "type": "texture",
+      "author": "Ka23 13",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "landscapes/cinematic-alps/terrain/",
+      "type": "data",
+      "author": "Mapzen / AWS Terrain Tiles",
+      "license": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 10000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Photographs CC0 and CC BY 4.0; terrain source-specific terms; original score",
+    "attribution": "See CREDITS.md and sources.json"
+  }
+}

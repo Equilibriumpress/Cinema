@@ -12,7 +12,8 @@
     "originals:audit": "node scripts/prepare-original-assets.mjs",
     "originals:prepare": "node scripts/prepare-original-assets.mjs --prepare",
     "originals:compatibility": "node scripts/audit-originals.mjs",
-    "originals:scan": "node scripts/scan-original-dependencies.mjs"
+    "originals:scan": "node scripts/scan-original-dependencies.mjs",
+    "landscapes:prepare": "node scripts/prepare-landscape-assets.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

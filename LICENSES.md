@@ -77,3 +77,6 @@ The Swiss Design Story copies Swiss Motion's MIT ease.js unchanged. Inside Archi
 ## Cinema Masters 4–6
 
 Shared upstream core/lib.js is copied unchanged. Flow Field hash3 and Lowpoly Island hex2w are extracted with MIT attribution. The phosphor path helper derives from the existing Oscilloscope Math Canvas browser port, not the original Python engine. See productions/_shared/cinema-masters/UPSTREAM-LICENSE.md. All new scene models, shaders, textures (if any), captions and scores are original procedural material. No upstream media or soundtrack copied.
+
+## Cinema Landscapes / Cinematic Alps
+See productions/cinematic-alps/CREDITS.md and sources.json for photograph creators, CC0 / CC BY 4.0 terms and source-specific Mapzen/AWS terrain attribution. Code and score are MIT, not the licensed images. Static publication validates file signatures, published SHA-1 where available and reports SHA-256. No generated imagery.

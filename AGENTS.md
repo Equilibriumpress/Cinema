@@ -158,3 +158,6 @@ Read skills/cinema-advanced-motion/SKILL.md for shader, macro, terrain or shared
 ## Cinema 4.0 cinematography
 
 Read skills/cinema-cinematography-4/SKILL.md and productions/_shared/cinema-masters/README.md. Choose effects per scene. Keep the same native renderer for preview and capture; no CSS-only export effects. Use direct renderer fallback if HDR target unavailable, record it in diagnostics. Photo compositor requires separately prepared licensed local plates. No new Actions.
+
+## Cinema Landscapes
+Read skills/cinema-landscape/SKILL.md. Real licensed photos and geographic terrain only. For local development run npm run landscapes:prepare. Existing Pages publication packages local media and records asset-status.json; missing assets fail only the dependent film. No extra workflow. Keep status in-review until rendered evidence.

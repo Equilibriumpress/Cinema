@@ -1,0 +1,41 @@
+{
+  "publishTitle": "Cinematic Alps | Mont Blanc, Matterhorn & Aletsch Glacier in 60 Seconds",
+  "shortDescription": "Three Alpine landscapes, real photography and 3D relief.",
+  "longDescription": "A cinematic journey through the Western Alps, from Mont Blanc to the Matterhorn and Aletsch Glacier. Genuine photos, geographic relief and original ambient music.\n\nPhoto credits (cropped and animated; Mont Blanc foreground mask):\nMont Blanc — LiseFaron (CC0-1.0) https://commons.wikimedia.org/wiki/File:Mont-Blanc.jpg\nMatterhorn — Alarris2 (CC-BY-4.0) https://commons.wikimedia.org/wiki/File:View_of_The_Matterhorn_from_Gornergrat_Railway.jpg\nAletsch Glacier — Ka23 13 (CC-BY-4.0) https://commons.wikimedia.org/wiki/File:Aletschgletscher_20130701_100352.jpg\nCC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nCC0: https://creativecommons.org/publicdomain/zero/1.0/\nTerrain: Mapzen / AWS Terrain Tiles, https://registry.opendata.aws/terrain-tiles/ ; attribution https://github.com/tilezen/joerd/blob/master/docs/attribution.md . Vertical exaggeration 4.5×.",
+  "tags": [
+    "Alps",
+    "Mont Blanc",
+    "Matterhorn",
+    "Aletsch Glacier",
+    "Swiss Alps",
+    "French Alps",
+    "mountain cinematography",
+    "3D terrain",
+    "landscape film",
+    "Cinema Landscapes"
+  ],
+  "category": "Travel & Events",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Cinematic Alps"
+    },
+    {
+      "time": "00:11",
+      "title": "The Western Alps"
+    },
+    {
+      "time": "00:25",
+      "title": "Matterhorn"
+    },
+    {
+      "time": "00:38",
+      "title": "Aletsch Glacier"
+    },
+    {
+      "time": "00:51",
+      "title": "Three landscapes. One mountain range."
+    }
+  ]
+}

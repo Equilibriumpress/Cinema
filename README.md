@@ -102,3 +102,6 @@ Cinema Masters now has six episodes. Episodes 4–6 reuse shared native Three.js
 ## Cinema 4.0 — Cinematic Quality Upgrade
 
 All six Masters films received a source-level director pass. The five 3D films use a shared bounded HDR finish (depth-aware focus, local highlight diffusion, grade and grain) with direct rendering fallback, and selected films use procedural micro-surfaces and shadow lighting. Swiss Motion remains clean 2D with chapter wipes. A separate local-photo parallax module is ready for properly licensed plates; no new photo assets have been added. Quality Lab samples chapter boundaries and thumbnail evidence for own productions. Full browser and MP4 review is still required. No extra Actions or backend.
+
+## Cinema 4.1 — Cinema Landscapes
+CIN-15 Cinematic Alps uses three credited Wikimedia photos and a nine-tile real Mapzen/AWS DEM. npm run landscapes:prepare downloads static media for local development. The existing Pages workflow packages media into dist and records landscapes/cinematic-alps/asset-status.json. Missing media is explicit and unrelated films remain available. No AI imagery, backend or extra workflow. Full browser and MP4 review pending.

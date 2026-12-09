@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cinema-landscapes",
+  "title": "Cinema Landscapes",
+  "tagline": "Real landscapes, seen in motion.",
+  "description": "Short landscape films with genuine photography, geographic relief and original scores.",
+  "styleId": "map-explainer",
+  "styleName": "Photographic Landscape Cinema",
+  "rendererId": "canvas2d",
+  "aspectRatio": "16:9",
+  "defaultResolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "identity": {
+    "accentColor": "#d8c49b",
+    "paperTone": "#f5f2e9",
+    "inkTone": "#10212c",
+    "displayFont": "Georgia",
+    "bodyFont": "sans-serif"
+  },
+  "thumbnailGuidelines": {
+    "composition": "Full-bleed recognizable location, restrained title.",
+    "aspectRatio": "16:9",
+    "overlayRule": "Keep title in clear negative space."
+  },
+  "narrativeFormat": [
+    "Immediate landscape reveal",
+    "Geographic context",
+    "Two contrasting photographic locations",
+    "Regional closing view"
+  ],
+  "publicationTemplate": {
+    "titlePattern": "{Title} | Cinema Landscapes",
+    "tags": [
+      "cinema landscapes",
+      "landscape film",
+      "travel",
+      "photography"
+    ]
+  },
+  "license": "MIT code, individual media licenses"
+}
