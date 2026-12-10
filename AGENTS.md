@@ -182,3 +182,7 @@ Read skills/cinema-travel/SKILL.md. Shared geographic/travel.ts drives portrait 
 
 ## Geographic Fidelity R2
 Read docs/GEOGRAPHIC-FIDELITY.md and the geographic-asset-director, terrain-cinematography, city-cinema-director and road-cinema-director skills. Keep baseline and revised productions distinct. Do not equate enlarged texture dimensions with sensor detail. Check publication reports and actual native matched captures before declaring quality improvement. No extra Actions.
+
+## Technique Library 5.0
+
+For hybrid productions or transferring film techniques, read `skills/cinema-technique-library/SKILL.md` and `showcase/technique-library.json`. Distinguish shared native code from upstream reference-only techniques. Reuse typed recipes without changing the existing series identity. The dedicated `#/techniques` library is a reference view, not a new production registry.

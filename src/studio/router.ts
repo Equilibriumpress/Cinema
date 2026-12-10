@@ -4,6 +4,7 @@ export type StudioRoute =
   | { view: 'dashboard' }
   | { view: 'showcase' }
   | { view: 'engine-lab' }
+  | { view: 'techniques' }
   | { view: 'styles' }
   | { view: 'custom-styles' }
   | { view: 'series'; seriesId?: string }
@@ -18,6 +19,7 @@ export function parseHashRoute(rawHash: string): StudioRoute {
 
   if (parts[0] === 'engine-lab') return { view: 'engine-lab' };
   if (parts[0] === 'showcase') return { view: 'showcase' };
+  if (parts[0] === 'techniques') return { view: 'techniques' };
   if (parts[0] === 'styles') return { view: 'styles' };
   if (parts[0] === 'custom-styles') return { view: 'custom-styles' };
   if (parts[0] === 'series') return { view: 'series', seriesId: parts[1] };
@@ -37,6 +39,8 @@ export function routeToHash(route: StudioRoute): string {
       return '#/engine-lab';
     case 'showcase':
       return '#/showcase';
+    case 'techniques':
+      return '#/techniques';
     case 'styles':
       return '#/styles';
     case 'custom-styles':

@@ -200,7 +200,7 @@ def prepare_production(config,root,production):
     if "travel" in config:
         travel=config["travel"]
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-            photos=list(pool.map(lambda stop:prepare_photo(stop,root),travel["stops"]))
+            photos=list(pool.map(lambda stop:prepare_photo(stop,root),travel["stops"]+travel.get("editorialPhotos",[])))
         report["photos"]=photos;report["complete"]=report["complete"] and all(p["status"]=="ready" for p in photos)
         report["route"]=prepare_route(travel,root,config["maps"][0]["bounds"])
         report["buildings"]=prepare_buildings(travel,root)

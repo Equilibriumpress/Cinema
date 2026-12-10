@@ -15,6 +15,7 @@ import { useStudioRoute, type StudioRoute } from './studio/router';
 import { DashboardView } from './studio/DashboardView';
 import { ShowcaseView } from './studio/ShowcaseView';
 import { EngineLabView } from './studio/EngineLabView';
+import { TechniqueLibraryView } from './studio/TechniqueLibraryView';
 import { engines } from './studio/engineLabModel';
 import { StyleLibraryView } from './studio/StyleLibraryView';
 import { CustomStylesView } from './studio/CustomStylesView';
@@ -43,6 +44,7 @@ const NAV_ITEMS: NavItem[] = [
     count: studioRegistry.upstream.showcaseCounts.browserAdapted,
   },
   { id: 'engine-lab', label: 'Original Engine Lab', icon: Sparkles, count: engines.length },
+  { id: 'techniques', label: 'Technique Library', icon: Layers },
   { id: 'styles', label: 'Style Library', icon: Palette, count: studioRegistry.upstream.styles.length },
   { id: 'custom-styles', label: 'Custom Styles', icon: Sparkles, count: studioRegistry.customStyles.length },
   { id: 'skills', label: 'Skills & Docs', icon: BookOpen },
@@ -173,6 +175,7 @@ export default function App() {
           {route.view === 'series' && <SeriesView seriesId={route.seriesId} onNavigate={handleNav} />}
           {route.view === 'showcase' && <ShowcaseView onNavigate={handleNav} />}
           {route.view === 'engine-lab' && <EngineLabView onNavigate={handleNav} />}
+          {route.view === 'techniques' && <TechniqueLibraryView onNavigate={handleNav} />}
           {route.view === 'styles' && <StyleLibraryView onNavigate={handleNav} />}
           {route.view === 'custom-styles' && <CustomStylesView onNavigate={handleNav} />}
           {route.view === 'skills' && <SkillsDocsView initialDocId={route.docId} />}

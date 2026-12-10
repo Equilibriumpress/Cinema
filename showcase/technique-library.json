@@ -1,0 +1,116 @@
+{
+  "version": "5.0.0",
+  "upstreamCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "techniques": [
+    {
+      "id": "geographic",
+      "title": "Geographic Cinema",
+      "description": "Globe, relief and geographic camera",
+      "status": "Shared native module",
+      "module": "productions/_shared/geographic/travel.ts",
+      "production": "lisbon-geographic-city-r3",
+      "upstream": "map-explainer",
+      "series": "Open Road · Travel Routes · City Breaks",
+      "parameters": "distance, tilt, bearings, globeBlend"
+    },
+    {
+      "id": "archive",
+      "title": "Archive Cinema",
+      "description": "Intact dated archive plate and light-table reveal",
+      "status": "New native module",
+      "module": "productions/_shared/techniques/editorial.ts",
+      "production": "edinburgh-city-through-time",
+      "upstream": "archive-lighttable",
+      "series": "Behind the Music · Cities Through Time",
+      "parameters": "margin, date, label, catalog"
+    },
+    {
+      "id": "photography",
+      "title": "Photographic Depth",
+      "description": "Single-photo crop and separately prepared multi-plane compositor",
+      "status": "Module available; multi-plane film pending",
+      "module": "productions/_shared/cinema-masters/photographic.ts",
+      "production": "edinburgh-city-through-time",
+      "upstream": "double-exposure",
+      "series": "Open Road · Behind the Music",
+      "parameters": "depth, travelX, travelY, zoom"
+    },
+    {
+      "id": "science",
+      "title": "Scientific Cinema",
+      "description": "Deterministic seeded flow and signal visualization",
+      "status": "Shared native module",
+      "module": "productions/_shared/cinema-masters/flow-seeds.js",
+      "production": "the-architecture-of-thought",
+      "upstream": "flow-field",
+      "series": "The Human Mind · The Human Side",
+      "parameters": "seed, field strength, signal timing"
+    },
+    {
+      "id": "architecture",
+      "title": "Architectural Models",
+      "description": "Real footprint extrusion and camera-based visibility",
+      "status": "Shared native module",
+      "module": "productions/_shared/geographic/travel-route.ts",
+      "production": "edinburgh-city-through-time",
+      "upstream": "white-model",
+      "series": "City Breaks · Inside Architecture",
+      "parameters": "building limits, reveal window, distance"
+    },
+    {
+      "id": "mechanism",
+      "title": "Mechanism Cinema",
+      "description": "Mechanical geometry and synchronized movement",
+      "status": "Production reference; extract further",
+      "module": "productions/the-art-of-time/gears.js",
+      "production": "the-art-of-time",
+      "upstream": "precise-mechanism",
+      "series": "Why Things Work · Explain the Song",
+      "parameters": "phase, ratio, component timing"
+    },
+    {
+      "id": "print",
+      "title": "Printed Cinema",
+      "description": "Screen print, engraving and layered illustration",
+      "status": "Upstream reference; native extraction pending",
+      "module": "styles/upstream/catalog.json",
+      "production": null,
+      "upstream": "silkscreen-poster",
+      "series": "Living Travel Posters · Dutch Tile Stories",
+      "parameters": "palette, layer order, reveal pace"
+    },
+    {
+      "id": "paper",
+      "title": "Paper Cinema",
+      "description": "Paper layering, depth and fold choreography",
+      "status": "Production reference; extract further",
+      "module": "productions/amsterdam-in-paper/render.ts",
+      "production": "amsterdam-in-paper",
+      "upstream": "paper-popup",
+      "series": "Paper Journeys · Illustrated Museum",
+      "parameters": "fold, paper palette, camera"
+    },
+    {
+      "id": "miniature",
+      "title": "Miniature Cinema",
+      "description": "Scale-model scene staging and focus",
+      "status": "Upstream reference; native extraction pending",
+      "module": "styles/upstream/catalog.json",
+      "production": null,
+      "upstream": "tilt-shift",
+      "series": "Railway Journeys · City Breaks",
+      "parameters": "camera, aperture, model scale"
+    },
+    {
+      "id": "montage",
+      "title": "City Symphony / Montage",
+      "description": "Two authentic plates with deterministic crossfade",
+      "status": "New native module",
+      "module": "productions/_shared/techniques/editorial.ts",
+      "production": "edinburgh-city-through-time",
+      "upstream": "city-symphony",
+      "series": "City Breaks · Archive Cinema",
+      "parameters": "split, blend, alternateId"
+    }
+  ]
+}

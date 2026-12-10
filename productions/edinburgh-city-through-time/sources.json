@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "world": {
+    "path": "geographic/world-land.geojson",
+    "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson",
+    "blobSha": "04811d72fff2701ec67587e30ad8942675b511e3",
+    "license": "Public domain"
+  },
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "verticalExaggeration": 1.55
+  },
+  "imagery": {
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "license": "CC BY 4.0 (2016 layer)",
+    "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)",
+    "use": "Cropped, color-graded, relief-shaded single-purpose film surfaces only; no source tile archive or tile service."
+  },
+  "maps": [
+    {
+      "id": "regional",
+      "bounds": [
+        -3.85,
+        55.7,
+        -2.72,
+        56.17
+      ],
+      "zoom": 11,
+      "grid": 257,
+      "textureWidth": 1536
+    },
+    {
+      "id": "local",
+      "bounds": [
+        -3.255,
+        55.916,
+        -3.14,
+        55.978
+      ],
+      "zoom": 14,
+      "grid": 513,
+      "textureWidth": 1536
+    }
+  ],
+  "travel": {
+    "mode": "city",
+    "country": "SCOTLAND",
+    "title": "Edinburgh",
+    "subtitle": "A City Through Time",
+    "accent": "#f0bc78",
+    "routeMode": "none",
+    "stops": [
+      {
+        "id": "castle",
+        "name": "Edinburgh Castle",
+        "lon": -3.2006,
+        "lat": 55.9486,
+        "caption": "A fortress above the Old Town.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Edinburgh_Castle_from_Princes_Street_Gardens_(1).jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Princes_Street_Gardens_(1).jpg",
+          "author": "Nilfanion",
+          "license": "CC BY-SA 3.0",
+          "focus": [
+            0.5,
+            0.42
+          ]
+        }
+      },
+      {
+        "id": "archive",
+        "name": "Waverley Bridge",
+        "lon": -3.1919,
+        "lat": 55.9519,
+        "caption": "Old Town, photographed c. 1870–1890.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Gezicht_op_Old_Town_en_Waverley_Bridge_in_Edinburgh%2C_RP-F-F00877-C.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Old_Town_en_Waverley_Bridge_in_Edinburgh%2C_RP-F-F00877-C.jpg",
+          "author": "JP / Rijksmuseum (RP-F-F00877-C)",
+          "license": "CC0 1.0",
+          "focus": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "id": "royal-mile",
+        "name": "Royal Mile",
+        "lon": -3.1909,
+        "lat": 55.9496,
+        "caption": "The historic spine of the Old Town.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Edinburgh_Royal_Mile.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Royal_Mile.jpg",
+          "author": "ewanmcandrew",
+          "license": "CC0 1.0",
+          "focus": [
+            0.5,
+            0.49
+          ]
+        }
+      },
+      {
+        "id": "christmas",
+        "name": "Christmas in Edinburgh",
+        "lon": -3.1937,
+        "lat": 55.95216,
+        "caption": "Winter lights in Princes Street Gardens.",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/PXL_20241213_212618387.LONG_EXPOSURE-28.COVER_East_Princes_Street_Gardens_Christmas_Festival_Edinburgh_UK.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:PXL_20241213_212618387.LONG_EXPOSURE-28.COVER_East_Princes_Street_Gardens_Christmas_Festival_Edinburgh_UK.jpg",
+          "author": "Sourabh.biswas003",
+          "license": "CC BY-SA 4.0",
+          "focus": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ],
+    "editorialPhotos": [
+      {
+        "id": "christmas-alt",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/PXL_20241213_212618387.LONG_EXPOSURE-20.COVER_East_Princes_Street_Gardens_Christmas_Festival_Edinburgh_UK.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:PXL_20241213_212618387.LONG_EXPOSURE-20.COVER_East_Princes_Street_Gardens_Christmas_Festival_Edinburgh_UK.jpg",
+          "author": "Sourabh.biswas003",
+          "license": "CC BY-SA 4.0",
+          "focus": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ],
+    "buildings": {
+      "bounds": [
+        -3.207,
+        55.944,
+        -3.185,
+        55.956
+      ],
+      "focus": [
+        -3.197,
+        55.949
+      ],
+      "maxFeatures": 1200
+    }
+  }
+}

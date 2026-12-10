@@ -129,3 +129,7 @@ Two vertical pilots (Lisbon CIN-17, Dolomites CIN-18) use shared geographic came
 
 ## Travel Cinema Geographic Fidelity R2
 Separate R2 editions preserve the R1 films. Higher native source sampling, 257/513 DEM grids, four destination texture patches, baked terrain lighting and inferred water masks, bounded GPU profiles and Geographic Quality Lab. See docs/GEOGRAPHIC-FIDELITY.md.
+
+## Cinema Technique Library 5.0
+
+Open `#/techniques` for ten technique entries with native/reference distinctions, production and original film links, source paths and recipe parameters. CIN-23 Edinburgh is the first integrated benchmark, with new opt-in archive and photographic montage helpers. See `docs/TECHNIQUE-LIBRARY-5.md` and `skills/cinema-technique-library/SKILL.md`. Browser and complete MP4 review pending. Existing Pages workflow only.

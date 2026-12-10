@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "edinburgh-city-through-time",
+  "code": "CIN-23",
+  "title": "Edinburgh: A City Through Time",
+  "subtitle": "From Castle Rock to Christmas lights",
+  "description": "A 90-second geographic and archival city film: Edinburgh Castle, a nineteenth-century photograph, the Royal Mile and winter lights.",
+  "seriesId": "geographic-city-cinema",
+  "episodeNumber": 4,
+  "styleId": "map-explainer",
+  "styleName": "Geographic City Cinema · Technique Library 5.0",
+  "rendererId": "threejs",
+  "duration": 90,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 0.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "arrival",
+      "title": "Edinburgh",
+      "start": 0,
+      "end": 13,
+      "summary": "Castle photograph to globe and Scottish relief."
+    },
+    {
+      "id": "castle",
+      "title": "Castle Rock",
+      "start": 13,
+      "end": 23,
+      "summary": "Terrain and OSM building reveal."
+    },
+    {
+      "id": "archive",
+      "title": "Edinburgh in the 19th century",
+      "start": 23,
+      "end": 35,
+      "summary": "A genuine albumen print on an archive light table."
+    },
+    {
+      "id": "old-town",
+      "title": "Back to the Old Town",
+      "start": 35,
+      "end": 48,
+      "summary": "Return to the geographic city model."
+    },
+    {
+      "id": "royal-mile",
+      "title": "Royal Mile",
+      "start": 48,
+      "end": 63,
+      "summary": "Street photography with restrained optical crop."
+    },
+    {
+      "id": "christmas",
+      "title": "Christmas in Edinburgh",
+      "start": 63,
+      "end": 80,
+      "summary": "Two distinct December 2024 photographs."
+    },
+    {
+      "id": "finale",
+      "title": "Edinburgh",
+      "start": 80,
+      "end": 90,
+      "summary": "Return to the complete city overview."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural winter score"
+  },
+  "assets": [
+    {
+      "path": "geographic/world-land.geojson",
+      "type": "data",
+      "author": "Natural Earth",
+      "license": "Public domain"
+    },
+    {
+      "path": "geographic/edinburgh-city-through-time/",
+      "type": "data",
+      "author": "AWS Terrain Tiles; EOX; OpenStreetMap contributors",
+      "license": "Source-specific terms; see CREDITS.md"
+    },
+    {
+      "path": "geographic/edinburgh-city-through-time/photos/castle.jpg",
+      "type": "texture",
+      "author": "Nilfanion",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "path": "geographic/edinburgh-city-through-time/photos/archive.jpg",
+      "type": "texture",
+      "author": "JP / Rijksmuseum (RP-F-F00877-C)",
+      "license": "CC0 1.0"
+    },
+    {
+      "path": "geographic/edinburgh-city-through-time/photos/royal-mile.jpg",
+      "type": "texture",
+      "author": "ewanmcandrew",
+      "license": "CC0 1.0"
+    },
+    {
+      "path": "geographic/edinburgh-city-through-time/photos/christmas.jpg",
+      "type": "texture",
+      "author": "Sourabh.biswas003",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "geographic/edinburgh-city-through-time/photos/christmas-alt.jpg",
+      "type": "texture",
+      "author": "Sourabh.biswas003",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 10000000
+  },
+  "licensing": {
+    "code": "MIT; existing shared upstream MIT helpers",
+    "media": "Individual Commons licenses, Natural Earth public domain, terrain terms, EOX CC BY 4.0, OSM ODbL",
+    "attribution": "See CREDITS.md and sources.json"
+  }
+}

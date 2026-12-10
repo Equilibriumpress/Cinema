@@ -1,0 +1,49 @@
+{
+  "publishTitle": "Edinburgh: A City Through Time | Scotland in Winter",
+  "shortDescription": "Edinburgh Castle, the Royal Mile and Christmas lights, with real 3D terrain and a nineteenth-century photograph.",
+  "longDescription": "Explore Scotland’s capital from Castle Rock to the Royal Mile and Princes Street Gardens. See a Rijksmuseum photograph of Edinburgh from c. 1870–1890, then return to the city and its December 2024 Christmas lights. Which Scottish city should we explore next?\n\nPhoto credits (images resized, cropped and animated):\ncastle: Nilfanion · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Princes_Street_Gardens_(1).jpg\narchive: JP / Rijksmuseum (RP-F-F00877-C) · CC0 1.0 · https://commons.wikimedia.org/wiki/File:Gezicht_op_Old_Town_en_Waverley_Bridge_in_Edinburgh%2C_RP-F-F00877-C.jpg\nroyal-mile: ewanmcandrew · CC0 1.0 · https://commons.wikimedia.org/wiki/File:Edinburgh_Royal_Mile.jpg\nchristmas: Sourabh.biswas003 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:PXL_20241213_212618387.LONG_EXPOSURE-28.COVER_East_Princes_Street_Gardens_Christmas_Festival_Edinburgh_UK.jpg\nchristmas-alt: Sourabh.biswas003 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:PXL_20241213_212618387.LONG_EXPOSURE-20.COVER_East_Princes_Street_Gardens_Christmas_Festival_Edinburgh_UK.jpg\nMap credits: Natural Earth; AWS Terrain Tiles; EOxCloudless CC BY 4.0; © OpenStreetMap contributors ODbL.\nLicenses: https://creativecommons.org/licenses/by-sa/3.0/ https://creativecommons.org/licenses/by-sa/4.0/ https://creativecommons.org/publicdomain/zero/1.0/",
+  "tags": [
+    "Edinburgh",
+    "Scotland",
+    "Edinburgh Castle",
+    "Royal Mile",
+    "Edinburgh Christmas Market",
+    "Scotland travel",
+    "city guide",
+    "historical Edinburgh",
+    "3D map",
+    "winter travel"
+  ],
+  "category": "Travel & Events",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Edinburgh"
+    },
+    {
+      "time": "00:13",
+      "title": "Castle Rock"
+    },
+    {
+      "time": "00:23",
+      "title": "Edinburgh in the 19th century"
+    },
+    {
+      "time": "00:35",
+      "title": "Back to the Old Town"
+    },
+    {
+      "time": "00:48",
+      "title": "Royal Mile"
+    },
+    {
+      "time": "01:03",
+      "title": "Christmas in Edinburgh"
+    },
+    {
+      "time": "01:20",
+      "title": "Edinburgh"
+    }
+  ]
+}

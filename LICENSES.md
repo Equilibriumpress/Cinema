@@ -93,3 +93,7 @@ Natural Earth land GeoJSON (public domain), AWS Terrain Tiles (source-specific a
 
 ## Travel Cinema pilots
 Individual Wikimedia Commons photo credits in each CREDITS.md and prepared photo manifest. Crops/animation retain source license terms, including ShareAlike. OpenStreetMap-derived road geometry and buildings ODbL, attribution on screen. Terrain and imagery as Cinema Geographic.
+
+## Edinburgh: A City Through Time (CIN-23)
+
+Individual media provenance, source URLs and license terms are recorded in `productions/edinburgh-city-through-time/CREDITS.md` and `sources.json`. New editorial module is original MIT code. The underlying geographic engine and upstream MIT notices remain unchanged.

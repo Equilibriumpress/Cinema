@@ -7,6 +7,7 @@ import {buildGlobe,loadWorld} from './globe';
 import {geographicTrack,mapCamera,globeCamera} from './camera';
 import {getGeographicQuality,geographicProfiles} from './fidelity-profile';
 import {loadPhoto,makePhotoTransition,type PhotoPlate} from './travel-photo';
+import {drawArchive,montageMix,type EditorialRecipe} from '../techniques/editorial';
 import {directedTrack,shotAt,photoAt,followRoad,type TravelDirection} from './cinematography';
 import {loadDetailGrid} from './terrain';
 import {buildTravelRoute,buildCityBuildings,type PreparedRoute,type Building} from './travel-route';
@@ -40,7 +41,7 @@ function panel(c:CanvasRenderingContext2D,config:TravelConfig,t:number,title:str
  c.fillStyle='#394e59';c.fillRect(74,1870,932,3);c.fillStyle=config.accent;c.fillRect(74,1870,932*t/duration,3);
  c.restore();
 }
-export function createTravelRenderer(id:string,config:TravelConfig,options:{fidelity?:boolean;director?:TravelDirection}={}):ProductionRenderer{
+export function createTravelRenderer(id:string,config:TravelConfig,options:{fidelity?:boolean;director?:TravelDirection;editorial?:EditorialRecipe}={}):ProductionRenderer{
  let r:ProductionRenderer|null=null,disposed=false;const release:Array<()=>void>=[],notes:string[]=[];
  return {adapterId:'threejs',async initialize(ctx:RenderContext){
   disposed=false;const director=options.director,duration=director?.duration??60,arrivalEnd=director?.arrivalEnd??10,finaleStart=director?.finaleStart??54;const root='geographic/'+(director?.assetId??id)+'/';
@@ -49,9 +50,11 @@ export function createTravelRenderer(id:string,config:TravelConfig,options:{fide
   const patchAssets:Awaited<ReturnType<typeof loadMap>>[]=[];
   if(quality?.patches){for(const p of report.patches||[]){if(p.status!=='ready'){notes.push('Detail zone missing: '+p.id);continue;}try{patchAssets.push(await loadMap(root,p.id));}catch(e){notes.push('Detail zone unavailable: '+String(e));}}}
   const details:Awaited<ReturnType<typeof loadDetailGrid>>[]=[];let supplement:any=null;
-  if(director){try{supplement=await getJSON('geographic/'+id+'/asset-status.json');if(quality?.patches){for(const p of supplement.details||[]){if(p.status!=='ready'){notes.push('Detail DEM unavailable: '+p.id);continue;}try{details.push(await loadDetailGrid('geographic/'+id+'/',p.id));}catch(e){notes.push(String(e));}}}}catch(e){notes.push('R3 supplements unavailable: '+String(e));}}
+  if(director&&director.assetId!==id){try{supplement=await getJSON('geographic/'+id+'/asset-status.json');if(quality?.patches){for(const p of supplement.details||[]){if(p.status!=='ready'){notes.push('Detail DEM unavailable: '+p.id);continue;}try{details.push(await loadDetailGrid('geographic/'+id+'/',p.id));}catch(e){notes.push(String(e));}}}}catch(e){notes.push('R3 supplements unavailable: '+String(e));}}
   const photos=await Promise.all(config.stops.map(async stop=>{const x=report.photos?.find((p:{id:string})=>p.id===stop.id);return x?loadPhoto(root,x):null;}));
   photos.forEach((p,i)=>{if(!p)notes.push('Missing authentic photo: '+config.stops[i].name);});
+  const extraPhotos=new Map<string,PhotoPlate>();
+  for(const key of new Set(Object.values(options.editorial?.montage??{}).map(v=>v.alternateId))){const entry=report.photos?.find((p:{id:string})=>p.id===key);const plate=entry?await loadPhoto(root,entry):null;if(plate)extraPhotos.set(key,plate);else notes.push('Editorial photo unavailable: '+key);}
   let routeData:PreparedRoute|null=null,buildingData:Building[]=[];
   if(config.routeMode==='driving'){
    try{if(report.route?.status!=='ready')throw Error('Road geometry not prepared');const d=await getJSON(root+'route.json');if(!validRoute(d,config))throw Error('Invalid road geometry');routeData=d;}catch(e){notes.push('Road route unavailable: '+String(e));}
@@ -104,7 +107,7 @@ export function createTravelRenderer(id:string,config:TravelConfig,options:{fide
      if(t>=a&&t<=b){const w=windowAt(t,a,a+.55,b-.55,b);if(director)followRoad(pose,seg.locate,q,w);else{const [lon,lat]=seg.locate(q);pose.lon+=(lon-pose.lon)*w;pose.lat+=(lat-pose.lat)*w;}}
     });}
     if(director&&route){route.material.opacity=.95;route.setWidth(Math.max(.7,Math.min(2.4,pose.distance/(local*.55))));}
-    if(buildings){buildings.mesh.visible=pose.distance<local*1.5;buildings.material.opacity=.82*(1-smooth(pose.distance,local*.75,local*1.5));}
+    if(buildings){buildings.mesh.visible=pose.distance<local*1.5;buildings.material.opacity=.82*(1-smooth(pose.distance,local*.75,local*1.5))*(options.editorial?.buildingReveal?smooth(t,...options.editorial.buildingReveal):1);}
     pins.forEach((p,i)=>{p.material.opacity=i===current||t>=finaleStart?1:.6;p.mesh.scale.setScalar(i===current?1.22:1);});
     function drawWorld(isGlobe:boolean){
      globe.group.visible=isGlobe;map.group.visible=!isGlobe;s.hud.clearRect(0,0,W,H);
@@ -123,13 +126,17 @@ export function createTravelRenderer(id:string,config:TravelConfig,options:{fide
     else if(t<10){photoWeight=1-smooth(t,2.1,3.8);phase=t/3.8;}
     else if(t<54){photoWeight=windowAt(t,start+2.3,start+3.9,start+7.8,start+9.4);phase=(t-start-2.3)/7.1;}
     const pos:[number,number]=t<arrivalEnd?[W*.5,H*.44]:s.project(pins[current].p);
-    if(photo)drawPhoto(s.hud,photo,photoWeight,pos,phase,director?photoAt(director,t,step).mode:'iris');else photoWeight=0;
+    const archiveRecipe=step>=0&&step<stops.length?options.editorial?.archive?.[stop.id]:undefined;
+    const montageRecipe=step>=0&&step<stops.length?options.editorial?.montage?.[stop.id]:undefined;
+    const alternate=montageRecipe?extraPhotos.get(montageRecipe.alternateId):undefined;
+    const mix=montageRecipe&&alternate?montageMix(phase,montageRecipe):0;
+    if(photo){if(archiveRecipe)drawArchive(s.hud,photo,photoWeight,phase,archiveRecipe);else{drawPhoto(s.hud,photo,photoWeight,pos,phase,director?photoAt(director,t,step).mode:'iris');if(alternate&&mix>.001)drawPhoto(s.hud,alternate,photoWeight*mix,pos,phase,'dissolve');}}else if(alternate){drawPhoto(s.hud,alternate,photoWeight,pos,phase,'dissolve');}else photoWeight=0;
     const title=t<arrivalEnd||t>=finaleStart?config.title:stop.name;
     const copy=t<arrivalEnd?config.subtitle:t>=finaleStart?(director?.finalCopy??(config.mode==='road'?'Four stops through the mountains.':'Four views of a city shaped by the Tagus.')):(director?.shots[current].copy??stop.caption);
     let credit=t<(director?.globeBlend[1]??6.8)?'Natural Earth · '+creditMap:creditMap;
     if(route)credit+=' · © OpenStreetMap contributors / OSRM';
     if(buildings&&buildings.mesh.visible)credit+=' · © OSM · Heights partly estimated';
-    if(photo&&photoWeight>.01){const p=photo.credit;credit=p.author+' · '+p.license+(photoWeight<.999?' · '+credit:'');}
+    if(photoWeight>.01&&(photo||alternate)){const p=(alternate&&(!photo||mix>=.999)?alternate:photo!) .credit;const other=alternate&&photo&&mix>.001&&mix<.999?alternate.credit:null;credit=p.author+' · '+p.license+(other&&(other.author!==p.author||other.license!==p.license)?' / '+other.author+' · '+other.license:'')+(photoWeight<.999?' · '+credit:'');}
     panel(s.hud,config,t,title,copy,credit,photoWeight,step,route,duration,arrivalEnd,finaleStart,route?Math.min(1,distanceDone/route.total):0,Boolean(director));
    };
   },{logicalWidth:W,logicalHeight:H,supersampling:quality?.supersampling||1});await r.initialize(ctx);
