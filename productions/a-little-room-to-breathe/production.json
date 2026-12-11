@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "a-little-room-to-breathe",
+  "code": "CIN-AS-05",
+  "title": "A Little Room to Breathe",
+  "subtitle": "Storybook Character Film · animeStudio",
+  "description": "An original illustrated short about slowing down and doing one thing at a time, inspired by the quiet everyday scenes of the supplied visual reference.",
+  "seriesId": null,
+  "styleId": "storybook-animestudio",
+  "styleName": "Storybook Character Cinema",
+  "rendererId": "canvas2d",
+  "duration": 28,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 16.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "mirror",
+      "title": "A moment to notice",
+      "start": 0,
+      "end": 6,
+      "summary": "A woman pauses at her bathroom sink, thinks and looks up."
+    },
+    {
+      "id": "friend",
+      "title": "Reach out",
+      "start": 6,
+      "end": 12,
+      "summary": "Two friends meet in a courtyard. One checks her phone and the other responds."
+    },
+    {
+      "id": "kitchen",
+      "title": "One thing at a time",
+      "start": 12,
+      "end": 20,
+      "summary": "At the kitchen counter, she prepares vegetables with a grounded hand action."
+    },
+    {
+      "id": "sweep",
+      "title": "Find your pace",
+      "start": 20,
+      "end": 28,
+      "summary": "She sweeps the floor in a quiet room and rests."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original quiet score and synchronized foley."
+  },
+  "assets": [
+    {
+      "path": "procedural://animestudio-film-register",
+      "type": "procedural",
+      "author": "Dener Fernandes",
+      "license": "MIT"
+    },
+    {
+      "path": "procedural://storybook-sets",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6500000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original scene art, text and sound. Character engine and procedural art from animeStudio under MIT.",
+    "attribution": "Cinema Studio; animeStudio by Dener Fernandes"
+  }
+}

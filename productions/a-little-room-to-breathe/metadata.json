@@ -1,0 +1,34 @@
+{
+  "publishTitle": "A Little Room to Breathe | An Illustrated Short Film",
+  "shortDescription": "Four quiet everyday moments. An original illustrated film about finding your own pace.",
+  "longDescription": "A quiet morning, a conversation with a friend, a moment in the kitchen and a little time to reset. An original illustrated short about doing one thing at a time.",
+  "tags": [
+    "animated short film",
+    "storybook animation",
+    "2D animation",
+    "slow living",
+    "everyday moments",
+    "mindful living",
+    "illustrated stories"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "A moment to notice"
+    },
+    {
+      "time": "00:06",
+      "title": "Reach out"
+    },
+    {
+      "time": "00:12",
+      "title": "One thing at a time"
+    },
+    {
+      "time": "00:20",
+      "title": "Find your pace"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "storybook-animestudio",
+  "name": "Storybook Character Cinema",
+  "category": "Illustration & Character Animation",
+  "author": "Cinema Studio / Dener Fernandes",
+  "version": "0.1.0",
+  "description": "Warm illustrated everyday narratives with animeStudio's original film-register characters, authored SVG sets, restrained acting and paper grain.",
+  "rendererId": "canvas2d",
+  "renderingTechnique": "animeStudio 0.6.2 film register · SVG scene renderer · original motion clips · reach and grip · paper overlay",
+  "browserCompatibility": "Native Canvas2D adapter; new production visual review pending",
+  "exportCompatibility": "Shared WebCodecs MP4; new production export not verified",
+  "palette": [
+    {
+      "role": "Paper",
+      "hex": "#F3EDDF"
+    },
+    {
+      "role": "Graphite",
+      "hex": "#73665A"
+    },
+    {
+      "role": "Terracotta",
+      "hex": "#C77E69"
+    },
+    {
+      "role": "Sage",
+      "hex": "#899B85"
+    },
+    {
+      "role": "Slate",
+      "hex": "#92A9AD"
+    },
+    {
+      "role": "Ochre",
+      "hex": "#C6A36D"
+    }
+  ],
+  "typography": {
+    "display": "Georgia",
+    "editorial": "Georgia",
+    "mono": "monospace"
+  },
+  "cameraRules": [
+    "Four stable medium shots, direct cuts.",
+    "Keep top 28% quiet and reserve it for short captions."
+  ],
+  "animationRules": [
+    "Use original kit film register and clips; no hand-built skeleton.",
+    "Use original reach and fitted props for object interaction.",
+    "Inspect hand contact and floor contact visually."
+  ],
+  "associatedSkills": [
+    "director",
+    "animation",
+    "cartoon-cinema-director",
+    "storybook-character-film"
+  ],
+  "exampleProductionId": "a-little-room-to-breathe",
+  "license": "MIT"
+}
