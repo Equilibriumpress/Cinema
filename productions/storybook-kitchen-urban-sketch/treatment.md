@@ -1,0 +1,3 @@
+# A Quiet Moment in the Kitchen — original engine comparison
+
+15s / 1080 × 1920 / 30fps. Keep the setting, timing, props, and audio of CIN-SB-02 to isolate the character renderer. Directly reuse original Urban Sketch engine.js figure(), drawPrims(), skeleton(), projector() and poses.js stand(). Preserve its body proportions, projected torso, taper, depth order, pen/wash strokes and original hand silhouettes. New pose targets are inverse-projected into body space with explicit down/back elbow poles; no new arm contours. Four cuts, then a set-down and look up. Native Canvas2D, no iframe or remote assets. Original code is MIT; no upstream story, audio or media copied. No invented smile claim: original figure faces have limited detail.

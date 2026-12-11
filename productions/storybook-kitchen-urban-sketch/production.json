@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "storybook-kitchen-urban-sketch",
+  "code": "CIN-SB-03",
+  "title": "A Quiet Moment in the Kitchen · Urban Sketch",
+  "subtitle": "Original Lemo-Opuscar character engine",
+  "description": "The same kitchen action as CIN-SB-02, now using the original Urban Sketch figure renderer and pose library directly. Original new staging and props; separate comparison study.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "urban-sketch",
+  "styleName": "Urban Sketch · Original Engine",
+  "rendererId": "canvas2d",
+  "duration": 15,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 5.7,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "prepare",
+      "title": "Prepare",
+      "start": 0,
+      "end": 3,
+      "summary": "Reach for the knife, settle the other hand on the carrot."
+    },
+    {
+      "id": "cut",
+      "title": "Slice",
+      "start": 3,
+      "end": 10,
+      "summary": "Four deliberate cuts with a stable support hand and small weight shifts."
+    },
+    {
+      "id": "rest",
+      "title": "Look up",
+      "start": 10,
+      "end": 15,
+      "summary": "Sets the knife down, straightens and looks up."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original quiet score and board taps."
+  },
+  "assets": [
+    {
+      "path": "procedural://urban-sketch-original-figure",
+      "type": "procedural",
+      "author": "Lemomo (LemoLab)",
+      "license": "MIT"
+    },
+    {
+      "path": "procedural://storybook-kitchen-set",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6500000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original new scene and procedural soundtrack; original MIT Lemo-Opuscar figure and pose source",
+    "attribution": "Lemo-Opuscar by Lemomo (LemoLab); new production Cinema Studio"
+  }
+}

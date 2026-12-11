@@ -1,0 +1,28 @@
+{
+  "publishTitle": "A Quiet Moment in the Kitchen · Urban Sketch",
+  "shortDescription": "An illustrated kitchen motion study rendered with the original Urban Sketch engine.",
+  "longDescription": "A quiet kitchen and a few everyday gestures, using the original Lemo-Opuscar Urban Sketch character renderer in a new Cinema Studio composition.",
+  "tags": [
+    "2D animation",
+    "illustrated short",
+    "storybook",
+    "character animation",
+    "kitchen"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Prepare"
+    },
+    {
+      "time": "00:03",
+      "title": "Slice"
+    },
+    {
+      "time": "00:10",
+      "title": "Look up"
+    }
+  ]
+}

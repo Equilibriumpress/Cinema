@@ -1,0 +1,3 @@
+import type { ProductionAudioTrack } from '../../src/renderer/types';
+import {scheduleNoiseBurst,schedulePluckNote,scheduleWarmPad} from '../../src/audio/audioEngine';
+export function createAudioTrack():ProductionAudioTrack{return {description:'Original understated notes and four soft board taps.',schedule(ctx,dest,duration){const g=ctx.createGain();g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(.62,.4);g.gain.setValueAtTime(.62,duration-1);g.gain.linearRampToValueAtTime(0,duration);g.connect(dest);scheduleWarmPad(ctx,g,[130.81,196,261.63],0,14.4,.035);[0.8,3,6,9,12.5].forEach((t,i)=>schedulePluckNote(ctx,g,[261.63,329.63,392,293.66,261.63][i],t,1.2,.045,'sine'));[4.2,5.7,7.2,8.7].forEach((t,i)=>scheduleNoiseBurst(ctx,g,t,.10,1150,1.8,.065,541+i));}}}
