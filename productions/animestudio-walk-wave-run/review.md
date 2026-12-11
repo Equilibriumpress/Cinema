@@ -1,0 +1,3 @@
+# In-review
+
+Source adaptation from animeStudio v0.6.2 (9b1274d37a729afafdae68bea6ef7b5300e4cd66). Original core, kit and rigid npm dependencies pinned to 0.6.2. The browser adapter compiles and pre-bakes physics, evaluates each absolute timestamp, decodes SVG and paints it to the native Cinema export canvas. Static manifest and source reviewed; installation, actual build, browser rendering, arbitrary seek, visual quality and MP4 export remain unverified. Local network access prevents package installation here. Silent benchmark; no claim of released film or original audio. Check all scene boundaries, last frame, backwards seek and export.

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "animestudio-walk-wave-run",
+  "code": "CIN-AS-01",
+  "title": "Walk, Wave, Run",
+  "subtitle": "animeStudio 0.6.2 · Original example benchmark",
+  "description": "Original Ana walk, turn, wave, reaction and run example.",
+  "seriesId": null,
+  "styleId": "cartoon-cinema",
+  "styleName": "Cartoon Cinema · animeStudio",
+  "rendererId": "canvas2d",
+  "duration": 7.2,
+  "width": 1280,
+  "height": 720,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 3.8,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "beat-1",
+      "title": "Walk in",
+      "start": 0,
+      "end": 2.8,
+      "summary": "Walk in"
+    },
+    {
+      "id": "beat-2",
+      "title": "Turn and wave",
+      "start": 2.8,
+      "end": 5,
+      "summary": "Turn and wave"
+    },
+    {
+      "id": "beat-3",
+      "title": "React and run",
+      "start": 5,
+      "end": 7.2,
+      "summary": "React and run"
+    }
+  ],
+  "audio": {
+    "enabled": false,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Silent motion benchmark"
+  },
+  "assets": [
+    {
+      "path": "procedural://animestudio-original",
+      "type": "procedural",
+      "author": "Dener Fernandes",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Procedural artwork and animation from animeStudio MIT source; no audio assets",
+    "attribution": "animeStudio by Dener Fernandes; browser adaptation by Cinema Studio"
+  }
+}

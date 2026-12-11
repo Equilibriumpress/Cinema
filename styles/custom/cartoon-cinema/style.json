@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cartoon-cinema",
+  "name": "Cartoon Cinema · animeStudio",
+  "category": "Illustration & Character Animation",
+  "author": "Cinema Studio / Dener Fernandes",
+  "version": "0.1.0",
+  "description": "Original animeStudio deterministic 2D/2.5D character rig and SVG rendering through Cinema Canvas2D adapter.",
+  "rendererId": "canvas2d",
+  "renderingTechnique": "Original animeStudio core/kit/rigid 0.6.2, authored motion clips and SVG rasterization",
+  "browserCompatibility": "Bundled browser runtime; actual playback pending",
+  "exportCompatibility": "Shared Canvas2D WebCodecs MP4; actual export pending",
+  "palette": [
+    {
+      "role": "Paper",
+      "hex": "#F3EAD8"
+    },
+    {
+      "role": "Floor",
+      "hex": "#D8C7A6"
+    },
+    {
+      "role": "Accent",
+      "hex": "#E2584A"
+    },
+    {
+      "role": "Ink",
+      "hex": "#1B1B1B"
+    }
+  ],
+  "typography": {
+    "display": "system-ui",
+    "editorial": "system-ui",
+    "mono": "monospace"
+  },
+  "cameraRules": [
+    "Keep upstream staging and framing for original benchmarks.",
+    "Do not use camera motion to conceal character errors."
+  ],
+  "animationRules": [
+    "Use original kit clips and actor actions before authoring new gestures.",
+    "Compile once, bake rigid bodies, evaluate absolute timestamp.",
+    "Validate visual contact, poses and deterministic seeking before certification."
+  ],
+  "associatedSkills": [
+    "director",
+    "animation",
+    "cartoon-cinema-director"
+  ],
+  "exampleProductionId": "animestudio-walk-wave-run",
+  "license": "MIT"
+}

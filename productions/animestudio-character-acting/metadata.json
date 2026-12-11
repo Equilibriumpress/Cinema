@@ -1,0 +1,27 @@
+{
+  "publishTitle": "Character Acting",
+  "shortDescription": "Six original Ana gesture clips: wave, think, shrug, laugh, facepalm and drink. Fixed review slots.",
+  "longDescription": "Six original Ana gesture clips: wave, think, shrug, laugh, facepalm and drink. Fixed review slots. Original animeStudio benchmark.",
+  "tags": [
+    "animation",
+    "cartoon",
+    "character animation",
+    "animestudio"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Wave and think"
+    },
+    {
+      "time": "00:06",
+      "title": "Shrug and laugh"
+    },
+    {
+      "time": "00:13",
+      "title": "Facepalm and drink"
+    }
+  ]
+}

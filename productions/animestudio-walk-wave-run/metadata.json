@@ -1,0 +1,27 @@
+{
+  "publishTitle": "Walk, Wave, Run",
+  "shortDescription": "Original Ana walk, turn, wave, reaction and run example.",
+  "longDescription": "Original Ana walk, turn, wave, reaction and run example. Original animeStudio benchmark.",
+  "tags": [
+    "animation",
+    "cartoon",
+    "character animation",
+    "animestudio"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Walk in"
+    },
+    {
+      "time": "00:02",
+      "title": "Turn and wave"
+    },
+    {
+      "time": "00:05",
+      "title": "React and run"
+    }
+  ]
+}

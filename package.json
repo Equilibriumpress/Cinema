@@ -29,7 +29,10 @@
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "three": "^0.187.0",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "@anime-studio/core": "0.6.2",
+    "@anime-studio/kit": "0.6.2",
+    "@anime-studio/rigid": "0.6.2"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

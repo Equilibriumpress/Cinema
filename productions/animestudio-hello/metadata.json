@@ -1,0 +1,31 @@
+{
+  "publishTitle": "Hello · Cartoon Short",
+  "shortDescription": "Original Pip and Bia cartoon scene with gestures, camera, kick and ball physics. Silent visual adaptation, without original dialogue.",
+  "longDescription": "Original Pip and Bia cartoon scene with gestures, camera, kick and ball physics. Silent visual adaptation, without original dialogue. Original animeStudio benchmark.",
+  "tags": [
+    "animation",
+    "cartoon",
+    "character animation",
+    "animestudio"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Meet"
+    },
+    {
+      "time": "00:02",
+      "title": "Greeting"
+    },
+    {
+      "time": "00:08",
+      "title": "Ball and jump"
+    },
+    {
+      "time": "00:11",
+      "title": "Resolution"
+    }
+  ]
+}

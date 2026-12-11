@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "animestudio-character-acting",
+  "code": "CIN-AS-02",
+  "title": "Character Acting",
+  "subtitle": "animeStudio 0.6.2 · Original example benchmark",
+  "description": "Six original Ana gesture clips: wave, think, shrug, laugh, facepalm and drink. Fixed review slots.",
+  "seriesId": null,
+  "styleId": "cartoon-cinema",
+  "styleName": "Cartoon Cinema · animeStudio",
+  "rendererId": "canvas2d",
+  "duration": 20,
+  "width": 1280,
+  "height": 720,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 8,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "beat-1",
+      "title": "Wave and think",
+      "start": 0,
+      "end": 6.7,
+      "summary": "Wave and think"
+    },
+    {
+      "id": "beat-2",
+      "title": "Shrug and laugh",
+      "start": 6.7,
+      "end": 13.1,
+      "summary": "Shrug and laugh"
+    },
+    {
+      "id": "beat-3",
+      "title": "Facepalm and drink",
+      "start": 13.1,
+      "end": 20,
+      "summary": "Facepalm and drink"
+    }
+  ],
+  "audio": {
+    "enabled": false,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Silent motion benchmark"
+  },
+  "assets": [
+    {
+      "path": "procedural://animestudio-original",
+      "type": "procedural",
+      "author": "Dener Fernandes",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Procedural artwork and animation from animeStudio MIT source; no audio assets",
+    "attribution": "animeStudio by Dener Fernandes; browser adaptation by Cinema Studio"
+  }
+}

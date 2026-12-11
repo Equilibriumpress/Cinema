@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "animestudio-hello",
+  "code": "CIN-AS-04",
+  "title": "Hello · Cartoon Short",
+  "subtitle": "animeStudio 0.6.2 · Original example benchmark",
+  "description": "Original Pip and Bia cartoon scene with gestures, camera, kick and ball physics. Silent visual adaptation, without original dialogue.",
+  "seriesId": null,
+  "styleId": "cartoon-cinema",
+  "styleName": "Cartoon Cinema · animeStudio",
+  "rendererId": "canvas2d",
+  "duration": 14.8,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 60,
+  "thumbnailTime": 9.9,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "beat-1",
+      "title": "Meet",
+      "start": 0,
+      "end": 2.7,
+      "summary": "Meet"
+    },
+    {
+      "id": "beat-2",
+      "title": "Greeting",
+      "start": 2.7,
+      "end": 8.03,
+      "summary": "Greeting"
+    },
+    {
+      "id": "beat-3",
+      "title": "Ball and jump",
+      "start": 8.03,
+      "end": 11.23,
+      "summary": "Ball and jump"
+    },
+    {
+      "id": "beat-4",
+      "title": "Resolution",
+      "start": 11.23,
+      "end": 14.8,
+      "summary": "Resolution"
+    }
+  ],
+  "audio": {
+    "enabled": false,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Silent motion benchmark"
+  },
+  "assets": [
+    {
+      "path": "procedural://animestudio-original",
+      "type": "procedural",
+      "author": "Dener Fernandes",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Procedural artwork and animation from animeStudio MIT source; no audio assets",
+    "attribution": "animeStudio by Dener Fernandes; browser adaptation by Cinema Studio"
+  }
+}
