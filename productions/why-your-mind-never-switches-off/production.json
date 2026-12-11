@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "why-your-mind-never-switches-off",
+  "code": "CIN-SB-01",
+  "title": "Why Your Mind Never Switches Off",
+  "subtitle": "Storybook Cinema · A quiet moment",
+  "description": "A hand-drawn-inspired animated short following Mara from a restless night through a busy day to a small moment of calm.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "storybook-cinema",
+  "styleName": "Storybook Cinema 1.0",
+  "rendererId": "canvas2d",
+  "duration": 60,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 42,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "night",
+      "title": "The restless mind",
+      "start": 0,
+      "end": 10,
+      "summary": "At night, Mara is awake in bed. Her gaze moves toward the clock."
+    },
+    {
+      "id": "kitchen",
+      "title": "Too many thoughts",
+      "start": 10,
+      "end": 20,
+      "summary": "Mara sits at the kitchen table, looks from her list to her phone, then puts it down."
+    },
+    {
+      "id": "street",
+      "title": "Constant stimulation",
+      "start": 20,
+      "end": 35,
+      "summary": "Mara walks past shops and other pedestrians, then stops and lowers her phone."
+    },
+    {
+      "id": "park",
+      "title": "Finding stillness",
+      "start": 35,
+      "end": 50,
+      "summary": "Mara rests on a park bench, lowers her shoulders and follows a drifting leaf."
+    },
+    {
+      "id": "window",
+      "title": "A different rhythm",
+      "start": 50,
+      "end": 60,
+      "summary": "At home, Mara opens the curtain and looks outside, breathing quietly."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural soft instrumental score and environmental foley."
+  },
+  "assets": [
+    {
+      "path": "procedural://storybook-pen-and-wash",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 7000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural vector artwork and audio, no external assets.",
+    "attribution": "Cinema Studio Original Production"
+  }
+}
