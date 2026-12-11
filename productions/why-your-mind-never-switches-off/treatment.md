@@ -13,3 +13,6 @@ Palette: cream #F4EDDF, graphite #51443C, terracotta #C77E69, sage #91A48B, slat
 - 50–60 s / A different rhythm: At home, Mara opens the curtain and looks outside, breathing quietly. Caption: Write down one next step. Leave the rest for tomorrow..
 
 Thumbnail 42s: warm park, relaxed figure, clear caption. Original quiet plucks, sustained warm harmonies, paper/traffic/breeze foley; no narration in this first proof. Separate SRT mirrors the editorial captions.
+
+## Natural Motion revision
+Night: glance, settle into pillow, slower eyelids and blanket breathing. Kitchen: pencil movement, phone lift and set-down. Street: distance-driven walk, deceleration and lowering phone. Park: controlled sitting, settling shoulders and tracking a leaf. Window: reach, draw curtain, release and pause. Preserve captions, palette and duration.

@@ -12,3 +12,6 @@ Source study only: original Lemo-Opuscar Watercolor (Follow the Rain) and Urban 
 
 ## Gate
 Check pose contact, safe margins, paper texture, consistent identity, real browser seek, full video and AAC export. Until runtime evidence exists, keep in-review.
+
+## Natural Motion 1.1
+Two-bone IK solves elbow and knee positions analytically. Segment lengths stay fixed; out-of-reach targets are clamped. A distance-driven gait uses a linear stance and eased swing. The motion root and foot travel share the same speed during steady walking; acceleration, pose blends and stylized front-facing projections still need visual contact review. `handWorld` converts the solved hand into scene coordinates for prop anchoring. `gesture` supplies eased anticipation/recovery, `blinkAt` supplies irregular timed eyelid closure. Seat blends, gaze, shoulder relaxation and breathing are independent controls. All motion remains a pure function of timestamp. Retain the original art direction. No upstream code copied.

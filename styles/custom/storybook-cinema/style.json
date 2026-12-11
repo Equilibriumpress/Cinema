@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
   "id": "storybook-cinema",
-  "name": "Storybook Cinema 1.0",
+  "name": "Storybook Cinema 1.1",
   "category": "Illustration & Character Animation",
   "author": "Cinema Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Original pen-and-wash illustrated stories with expressive articulated characters, layered washes, paper fibers, pencil contours and restrained motion.",
   "rendererId": "canvas2d",
-  "renderingTechnique": "Deterministic Canvas 2D vector paths, articulated poses, layered wash, cached paper grain",
+  "renderingTechnique": "Deterministic Canvas 2D vector paths, two-bone IK, distance-driven gait, hand anchors, layered wash, cached paper grain",
   "browserCompatibility": "Native Canvas2D adapter; runtime review pending",
   "exportCompatibility": "Shared WebCodecs MP4 pipeline; full export unverified",
   "palette": [
@@ -48,7 +48,10 @@
   "animationRules": [
     "Drive all poses from absolute time.",
     "Keep face and costume consistent; use jointed arms, legs, gaze, blink and breath.",
-    "Cache static paper and backgrounds; keep secondary motion subtle."
+    "Cache static paper and backgrounds; keep secondary motion subtle.",
+    "Solve elbows and knees with fixed bone lengths and reachable hand/foot targets.",
+    "Drive gait phase from traveled distance; blend posture and anchor handheld props to solved hand position.",
+    "Use timed gestures, variable blinks, and staggered head/eye motion."
   ],
   "associatedSkills": [
     "director",
