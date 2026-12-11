@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "storybook-cinema-v2",
+  "name": "Storybook Cinema 2.0",
+  "category": "Illustration & Character Animation",
+  "author": "Cinema Studio",
+  "version": "2.0.0",
+  "description": "Hybrid projected anatomical arm rig, authored pose timing, tapered cel silhouettes and paper wash.",
+  "rendererId": "canvas2d",
+  "renderingTechnique": "3D two-bone IK with elbow pole, orthographic projection, shaped vector cels, explicit grip/claw/rest hand drawings",
+  "browserCompatibility": "Native Canvas2D adapter, pending visual QA",
+  "exportCompatibility": "Shared WebCodecs MP4 pipeline, unverified",
+  "palette": [
+    {
+      "role": "Paper",
+      "hex": "#F4EDDF"
+    },
+    {
+      "role": "Ink",
+      "hex": "#51443C"
+    },
+    {
+      "role": "Apron",
+      "hex": "#C77E69"
+    },
+    {
+      "role": "Shirt",
+      "hex": "#B9BDA3"
+    }
+  ],
+  "typography": {
+    "display": "Georgia",
+    "editorial": "Georgia",
+    "mono": "monospace"
+  },
+  "cameraRules": [
+    "Locked medium shot during hand action.",
+    "No camera movement as substitute for acting."
+  ],
+  "animationRules": [
+    "Use anatomical poles in 3D and inspect projected elbow silhouettes.",
+    "Use authored action timing and hand poses, not identical rounded strokes.",
+    "Validate object contact and render in a stable depth order."
+  ],
+  "associatedSkills": [
+    "director",
+    "animation",
+    "storybook-character-acting"
+  ],
+  "exampleProductionId": "storybook-kitchen-motion",
+  "license": "MIT"
+}

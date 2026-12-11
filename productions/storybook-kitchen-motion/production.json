@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "storybook-kitchen-motion",
+  "code": "CIN-SB-02",
+  "title": "A Quiet Moment in the Kitchen",
+  "subtitle": "Storybook Cinema 2.0 · Character acting study",
+  "description": "A short animated study of an everyday kitchen action using a projected anatomical rig, individually shaped arm contours and authored hand poses.",
+  "seriesId": null,
+  "episodeNumber": null,
+  "styleId": "storybook-cinema-v2",
+  "styleName": "Storybook Cinema 2.0",
+  "rendererId": "canvas2d",
+  "duration": 15,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 5.7,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "prepare",
+      "title": "Prepare",
+      "start": 0,
+      "end": 3,
+      "summary": "Reach for the knife, settle the other hand on the carrot."
+    },
+    {
+      "id": "cut",
+      "title": "Slice",
+      "start": 3,
+      "end": 10,
+      "summary": "Four deliberate cuts with a stable support hand and small weight shifts."
+    },
+    {
+      "id": "rest",
+      "title": "Look up",
+      "start": 10,
+      "end": 15,
+      "summary": "Set the knife down, release the grip and look up with a small smile."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original quiet score and board taps."
+  },
+  "assets": [
+    {
+      "path": "procedural://storybook-v2-cel",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 6500000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original vector art and procedural audio.",
+    "attribution": "Cinema Studio Original Production"
+  }
+}

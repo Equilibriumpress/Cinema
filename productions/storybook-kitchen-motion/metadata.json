@@ -1,0 +1,28 @@
+{
+  "publishTitle": "A Quiet Moment in the Kitchen",
+  "shortDescription": "An illustrated kitchen moment, told through small everyday gestures.",
+  "longDescription": "A quiet kitchen, a few careful movements and a smile. An original illustrated character animation study.",
+  "tags": [
+    "2D animation",
+    "illustrated short",
+    "storybook",
+    "character animation",
+    "kitchen"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Prepare"
+    },
+    {
+      "time": "00:03",
+      "title": "Slice"
+    },
+    {
+      "time": "00:10",
+      "title": "Look up"
+    }
+  ]
+}
