@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import {useProductionAssetReports} from './productionAssetReports';
+import {preparationFolders,useProductionAssetReports} from './productionAssetReports';
 import { Play } from 'lucide-react';
 import { studioRegistry } from '../registry/studioRegistry';
 import { formatDuration } from '../renderer/math';
@@ -89,6 +89,7 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
         {filtered.map((entry) => {
           const m = entry.manifest;
           const report=reports[m.id];
+          const awaiting=!report&&preparationFolders(entry).length>0;
           return (
             <article
               key={m.id}
@@ -100,7 +101,7 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
                   onClick={() => onNavigate({ view: 'player', kind: 'production', id: m.id })}
                   className="relative aspect-video w-full overflow-hidden bg-[#09090B] block cursor-pointer"
                 >
-                  {report?.state==='blocked'||report?.state==='checking'?<div className="w-full h-full flex items-center justify-center p-4 text-xs text-[#A1A1AA]">{report.state==='blocked'?'Awaiting source media':'Checking source media'}</div>:<ProductionThumbnail
+                  {awaiting||report?.state==='blocked'||report?.state==='checking'?<div className="w-full h-full flex items-center justify-center p-4 text-xs text-[#A1A1AA]">{report?.state==='blocked'?'Awaiting source media':'Checking source media'}</div>:<ProductionThumbnail
                     entry={entry}
                     maxWidth={640}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

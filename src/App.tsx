@@ -24,6 +24,7 @@ import { SeriesView } from './studio/SeriesView';
 import { ProductionsView } from './studio/ProductionsView';
 import { SkillsDocsView } from './studio/SkillsDocsView';
 import { ProductionPlayer } from './player/ProductionPlayer';
+import { ProductionReadinessPlayer } from './studio/ProductionReadinessPlayer';
 import { OriginalFilmPlayer } from './studio/OriginalFilmPlayer';
 import { findOriginalFilm } from './studio/originalFilms';
 
@@ -180,7 +181,8 @@ export default function App() {
           {route.view === 'skills' && <SkillsDocsView initialDocId={route.docId} />}
           {route.view === 'player' && originalFilm && <OriginalFilmPlayer key={originalFilm.id} film={originalFilm} onNavigate={handleNav}/>}
           {liveOriginal&&<div className="mb-4 rounded-lg border border-white/10 bg-[#121216] p-3 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-[#D4D4D8]">Live Engine · interactive source render, not the finished original film.</p><button className="rounded-md bg-[#E5A93B] px-3 py-2 text-xs font-semibold text-[#09090B]" onClick={()=>handleNav({view:'player',kind:'showcase',id:liveOriginal.id})}>Watch original film</button></div>}
-          {route.view === 'player' && !originalFilm && (
+          {route.view === 'player' && route.kind==='production' && studioRegistry.getProductionById(route.id) && <ProductionReadinessPlayer key={route.id} entry={studioRegistry.getProductionById(route.id)!} onNavigate={handleNav}/>}
+          {route.view === 'player' && !originalFilm && (route.kind!=='production'||!studioRegistry.getProductionById(route.id)) && (
             <ProductionPlayer key={route.kind+':'+route.id+':'+(route.mode||'default')}
               kind={route.kind}
               production={
