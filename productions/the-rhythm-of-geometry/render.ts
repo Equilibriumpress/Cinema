@@ -1,5 +1,6 @@
 import type {ProductionRenderer,RenderContext} from '../../src/renderer/types';
 import {E,seg} from '../the-swiss-design-story/ease.js';
+import {chapterReveal} from '../_shared/cinema-masters/transitions';
 const W=1920,H=1080,cream='#eeeae2',ink='#17191b',red='#d52d2c';
 const ease=(t:number,a:number,b:number)=>E(seg(t,a,b));
 export function createRenderer():ProductionRenderer{
@@ -17,7 +18,7 @@ export function createRenderer():ProductionRenderer{
   else if(i===1){for(let k=0;k<12;k++){const q=ease(u,k*.25,k*.25+.25);const height=(110+(k%4)*120)*q;rect(100+k*145,740-height,110,height,k%3===0?red:ink);}text('SEQUENCE',108,330,160);}
   else if(i===2){text('COUNTER',108,330,150);text('POINT',108,490,150);for(let k=0;k<4;k++){const q=ease(u,k*.5,k*.5+.5);circle(1240+(k%2)*320,310+Math.floor(k/2)*320,140*q,k%2===0?red:ink);}rect(110,565,660*ease(u,2,2.5),26,red);}
   else{rect(92,145,1736,690,ink);circle(1410,490,280*ease(u,0,.5),red);text('THE RHYTHM',145,385,142,cream);text('OF GEOMETRY',145,565,142,cream);text('FORM / TIME / SOUND',150,750,36,cream);}
-  c.restore();text(['A beat establishes a visual rhythm.','Repetition creates structure.','Contrasting shapes share the beat.','The elements resolve into one composition.'][i],92,956,44);
+  chapterReveal(c,t,i*6,W,880,cream,.36);c.restore();text(['A beat establishes a visual rhythm.','Repetition creates structure.','Contrasting shapes share the beat.','The elements resolve into one composition.'][i],92,956,44);
   rect(92,1010,1736,5,'#c7c2b9');rect(92,1010,1736*Math.max(0,Math.min(1,t/24)),5,red);
  },resize(w,h){if(canvas){canvas.width=w;canvas.height=h;}},dispose(){canvas=null;g=null;}};
 }
