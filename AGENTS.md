@@ -186,3 +186,7 @@ Read docs/GEOGRAPHIC-FIDELITY.md and the geographic-asset-director, terrain-cine
 ## Technique Library 5.0
 
 For hybrid productions or transferring film techniques, read `skills/cinema-technique-library/SKILL.md` and `showcase/technique-library.json`. Distinguish shared native code from upstream reference-only techniques. Reuse typed recipes without changing the existing series identity. The dedicated `#/techniques` library is a reference view, not a new production registry.
+
+## Cinema 6.0 foundation gate
+
+Read skills/cinema-production-readiness/SKILL.md before creating or releasing any production. Do not equate original film availability, imported source, a successful build or a static asset report with playback or complete MP4 validation. Keep incomplete productions in review, preserve original media links, use the existing deterministic renderer/audio/export contracts, and isolate missing source media to the affected production. Existing routes and releases are retained; legacy release labels are not new verification evidence. No new Actions or backend.

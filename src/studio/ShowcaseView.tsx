@@ -37,6 +37,7 @@ const STATUS_LABELS: Record<ShowcaseExample['status'], string> = {
 
 export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
   const { showcaseExamples, showcaseCounts, commitSha, repository } = studioRegistry.upstream;
+  const [technicalOpen,setTechnicalOpen]=useState(false);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [query, setQuery] = useState('');
@@ -90,6 +91,8 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
       </header>
 
       <section className="rounded-xl border border-white/10 bg-[#121216] p-4 space-y-3"><h2 className="font-display text-lg font-semibold text-[#F4F4F0]">Original Films · complete published catalog</h2><p className="text-xs text-[#A1A1AA]">Unmodified source-hosted videos. No local duplication of the film library. Live Engine opens the separate interactive renderer.</p><div className="flex flex-wrap gap-2">{[['all','All originals ('+originalFilmCounts.total+')'],['inline','In-studio video ('+originalFilmCounts.inline+')'],['source-only','Source reference ('+originalFilmCounts.sourceOnly+')']].map(([id,label])=><button key={id} aria-pressed={filmFilter===id} onClick={()=>{setFilmFilter(id);setStatusFilter('all');}} className={'rounded-md border px-3 py-2 text-xs '+(filmFilter===id?'border-[#E5A93B] text-[#E5A93B]':'border-white/10 text-[#D4D4D8]')}>{label}</button>)}</div><details className="text-xs text-[#A1A1AA]"><summary className="cursor-pointer text-[#D4D4D8]">Additional official releases</summary>{originalFilmCatalog.extras.map(e=><div key={e.id} className="mt-2"><a className="underline text-[#E5A93B]" href={e.url} target="_blank" rel="noopener noreferrer">{e.title}</a><p>{e.note}</p></div>)}</details></section>
+      <button aria-expanded={technicalOpen} className="rounded-md border border-white/15 px-4 py-2 text-sm" onClick={()=>{setTechnicalOpen(v=>!v);if(technicalOpen){setTechniqueFilter('All');setAuditFilter('All');setStatusFilter('all');}}}>{technicalOpen?'Hide':'Show'} technical studies &amp; quality controls</button>
+      {technicalOpen&&<>
       <section className="space-y-3 rounded-xl border border-white/[0.08] bg-[#121216] p-4">
         <h2 className="font-display text-lg font-semibold text-[#F4F4F0]">Cinema Technique Lab</h2>
         <p className="text-xs leading-relaxed text-[#A1A1AA]">Explore reusable original techniques. Static audit covers entry files and explicitly listed assets only. Live playback, seeking and MP4 remain unverified.</p>
@@ -107,9 +110,10 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
       <OriginalRuntimeReview />
       <GeographicQualityLab />
       <QualityLab />
+      </>}
       {/* Interactive Status Filter Bar & Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#121216] border border-white/[0.08] rounded-lg w-fit">
+        {technicalOpen&&<div className="flex flex-wrap items-center gap-1 p-1 bg-[#121216] border border-white/[0.08] rounded-lg w-fit">
           {(
             [
               ['browser-adapted', `Live engine (${showcaseCounts.browserAdapted})`, showcaseCounts.browserAdapted],
@@ -133,7 +137,7 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
               {label}
             </button>
           ))}
-        </div>
+        </div>}
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
@@ -182,12 +186,13 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filtered.map((item) => {
-            const isPlayable = item.status === 'browser-adapted' && Boolean(item.demoEntryUrl);
+            const hasEngine = item.status === 'browser-adapted' && Boolean(item.demoEntryUrl);
             const isRestricted = item.status === 'licensing-restricted';
             const audit = auditById.get(item.id);
             const film=findOriginalFilm(item.id);
             const missing=knownById.get(item.id)??audit?.knownMissing??[];
             const auditState=knownById.has(item.id)?(missing.length?'known-assets-missing':'known-paths-present'):audit?.staticAudit;
+            const isPlayable=hasEngine && !missing.length && auditState!=='missing-entry';
             const fontRecovery=recovery?.fonts.find(r=>r.id===item.id);
 
             return (
@@ -240,12 +245,12 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
                     <p className="text-[11px] text-[#71717A] pt-1">
                       Status:{' '}
                       <span className={isPlayable ? 'text-[#E5A93B] font-medium' : 'text-[#A1A1AA]'}>
-                        {STATUS_LABELS[item.status]}
+                        {film?(film.mode==='inline'?'Original film':'Original reference'):STATUS_LABELS[item.status]}
                       </span>
                       {' · '}Skill: <span className="font-mono">{item.relevantSkill}</span>
                     </p>
-                    {film&&<p className="text-[11px] text-[#D4D4D8]">{film.mode==='inline'?'Official finished film · 720p + full-quality source':'Official source reference · separate rights terms'}{film.renderKind==='browser-port'?' · Live engine is a browser port':''}</p>}
-                    {audit && <div className="text-[11px] text-[#A1A1AA] space-y-1">
+                    {technicalOpen&&film&&<p className="text-[11px] text-[#D4D4D8]">{film.mode==='inline'?'Official finished film · 720p + full-quality source':'Official source reference · separate rights terms'}{film.renderKind==='browser-port'?' · Live engine is a browser port':''}</p>}
+                    {technicalOpen && audit && <div className="text-[11px] text-[#A1A1AA] space-y-1">
                       <p className="text-[#D4D4D8]">{audit.family} · {staticLabels[auditState||audit.staticAudit]}</p>
                       {missing.length > 0 && <details><summary className="cursor-pointer text-[#E5A93B]">{missing.length} missing listed assets</summary><ul className="break-all pl-3">{missing.map(a=><li key={a}>{a}</li>)}</ul></details>}
                       {fontRecovery&&<p>Font recovery: {fontRecovery.status.replace(/-/g,' ')} ({fontRecovery.files.length} files)</p>}
@@ -259,7 +264,8 @@ export function ShowcaseView({ onNavigate }: ShowcaseViewProps) {
                 <div className="px-4 py-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-2">
                   {film&&<button onClick={()=>onNavigate({view:'player',kind:'showcase',id:item.id})} className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-md bg-[#E5A93B] text-[#09090B] hover:bg-[#EEB850]"><Play className="w-3.5 h-3.5 fill-current"/>{film.mode==='inline'?'Watch original':'Original source'}</button>}
-                  {isPlayable&&<button onClick={()=>onNavigate({view:'player',kind:'showcase',id:item.id,mode:'live'})} className="rounded-md border border-white/10 px-3 py-1.5 text-xs text-[#D4D4D8] hover:border-[#E5A93B]">Live engine</button>}
+                  {technicalOpen&&isPlayable&&<button onClick={()=>onNavigate({view:'player',kind:'showcase',id:item.id,mode:'live'})} className="rounded-md border border-white/10 px-3 py-1.5 text-xs text-[#D4D4D8] hover:border-[#E5A93B]">Experimental live engine</button>}
+                  {technicalOpen&&hasEngine&&!isPlayable&&<span className="text-xs text-[#A1A1AA]">Live engine · listed assets missing</span>}
                   </div>
                   <a
                     href={item.sourceReference || repository}

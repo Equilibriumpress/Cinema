@@ -133,3 +133,7 @@ Separate R2 editions preserve the R1 films. Higher native source sampling, 257/5
 ## Cinema Technique Library 5.0
 
 Open `#/techniques` for ten technique entries with native/reference distinctions, production and original film links, source paths and recipe parameters. CIN-23 Edinburgh is the first integrated benchmark, with new opt-in archive and photographic montage helpers. See `docs/TECHNIQUE-LIBRARY-5.md` and `skills/cinema-technique-library/SKILL.md`. Browser and complete MP4 review pending. Existing Pages workflow only.
+
+## Cinema 6.0 foundation
+
+The home screen separates Original Showcase, Technique Library and My Productions. Technical labs remain available on demand. Published source reports are displayed before the known City Symphony, landscape and geographic productions are reviewed. An incomplete City Symphony source set no longer blocks unrelated Pages publishing in --dist mode; local preparation still fails explicitly. This is a source-level foundation, not a completed full browser certification. See docs/CINEMA-6-FOUNDATION.md.

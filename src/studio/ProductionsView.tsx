@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import {preparationFolders,useProductionAssetReports} from './productionAssetReports';
 import { Play } from 'lucide-react';
 import { studioRegistry } from '../registry/studioRegistry';
 import { formatDuration } from '../renderer/math';
@@ -14,6 +15,7 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
   const [aspectFilter, setAspectFilter] = useState<string>('All');
   const [adapterFilter, setAdapterFilter] = useState<string>('All');
 
+  const reports=useProductionAssetReports(productions);
   const aspects = useMemo(
     () => ['All', ...Array.from(new Set(productions.map((p) => p.manifest.aspectRatio)))],
     [productions],
@@ -40,7 +42,7 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
           Auto-Discovered Registry · productions/*/production.json
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F0]">
-          Productions
+          My Productions
         </h1>
         <p className="text-sm text-[#A1A1AA] max-w-[70ch] leading-relaxed">
           All standalone films and series episodes discovered automatically from the repository. Supports landscape 16:9, vertical 9:16, portrait 4:5, square 1:1, and custom durations with shared preview and MP4 export renderers.
@@ -86,6 +88,8 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {filtered.map((entry) => {
           const m = entry.manifest;
+          const report=reports[m.id];
+          const awaiting=!report&&preparationFolders(entry).length>0;
           return (
             <article
               key={m.id}
@@ -97,11 +101,11 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
                   onClick={() => onNavigate({ view: 'player', kind: 'production', id: m.id })}
                   className="relative aspect-video w-full overflow-hidden bg-[#09090B] block cursor-pointer"
                 >
-                  <ProductionThumbnail
+                  {awaiting||report?.state==='blocked'||report?.state==='checking'?<div className="w-full h-full flex items-center justify-center p-4 text-xs text-[#A1A1AA]">{report?.state==='blocked'?'Awaiting source media':'Checking source media'}</div>:<ProductionThumbnail
                     entry={entry}
                     maxWidth={640}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+                  />}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/75 via-transparent to-transparent" />
                   <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between font-mono text-[11px] text-[#F4F4F0]">
                     <span className="text-[#E5A93B]">{m.code}</span>
@@ -133,6 +137,8 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
                     <span className="capitalize text-[#D4D4D8]">{m.status}</span>
                   </div>
                   <p className="text-xs text-[#A1A1AA] leading-relaxed line-clamp-3">{m.description}</p>
+                  <p className="text-xs text-[#D4D4D8]">{m.status==='released'?'Legacy release label · full export evidence not inferred':'Draft / review · full export not certified'}</p>
+                  {report&&<div className="text-xs text-[#E5A93B] space-y-1"><p>{report.message}</p>{report.urls.map(url=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noreferrer">Source preparation report</a>)}</div>}
                 </div>
               </div>
 
@@ -142,14 +148,14 @@ export function ProductionsView({ onNavigate }: ProductionsViewProps) {
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#09090B] bg-[#E5A93B] rounded-md hover:bg-[#EEB850] transition-colors cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Open Player</span>
+                  <span>{report?.state==='blocked'?'Inspect draft':m.status==='released'?'Open player':'Review draft'}</span>
                 </button>
                 {m.seriesId ? (
                   <button
                     onClick={() => onNavigate({ view: 'series', seriesId: m.seriesId! })}
                     className="text-xs text-[#A1A1AA] hover:text-[#F4F4F0] cursor-pointer"
                   >
-                    Paper Journeys Ep. {m.episodeNumber}
+                    {studioRegistry.getSeriesById(m.seriesId!)?.manifest.title||'Series'} · Ep. {m.episodeNumber}
                   </button>
                 ) : (
                   <span className="text-xs text-[#71717A]">Standalone Film</span>

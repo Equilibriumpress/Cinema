@@ -12,7 +12,8 @@ import {
 } from 'lucide-react';
 import { studioRegistry } from './registry/studioRegistry';
 import { useStudioRoute, type StudioRoute } from './studio/router';
-import { DashboardView } from './studio/DashboardView';
+import { StudioHome } from './studio/StudioHome';
+import { originalFilmCounts } from './studio/originalFilms';
 import { ShowcaseView } from './studio/ShowcaseView';
 import { EngineLabView } from './studio/EngineLabView';
 import { TechniqueLibraryView } from './studio/TechniqueLibraryView';
@@ -23,6 +24,7 @@ import { SeriesView } from './studio/SeriesView';
 import { ProductionsView } from './studio/ProductionsView';
 import { SkillsDocsView } from './studio/SkillsDocsView';
 import { ProductionPlayer } from './player/ProductionPlayer';
+import { ProductionReadinessPlayer } from './studio/ProductionReadinessPlayer';
 import { OriginalFilmPlayer } from './studio/OriginalFilmPlayer';
 import { findOriginalFilm } from './studio/originalFilms';
 
@@ -34,17 +36,11 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
-  { id: 'productions', label: 'Productions', icon: Clapperboard, count: studioRegistry.productions.length },
-  { id: 'series', label: 'Series', icon: Layers, count: studioRegistry.series.length },
-  {
-    id: 'showcase',
-    label: 'Original Showcase',
-    icon: Film,
-    count: studioRegistry.upstream.showcaseCounts.browserAdapted,
-  },
-  { id: 'engine-lab', label: 'Original Engine Lab', icon: Sparkles, count: engines.length },
+  { id: 'showcase', label: 'Original Showcase', icon: Film, count: originalFilmCounts.total },
   { id: 'techniques', label: 'Technique Library', icon: Layers },
+  { id: 'productions', label: 'My Productions', icon: Clapperboard, count: studioRegistry.productions.length },
+  { id: 'series', label: 'Series', icon: Layers, count: studioRegistry.series.length },
+  { id: 'engine-lab', label: 'Original Engine Lab', icon: Sparkles, count: engines.length },
   { id: 'styles', label: 'Style Library', icon: Palette, count: studioRegistry.upstream.styles.length },
   { id: 'custom-styles', label: 'Custom Styles', icon: Sparkles, count: studioRegistry.customStyles.length },
   { id: 'skills', label: 'Skills & Docs', icon: BookOpen },
@@ -89,12 +85,13 @@ export default function App() {
       {mobileNavOpen && (
         <div className="lg:hidden fixed inset-0 top-14 z-30 bg-[#09090B]/95 p-4 overflow-y-auto">
           <nav className="space-y-1">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.map((item, index) => {
               const Icon = item.icon;
               const isActive = activeNavView === item.id;
               return (
+                <div key={item.id}>
+                {index===3 && <p className="px-3 pt-5 pb-2 text-[10px] uppercase tracking-widest text-[#71717A]">Tools &amp; reference</p>}
                 <button
-                  key={item.id}
                   onClick={() => handleNav({ view: item.id } as StudioRoute)}
                   className={`w-full flex items-center justify-between px-3.5 py-3 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     isActive
@@ -110,6 +107,7 @@ export default function App() {
                     <span className="font-mono text-xs text-[#71717A] tabular-nums">{item.count}</span>
                   )}
                 </button>
+                </div>
               );
             })}
           </nav>
@@ -117,7 +115,7 @@ export default function App() {
       )}
 
       {/* Desktop Studio Sidebar Rail */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#0D0D11] border-r border-white/[0.08] px-4 py-6 justify-between">
+      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto bg-[#0D0D11] border-r border-white/[0.08] px-4 py-6 justify-between">
         <div className="space-y-8">
           <div className="px-2">
             <button
@@ -129,12 +127,13 @@ export default function App() {
           </div>
 
           <nav className="space-y-1" aria-label="Studio navigation">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.map((item, index) => {
               const Icon = item.icon;
               const isActive = activeNavView === item.id;
               return (
+                <div key={item.id}>
+                {index===3 && <p className="px-3 pt-5 pb-2 text-[10px] uppercase tracking-widest text-[#71717A]">Tools &amp; reference</p>}
                 <button
-                  key={item.id}
                   onClick={() => handleNav({ view: item.id } as StudioRoute)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     isActive
@@ -150,6 +149,7 @@ export default function App() {
                     <span className="font-mono text-[11px] text-[#71717A] tabular-nums">{item.count}</span>
                   )}
                 </button>
+                </div>
               );
             })}
           </nav>
@@ -170,7 +170,7 @@ export default function App() {
       {/* Main Content Stage */}
       <main className="flex-1 min-w-0">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
-          {route.view === 'dashboard' && <DashboardView onNavigate={handleNav} />}
+          {route.view === 'dashboard' && <StudioHome onNavigate={handleNav} />}
           {route.view === 'productions' && <ProductionsView onNavigate={handleNav} />}
           {route.view === 'series' && <SeriesView seriesId={route.seriesId} onNavigate={handleNav} />}
           {route.view === 'showcase' && <ShowcaseView onNavigate={handleNav} />}
@@ -181,7 +181,8 @@ export default function App() {
           {route.view === 'skills' && <SkillsDocsView initialDocId={route.docId} />}
           {route.view === 'player' && originalFilm && <OriginalFilmPlayer key={originalFilm.id} film={originalFilm} onNavigate={handleNav}/>}
           {liveOriginal&&<div className="mb-4 rounded-lg border border-white/10 bg-[#121216] p-3 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-[#D4D4D8]">Live Engine · interactive source render, not the finished original film.</p><button className="rounded-md bg-[#E5A93B] px-3 py-2 text-xs font-semibold text-[#09090B]" onClick={()=>handleNav({view:'player',kind:'showcase',id:liveOriginal.id})}>Watch original film</button></div>}
-          {route.view === 'player' && !originalFilm && (
+          {route.view === 'player' && route.kind==='production' && studioRegistry.getProductionById(route.id) && <ProductionReadinessPlayer key={route.id} entry={studioRegistry.getProductionById(route.id)!} onNavigate={handleNav}/>}
+          {route.view === 'player' && !originalFilm && (route.kind!=='production'||!studioRegistry.getProductionById(route.id)) && (
             <ProductionPlayer key={route.kind+':'+route.id+':'+(route.mode||'default')}
               kind={route.kind}
               production={

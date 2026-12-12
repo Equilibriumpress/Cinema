@@ -86,5 +86,7 @@ for manifest in sorted((ROOT/'productions').glob('*/sources.json')):
 
     if len(records)!=len(plan['assets']) or any(row['status']!='ready' for row in records):
         incomplete.append(manifest.parent.name+': '+', '.join(row['id'] for row in records if row['status']!='ready'))
-if incomplete:
+if incomplete and '--dist' in sys.argv:
+    print('City Symphony drafts awaiting source media: '+'; '.join(incomplete), flush=True)
+elif incomplete:
     raise SystemExit('City Symphony publication blocked: incomplete source clips: '+'; '.join(incomplete))
