@@ -137,3 +137,7 @@ Open `#/techniques` for ten technique entries with native/reference distinctions
 ## Cinema 6.0 foundation
 
 The home screen separates Original Showcase, Technique Library and My Productions. Technical labs remain available on demand. Published source reports are displayed before the known City Symphony, landscape and geographic productions are reviewed. An incomplete City Symphony source set no longer blocks unrelated Pages publishing in --dist mode; local preparation still fails explicitly. This is a source-level foundation, not a completed full browser certification. See docs/CINEMA-6-FOUNDATION.md.
+
+## Technique Library 6.0
+
+20 source-audited candidate techniques, five families, and optional per-reference browser sample/full MP4 validation. The Rhythm of Geometry is the first new 1080p reference (in-review). See docs/CINEMA-6-TECHNIQUES.md. No certification is inferred from source paths or builds.

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-rhythm-of-geometry",
+  "code": "CIN-REF01",
+  "title": "The Rhythm of Geometry",
+  "subtitle": "An exercise in Swiss motion",
+  "description": "A 24-second original geometric film using exact musical beats, Swiss motion easing and an original procedural score. Four visual phrases build and resolve a single composition.",
+  "seriesId": null,
+  "styleId": "swiss-motion",
+  "styleName": "Swiss Motion · Rhythm Study",
+  "rendererId": "canvas2d",
+  "duration": 24,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 16.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "pulse",
+      "title": "Pulse",
+      "start": 0,
+      "end": 6,
+      "summary": "A red circle establishes the pulse on a strict grid."
+    },
+    {
+      "id": "sequence",
+      "title": "Sequence",
+      "start": 6,
+      "end": 12,
+      "summary": "Bars arrive on consecutive half-beats."
+    },
+    {
+      "id": "counterpoint",
+      "title": "Counterpoint",
+      "start": 12,
+      "end": 18,
+      "summary": "Circles and rectangles trade rhythmic accents."
+    },
+    {
+      "id": "resolution",
+      "title": "Resolution",
+      "start": 18,
+      "end": 24,
+      "summary": "The composition resolves into a single editorial poster."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural 120 BPM score with synchronized pluck and percussion."
+  },
+  "assets": [
+    {
+      "path": "procedural://swiss-easing",
+      "type": "procedural",
+      "author": "Lemomo (LemoLab)",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 8000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original procedural geometry and sound",
+    "attribution": "Cinema Studio; precise easing from Lemomo (LemoLab), MIT; see LICENSES.md"
+  }
+}
