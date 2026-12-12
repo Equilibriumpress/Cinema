@@ -16,7 +16,7 @@ export function OriginalFilmPlayer({film,onNavigate}:{film:OriginalFilm;onNaviga
   <header className="space-y-2"><p className="font-mono text-xs text-[#E5A93B]">ORIGINAL FILM · {String(film.number).padStart(2,'0')} · {film.styleName}</p><h1 className="text-3xl font-semibold text-[#F4F4F0]">{film.title}</h1><p className="text-sm text-[#A1A1AA]">{film.category} · {formatDuration(film.duration)} · Publisher's original finished film</p></header>
   <div className="rounded-xl border border-white/10 bg-[#121216] p-3 flex flex-wrap gap-2 items-center">
    <span className="inline-flex items-center gap-2 rounded-md bg-[#E5A93B] text-[#09090B] px-3 py-2 text-sm font-medium"><Film size={16}/> Original Film</span>
-   {film.hasLiveEngine&&<button className={button} onClick={()=>onNavigate({view:'player',kind:'showcase',id:film.id,mode:'live'})}><Code2 size={16}/> Live Engine</button>}
+   {film.hasLiveEngine&&<button className={button} onClick={()=>onNavigate({view:'player',kind:'showcase',id:film.id,mode:'live'})}><Code2 size={16}/> Experimental live engine</button>}
    <span className="text-xs text-[#A1A1AA]">Finished picture and original soundtrack versus interactive source renderer.</span>
   </div>
   {inline&&!error?<div className="rounded-xl overflow-hidden border border-white/10 bg-black">
