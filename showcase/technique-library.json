@@ -1,5 +1,5 @@
 {
-  "version": "5.0.0",
+  "version": "6.0.0",
   "upstreamCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
   "techniques": [
     {
@@ -11,7 +11,10 @@
       "production": "lisbon-geographic-city-r3",
       "upstream": "map-explainer",
       "series": "Open Road · Travel Routes · City Breaks",
-      "parameters": "distance, tilt, bearings, globeBlend"
+      "parameters": "distance, tilt, bearings, globeBlend",
+      "family": "Geographic Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "archive",
@@ -22,7 +25,10 @@
       "production": "edinburgh-city-through-time",
       "upstream": "archive-lighttable",
       "series": "Behind the Music · Cities Through Time",
-      "parameters": "margin, date, label, catalog"
+      "parameters": "margin, date, label, catalog",
+      "family": "Documentary Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "photography",
@@ -33,7 +39,10 @@
       "production": "edinburgh-city-through-time",
       "upstream": "double-exposure",
       "series": "Open Road · Behind the Music",
-      "parameters": "depth, travelX, travelY, zoom"
+      "parameters": "depth, travelX, travelY, zoom",
+      "family": "Documentary Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "science",
@@ -44,7 +53,10 @@
       "production": "the-architecture-of-thought",
       "upstream": "flow-field",
       "series": "The Human Mind · The Human Side",
-      "parameters": "seed, field strength, signal timing"
+      "parameters": "seed, field strength, signal timing",
+      "family": "Science & Technology",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "architecture",
@@ -55,7 +67,10 @@
       "production": "edinburgh-city-through-time",
       "upstream": "white-model",
       "series": "City Breaks · Inside Architecture",
-      "parameters": "building limits, reveal window, distance"
+      "parameters": "building limits, reveal window, distance",
+      "family": "Documentary Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "mechanism",
@@ -66,7 +81,10 @@
       "production": "the-art-of-time",
       "upstream": "precise-mechanism",
       "series": "Why Things Work · Explain the Song",
-      "parameters": "phase, ratio, component timing"
+      "parameters": "phase, ratio, component timing",
+      "family": "Science & Technology",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "print",
@@ -77,7 +95,10 @@
       "production": null,
       "upstream": "silkscreen-poster",
       "series": "Living Travel Posters · Dutch Tile Stories",
-      "parameters": "palette, layer order, reveal pace"
+      "parameters": "palette, layer order, reveal pace",
+      "family": "Animation Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "paper",
@@ -88,7 +109,10 @@
       "production": "amsterdam-in-paper",
       "upstream": "paper-popup",
       "series": "Paper Journeys · Illustrated Museum",
-      "parameters": "fold, paper palette, camera"
+      "parameters": "fold, paper palette, camera",
+      "family": "Animation Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "miniature",
@@ -99,7 +123,10 @@
       "production": null,
       "upstream": "tilt-shift",
       "series": "Railway Journeys · City Breaks",
-      "parameters": "camera, aperture, model scale"
+      "parameters": "camera, aperture, model scale",
+      "family": "Animation Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     },
     {
       "id": "montage",
@@ -110,7 +137,150 @@
       "production": "edinburgh-city-through-time",
       "upstream": "city-symphony",
       "series": "City Breaks · Archive Cinema",
-      "parameters": "split, blend, alternateId"
+      "parameters": "split, blend, alternateId",
+      "family": "Documentary Cinema",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "globe",
+      "title": "Globe to Location",
+      "family": "Geographic Cinema",
+      "description": "Deterministic globe approach and geographic framing",
+      "status": "Shared native module",
+      "module": "productions/_shared/geographic/globe.ts",
+      "production": "bosporus-explainer",
+      "upstream": "map-explainer",
+      "series": "Open Road",
+      "parameters": "globe blend, bearing, zoom",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "terrain",
+      "title": "Geographic Terrain",
+      "family": "Geographic Cinema",
+      "description": "Real elevation meshes and terrain surface",
+      "status": "Shared native module",
+      "module": "productions/_shared/geographic/terrain.ts",
+      "production": "dolomites-geographic-road-r3",
+      "upstream": "satellite-briefing",
+      "series": "Open Road",
+      "parameters": "DEM, scale, texture",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "route",
+      "title": "Travel Route Animation",
+      "family": "Geographic Cinema",
+      "description": "Real road geometry and route reveal",
+      "status": "Shared native module",
+      "module": "productions/_shared/geographic/travel-route.ts",
+      "production": "dolomites-geographic-road-r3",
+      "upstream": "transit-map",
+      "series": "Open Road",
+      "parameters": "route distance, progress",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "camera",
+      "title": "Geographic Camera",
+      "family": "Geographic Cinema",
+      "description": "Timed camera transition between locations",
+      "status": "Shared native module",
+      "module": "productions/_shared/geographic/camera.ts",
+      "production": "lisbon-geographic-city-r3",
+      "upstream": "map-explainer",
+      "series": "Open Road",
+      "parameters": "position, target, easing",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "swiss",
+      "title": "Swiss Motion Graphics",
+      "family": "Motion Design",
+      "description": "Precise easing, geometric compositions and typography",
+      "status": "Production reference; extract further",
+      "module": "productions/the-swiss-design-story/ease.js",
+      "production": "the-rhythm-of-geometry",
+      "upstream": "swiss-motion",
+      "series": "Simply Explained · Shorts",
+      "parameters": "beat, snap, grid",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "typography",
+      "title": "Kinetic Typography",
+      "family": "Motion Design",
+      "description": "Beat-aligned text reveals and hierarchy",
+      "status": "Production reference; extract further",
+      "module": "productions/the-swiss-design-story/render.ts",
+      "production": "the-swiss-design-story",
+      "upstream": "text-flash-cuts",
+      "series": "Explain the Song · Shorts",
+      "parameters": "baseline, scale, timing",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "blueprint",
+      "title": "Blueprint",
+      "family": "Science & Technology",
+      "description": "Projected line reveal and technical annotation",
+      "status": "Production reference; extract further",
+      "module": "productions/inside-architecture/drafting.js",
+      "production": "inside-architecture",
+      "upstream": "blueprint",
+      "series": "Simply Explained",
+      "parameters": "path fraction, labels",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "character",
+      "title": "Character Animation",
+      "family": "Animation Cinema",
+      "description": "Native animeStudio gesture adapter; separate upstream style inspiration",
+      "status": "Shared native module",
+      "module": "productions/_shared/animestudio/adapter.ts",
+      "production": "animestudio-character-acting",
+      "upstream": "cel-anime-80s",
+      "series": "Cartoon Cinema",
+      "parameters": "gesture, pose, timing",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "rhythm",
+      "title": "Rhythmic Montage",
+      "family": "Documentary Cinema",
+      "description": "Frame-based licensed footage montage and retiming",
+      "status": "Shared native module",
+      "module": "productions/_shared/city-symphony/renderer.ts",
+      "production": "amsterdam-symphony",
+      "upstream": "city-symphony",
+      "series": "Open Road · Behind the Music",
+      "parameters": "clip, beat, retime",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
+    },
+    {
+      "id": "editorial",
+      "title": "Editorial Transitions",
+      "family": "Motion Design",
+      "description": "Deterministic chapter reveals",
+      "status": "Shared native module",
+      "module": "productions/_shared/cinema-masters/transitions.ts",
+      "production": "the-rhythm-of-geometry",
+      "upstream": "swiss-motion",
+      "series": "Shorts · Explain the Song",
+      "parameters": "duration, reveal, color",
+      "sourceAudit": "paths-present",
+      "releaseEvidence": "not-run"
     }
   ]
 }

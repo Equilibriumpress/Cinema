@@ -1,0 +1,30 @@
+{
+  "publishTitle": "The Rhythm of Geometry",
+  "shortDescription": "A 24-second original geometric film using exact musical beats, Swiss motion easing and an original procedural score. Four visual phrases build and resolve a single composition.",
+  "longDescription": "A 24-second original geometric film using exact musical beats, Swiss motion easing and an original procedural score. Four visual phrases build and resolve a single composition.",
+  "tags": [
+    "Swiss design",
+    "motion graphics",
+    "geometric animation"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Pulse"
+    },
+    {
+      "time": "0:06",
+      "title": "Sequence"
+    },
+    {
+      "time": "0:12",
+      "title": "Counterpoint"
+    },
+    {
+      "time": "0:18",
+      "title": "Resolution"
+    }
+  ]
+}
