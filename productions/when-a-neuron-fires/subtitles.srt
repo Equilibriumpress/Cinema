@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:08,000
+One excitatory input raises the voltage, but stays below threshold.
+
+2
+00:00:08,000 --> 00:00:16,000
+Two excitatory inputs arriving close together may reach threshold.
+
+3
+00:00:16,000 --> 00:00:24,000
+An inhibitory input reduces excitation in this example.
+
+4
+00:00:24,000 --> 00:00:32,000
+Closely spaced inputs at one synapse can add together.
+
+5
+00:00:32,000 --> 00:00:40,000
+Neurons integrate incoming signals. The balance and timing influence whether they fire.
