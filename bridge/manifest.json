@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "sourceRepository": "Equilibriumpress/Cinema",
+  "sourceRevision": "a138d6ca2ed228ec7356914be5bb5b7428aa3a3d",
+  "files": [
+    {
+      "source": "productions/_shared/cinema-masters/upstream-core.js",
+      "file": "motion-core.js",
+      "blob": "40180cb2f721001d2f7c1006faafcc5251c5a0fb"
+    },
+    {
+      "source": "productions/the-swiss-design-story/ease.js",
+      "file": "swiss-ease.js",
+      "blob": "ca24b3a2cf14818425229b69306ab07ed147c615"
+    },
+    {
+      "source": "productions/_shared/cinema-masters/transitions.ts",
+      "file": "chapter-reveal.ts",
+      "blob": "47ff516ae9192f8ffa00d05e6011b88957b433aa"
+    },
+    {
+      "source": "productions/_shared/science/synaptic-model.ts",
+      "file": "synaptic-model.ts",
+      "blob": "c8cffebab5b0c07c502c075f7da21b3d77711866"
+    },
+    {
+      "source": "productions/_shared/cinema-masters/UPSTREAM-LICENSE.md",
+      "file": "UPSTREAM-CORE-LICENSE.md",
+      "blob": "cff37af83b51f687403bfc268b40bab48c3aa70e"
+    },
+    {
+      "source": "productions/the-swiss-design-story/UPSTREAM-LICENSE.md",
+      "file": "UPSTREAM-SWISS-LICENSE.md",
+      "blob": "c39a81f37937f6d3fe214659ed9703e4da888812"
+    }
+  ],
+  "consumers": [
+    "Equilibriumpress/OpenMotion",
+    "Equilibriumpress/reel-studio"
+  ],
+  "contract": "Source-vendored at explicit revisions. No remote runtime, npm dependency or shared player.",
+  "validation": "Source identity and numerical parity only; host build, browser playback and export remain separate."
+}
