@@ -1,0 +1,3 @@
+# City Symphony Cinema
+
+Start with a genuine location image. Build a beat map first. Cuts land on integer or explicitly quantized fractional beats. Use real moving media, disclose dates of historical and event material, and never fake missing time lapses with generated scenes. Alternate movement density and quiet. Use a growing multi-panel collage, one archive / modern comparison, and a hard cut before the coda. No voice-over. New score for every city. Source provenance, rights and modifications belong in CREDITS and publication metadata. Export at 1920×1080 / 30 fps using the shared browser renderer. Retimed source clips may be normalized during existing static publication; do not pre-render the finished movie in Actions. Check actual preview and export before release.

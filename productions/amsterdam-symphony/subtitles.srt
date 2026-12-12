@@ -1,0 +1,17 @@
+1
+00:00:00,000 --> 00:00:02,000
+AMSTERDAM SYMPHONY
+
+2
+00:00:02,000 --> 00:00:06,000
+AMSTERDAM SYMPHONY
+SAIL Amsterdam, 2015
+
+3
+00:00:38,000 --> 00:00:42,000
+Oud-Amsterdam, 1923
+
+4
+00:00:42,000 --> 00:00:46,000
+Oud-Amsterdam, 1923 / Amsterdam, 2024
+

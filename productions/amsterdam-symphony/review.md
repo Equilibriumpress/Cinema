@@ -1,0 +1,5 @@
+# Production review — in review
+
+Source pages and licensing checked for eight distinct source media items. Planned beat cuts are frame-aligned at 120 BPM / 30 fps. Real media only; missing clips fail initialization rather than generating substitute footage. No automatic test workflow. Actual download, clip content review (including archive trim and SAIL opening), visual continuity, timing, loudness, browser seeking and full H.264/AAC export remain unverified. Confirm the whole film on Chrome and Safari/iPad before release. The night scene uses a still photograph, not a timelapse. The 16-tile montage uses multiple crops of six source clips rather than 16 independent video decoders. This is a new browser implementation inspired by the source editing method, not a bit-identical Python port.
+
+Source-level check: 31 shots cover the timeline without gaps or overlaps, 1,800 output frames, and every single-source video interval fits the declared prepared duration. Lazy loading and receipt preflight avoid opening all decoders for the thumbnail. This check is not a render test.

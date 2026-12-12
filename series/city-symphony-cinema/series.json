@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "city-symphony-cinema",
+  "title": "City Symphony Cinema",
+  "tagline": "Cities through rhythm, light and time.",
+  "description": "Score-led urban portraits built from real footage, archival film and a shared musical timeline.",
+  "styleId": "city-symphony",
+  "styleName": "City Symphony Cinema 1.0",
+  "rendererId": "canvas2d",
+  "aspectRatio": "16:9",
+  "defaultResolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "identity": {
+    "accentColor": "#d9772f",
+    "paperTone": "#ede8df",
+    "inkTone": "#080807",
+    "displayFont": "Arial",
+    "bodyFont": "Arial"
+  },
+  "thumbnailGuidelines": {
+    "composition": "Real city footage with restrained left-aligned title",
+    "aspectRatio": "16:9",
+    "overlayRule": "No title boxes; retain city recognition"
+  },
+  "narrativeFormat": [
+    "Quiet introduction",
+    "Rhythmic accumulation",
+    "Growing mosaic",
+    "Quiet contrast",
+    "Archive counterpoint",
+    "Final acceleration and hard cut"
+  ],
+  "publicationTemplate": {
+    "titlePattern": "{City} Symphony | A City in Motion",
+    "tags": [
+      "city symphony",
+      "cinematic city film",
+      "urban film"
+    ]
+  },
+  "license": "MIT code, source-specific audiovisual license"
+}
