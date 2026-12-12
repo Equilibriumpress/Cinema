@@ -1,0 +1,45 @@
+{
+  "publishTitle": "Lisbon | Cinematic City Guide | Travel Cinema",
+  "shortDescription": "Alfama · Tram 28 · Baixa · Belém Tower — real geography and photography.",
+  "longDescription": "Lisbon: From the Tagus to the Old Town. Four destinations in one continuous geographic journey. Explore the city through its geographic context and original photography.\n\nPhoto credits:\nAlfama: Ingo Mehling · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Lissabon_-_Santa_Luzia_-_Igreja_de_Santo_Estevao.jpg\nTram 28: Jakub Hałun · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon%2C_20250606_1958_0419.jpg\nBaixa: Ingo Mehling · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Lissabon_-_Praca_do_Comercio_-_Arcades.jpg\nBelém Tower: César Torres · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Belem_Tower.jpg\n\nMap credits: AWS Terrain Tiles, EOxCloudless 2016 CC BY 4.0, Natural Earth, © OpenStreetMap contributors ODbL. Images cropped and animated.",
+  "tags": [
+    "Lisbon",
+    "PORTUGAL",
+    "travel",
+    "3D map",
+    "geographic cinema",
+    "city guide",
+    "Alfama",
+    "Tram 28",
+    "Baixa",
+    "Belém Tower"
+  ],
+  "category": "Travel & Events",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Lisbon"
+    },
+    {
+      "time": "00:12",
+      "title": "Alfama"
+    },
+    {
+      "time": "00:24",
+      "title": "Tram 28"
+    },
+    {
+      "time": "00:36",
+      "title": "Baixa"
+    },
+    {
+      "time": "00:47",
+      "title": "Belém Tower"
+    },
+    {
+      "time": "01:00",
+      "title": "Lisbon"
+    }
+  ]
+}

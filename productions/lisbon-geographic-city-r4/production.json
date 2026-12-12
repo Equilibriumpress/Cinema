@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lisbon-geographic-city-r4",
+  "code": "CIN-REF02",
+  "title": "Lisbon R4",
+  "subtitle": "From the Tagus to the Old Town",
+  "description": "Reference cut: globe-first opening, map-led arrivals, restrained photo dissolves, and a fitted final overview. Uses existing R2 and R3 media; prior editions preserved.",
+  "seriesId": "geographic-city-cinema",
+  "episodeNumber": 4,
+  "styleId": "map-explainer",
+  "styleName": "Geographic City Cinema",
+  "rendererId": "threejs",
+  "duration": 70,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "thumbnailTime": 17.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "arrival",
+      "title": "Lisbon",
+      "start": 0,
+      "end": 12,
+      "summary": "Visible globe opening, continuous arrival from regional map to destination."
+    },
+    {
+      "id": "alfama",
+      "title": "Alfama",
+      "start": 12,
+      "end": 24,
+      "summary": "Discover Alfama's hills and terracotta rooftops."
+    },
+    {
+      "id": "tram",
+      "title": "Tram 28",
+      "start": 24,
+      "end": 36,
+      "summary": "Ride through the old quarter on Tram 28."
+    },
+    {
+      "id": "baixa",
+      "title": "Baixa",
+      "start": 36,
+      "end": 47,
+      "summary": "Explore the arcades of Praça do Comércio."
+    },
+    {
+      "id": "belem",
+      "title": "Belém Tower",
+      "start": 47,
+      "end": 60,
+      "summary": "Belém Tower stands beside the Tagus."
+    },
+    {
+      "id": "finale",
+      "title": "Lisbon",
+      "start": 60,
+      "end": 70,
+      "summary": "Fitted overview of the four city landmarks."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural score"
+  },
+  "assets": [
+    {
+      "path": "geographic/world-land.geojson",
+      "type": "data",
+      "author": "Natural Earth",
+      "license": "Public domain"
+    },
+    {
+      "path": "geographic/lisbon-geographic-city-r2/",
+      "type": "data",
+      "author": "Mapzen / AWS Terrain Tiles; EOX; OpenStreetMap contributors",
+      "license": "Source-specific terms; see credits"
+    },
+    {
+      "path": "geographic/lisbon-geographic-city-r2/photos/alfama.jpg",
+      "type": "texture",
+      "author": "Ingo Mehling",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "geographic/lisbon-geographic-city-r2/photos/tram.jpg",
+      "type": "texture",
+      "author": "Jakub Hałun",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "geographic/lisbon-geographic-city-r2/photos/baixa.jpg",
+      "type": "texture",
+      "author": "Ingo Mehling",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "geographic/lisbon-geographic-city-r2/photos/belem.jpg",
+      "type": "texture",
+      "author": "César Torres",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "path": "geographic/lisbon-geographic-city-r3/",
+      "type": "data",
+      "author": "AWS Terrain Tiles; OpenStreetMap contributors",
+      "license": "Source-specific terms; see credits"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 10000000
+  },
+  "licensing": {
+    "code": "MIT; shared Lemo-Opuscar interpolation",
+    "media": "Individual Commons photo licenses, Natural Earth public domain, terrain terms, EOX CC BY 4.0, OSM ODbL, original score",
+    "attribution": "See CREDITS.md and sources.json"
+  }
+}

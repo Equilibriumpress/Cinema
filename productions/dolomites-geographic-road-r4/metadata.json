@@ -1,0 +1,45 @@
+{
+  "publishTitle": "The Dolomites | Cinematic Alpine Road Trip | Travel Cinema",
+  "shortDescription": "Ortisei · Passo Gardena · Passo Giau · Lago di Braies — real geography and photography.",
+  "longDescription": "The Dolomites: An Alpine Road Journey. Four destinations in one continuous geographic journey. Road geometry is prepared from OpenStreetMap routing where available.\n\nPhoto credits:\nOrtisei: Pufacz · Public domain · https://commons.wikimedia.org/wiki/File:Italy_Ortisei_panorama.JPG\nOrtisei: Moroder · CC BY 2.5 · https://commons.wikimedia.org/wiki/File:Parish_church_Urtijei.JPG\nPasso Gardena: Dmitry Djouce · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Passo_Gardena_-_Dolomites%2C_Italy_2025.jpg\nPasso Gardena: Sjaak Kempe · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:20130702_03_Passo_Gardena_(9230184794).jpg\nPasso Giau: kallerna · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ra_Gusela_3.jpg\nPasso Giau: kallerna · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Passo_Giau_SP638.jpg\nLago di Braies: Maxagace · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Lake_Lago_di_Braies.jpg\nLago di Braies: CAPTAIN RAJU · CC0 1.0 · https://commons.wikimedia.org/wiki/File:Lake_of_Braies_in_2024.25.jpg\n\nMap credits: AWS Terrain Tiles, EOxCloudless 2016 CC BY 4.0, Natural Earth, © OpenStreetMap contributors ODbL. Images cropped and animated.",
+  "tags": [
+    "The Dolomites",
+    "ITALY",
+    "travel",
+    "3D map",
+    "geographic cinema",
+    "road trip",
+    "Ortisei",
+    "Passo Gardena",
+    "Passo Giau",
+    "Lago di Braies"
+  ],
+  "category": "Travel & Events",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "The Dolomites"
+    },
+    {
+      "time": "00:13",
+      "title": "Ortisei"
+    },
+    {
+      "time": "00:25",
+      "title": "Passo Gardena"
+    },
+    {
+      "time": "00:40",
+      "title": "Passo Giau"
+    },
+    {
+      "time": "00:57",
+      "title": "Lago di Braies"
+    },
+    {
+      "time": "01:10",
+      "title": "The Dolomites"
+    }
+  ]
+}
