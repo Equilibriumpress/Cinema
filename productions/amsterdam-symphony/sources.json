@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "source": "Wikimedia Commons",
+  "outputLicense": "CC BY-SA 4.0",
+  "assets": [
+    {
+      "id": "canal",
+      "file": "Amsterdam canal 123741.webm",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0",
+      "kind": "video",
+      "from": 1,
+      "seconds": 12,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_canal_123741.webm"
+    },
+    {
+      "id": "station",
+      "file": "Amsterdam Centraal 092154.webm",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0",
+      "kind": "video",
+      "from": 1,
+      "seconds": 19,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_Centraal_092154.webm"
+    },
+    {
+      "id": "tram",
+      "file": "Tram 7 in Amsterdam.webm",
+      "author": "Jan Ainali",
+      "license": "CC BY-SA 4.0",
+      "kind": "video",
+      "from": 1,
+      "seconds": 12,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:Tram_7_in_Amsterdam.webm"
+    },
+    {
+      "id": "dam",
+      "file": "Dam square Amsterdam 123302.webm",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0",
+      "kind": "video",
+      "from": 4,
+      "seconds": 30,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:Dam_square_Amsterdam_123302.webm"
+    },
+    {
+      "id": "dam-fast",
+      "file": "Dam square Amsterdam 123302.webm",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0",
+      "kind": "video",
+      "from": 14,
+      "seconds": 32,
+      "speed": 4,
+      "page": "https://commons.wikimedia.org/wiki/File:Dam_square_Amsterdam_123302.webm"
+    },
+    {
+      "id": "tower",
+      "file": "Adam lookout tower 204341.webm",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0",
+      "kind": "video",
+      "from": 0,
+      "seconds": 10,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:Adam_lookout_tower_204341.webm"
+    },
+    {
+      "id": "harbor",
+      "file": "Port of Amsterdam - SAIL 2015 (no audio).webm",
+      "author": "Drone Addicts",
+      "license": "CC BY 3.0",
+      "kind": "video",
+      "from": 8,
+      "seconds": 18,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:Port_of_Amsterdam_-_SAIL_2015_(no_audio).webm"
+    },
+    {
+      "id": "archive",
+      "file": "Oud-Amsterdam.webm",
+      "author": "Willy Mullens / Haghefilm; Netherlands Institute for Sound and Vision / Open Images",
+      "license": "Public Domain Mark 1.0",
+      "kind": "video",
+      "from": 30,
+      "seconds": 15,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:Oud-Amsterdam.webm"
+    },
+    {
+      "id": "night",
+      "file": "AmsterdamChannel.JPG",
+      "author": "Mario Ortegon",
+      "license": "CC BY 2.5",
+      "kind": "image",
+      "from": 0,
+      "seconds": 0,
+      "speed": 1,
+      "page": "https://commons.wikimedia.org/wiki/File:AmsterdamChannel.JPG"
+    }
+  ]
+}

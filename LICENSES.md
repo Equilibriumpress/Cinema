@@ -97,3 +97,8 @@ Individual Wikimedia Commons photo credits in each CREDITS.md and prepared photo
 ## Edinburgh: A City Through Time (CIN-23)
 
 Individual media provenance, source URLs and license terms are recorded in `productions/edinburgh-city-through-time/CREDITS.md` and `sources.json`. New editorial module is original MIT code. The underlying geographic engine and upstream MIT notices remain unchanged.
+
+
+## City Symphony Cinema
+
+Amsterdam Symphony uses verified Commons source pages under CC BY-SA 4.0, CC BY 3.0, CC BY 2.5 and Public Domain Mark 1.0. The audiovisual adaptation is CC BY-SA 4.0; original source terms remain applicable. See `productions/amsterdam-symphony/CREDITS.md` and `sources.json`. The original Lemo-Opuscar film and audio are not copied. The shared browser code is MIT. Static publication normalizes licensed source clips and makes a frame-blended 4× source variant, never the final film.

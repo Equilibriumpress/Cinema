@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "amsterdam-symphony",
+  "code": "CIN-CS01",
+  "title": "Amsterdam Symphony",
+  "subtitle": "A city in motion",
+  "description": "A score-led city film built from real Amsterdam footage, an archival film from 1923 and a night photograph. No narrator or generated imagery.",
+  "seriesId": "city-symphony-cinema",
+  "episodeNumber": 1,
+  "styleId": "city-symphony",
+  "styleName": "City Symphony Cinema 1.0",
+  "rendererId": "canvas2d",
+  "duration": 60,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 2.5,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "night",
+      "title": "The sleeping city",
+      "start": 0,
+      "end": 6,
+      "summary": "Night canal photograph, opening title, then real port footage."
+    },
+    {
+      "id": "morning",
+      "title": "The city wakes",
+      "start": 6,
+      "end": 14,
+      "summary": "Station and tram, one phrase at a time."
+    },
+    {
+      "id": "pace",
+      "title": "The pulse accelerates",
+      "start": 14,
+      "end": 24,
+      "summary": "Traffic and street footage with a frame-blended fourfold speed passage."
+    },
+    {
+      "id": "grid",
+      "title": "Urban counterpoint",
+      "start": 24,
+      "end": 32,
+      "summary": "Two, four, nine and sixteen photographic tiles, growing on musical bars."
+    },
+    {
+      "id": "still",
+      "title": "Water and silence",
+      "start": 32,
+      "end": 38,
+      "summary": "A single canal shot, slowed to 0.5x."
+    },
+    {
+      "id": "history",
+      "title": "A city remembered",
+      "start": 38,
+      "end": 46,
+      "summary": "1923 archival footage, then a historical / contemporary split."
+    },
+    {
+      "id": "finale",
+      "title": "The city in motion",
+      "start": 46,
+      "end": 56,
+      "summary": "Rapid musical cuts and a genuine night photograph before a hard stop."
+    },
+    {
+      "id": "coda",
+      "title": "Amsterdam",
+      "start": 56,
+      "end": 60,
+      "summary": "Black coda, source credits and original score decay."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original 120 BPM minimalist instrumental composition, no narration."
+  },
+  "assets": [
+    {
+      "path": "city-symphony/amsterdam-symphony/canal.mp4",
+      "type": "data",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/station.mp4",
+      "type": "data",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/tram.mp4",
+      "type": "data",
+      "author": "Jan Ainali",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/dam.mp4",
+      "type": "data",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/dam-fast.mp4",
+      "type": "data",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/tower.mp4",
+      "type": "data",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/harbor.mp4",
+      "type": "data",
+      "author": "Drone Addicts",
+      "license": "CC BY 3.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/archive.mp4",
+      "type": "data",
+      "author": "Willy Mullens / Haghefilm; Netherlands Institute for Sound and Vision / Open Images",
+      "license": "Public Domain Mark 1.0"
+    },
+    {
+      "path": "city-symphony/amsterdam-symphony/night.jpg",
+      "type": "data",
+      "author": "Mario Ortegon",
+      "license": "CC BY 2.5"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 12000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Film adaptation CC BY-SA 4.0; individual source terms preserved.",
+    "attribution": "See CREDITS.md, sources.json and publication metadata."
+  }
+}
