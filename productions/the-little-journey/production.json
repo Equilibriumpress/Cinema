@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-little-journey",
+  "code": "CIN-REF04",
+  "title": "The Little Journey",
+  "subtitle": "An original animeStudio short",
+  "description": "A dialogue-free cartoon about two strangers who meet at a park crossroads. The original animeStudio rigs, stride-matched walk and stock gestures provide the acting; new artwork and score provide the story.",
+  "seriesId": null,
+  "styleId": "cartoon-cinema",
+  "styleName": "Animation Cinema · animeStudio 0.6.2",
+  "rendererId": "canvas2d",
+  "duration": 30,
+  "width": 1920,
+  "height": 1080,
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "thumbnailTime": 15.1,
+  "status": "in-review",
+  "scenes": [
+    {
+      "id": "arrival",
+      "title": "A fork in the path",
+      "start": 0,
+      "end": 5.2,
+      "summary": "Ana walks toward a crossroads. Ben pauses at the sign, uncertain which way to go."
+    },
+    {
+      "id": "meeting",
+      "title": "A stranger stops",
+      "start": 5.2,
+      "end": 11.5,
+      "summary": "Ben approaches Ana, who turns her attention toward him. They greet each other and Ben gestures his uncertainty."
+    },
+    {
+      "id": "direction",
+      "title": "A little help",
+      "start": 11.5,
+      "end": 18.5,
+      "summary": "Ana looks toward the sign, points toward the lake, and Ben responds with relief."
+    },
+    {
+      "id": "together",
+      "title": "The same way",
+      "start": 18.5,
+      "end": 26.8,
+      "summary": "They share a laugh, turn toward the path and walk in the same direction. The camera travels with them."
+    },
+    {
+      "id": "resolution",
+      "title": "Onward",
+      "start": 26.8,
+      "end": 30,
+      "summary": "The two stop briefly to look toward their destination. The score resolves."
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "description": "Original procedural score, atmosphere and approximate footstep/gesture cues"
+  },
+  "assets": [
+    {
+      "path": "procedural://animestudio-original",
+      "type": "procedural",
+      "author": "Dener Fernandes",
+      "license": "MIT"
+    },
+    {
+      "path": "procedural://park-set-and-score",
+      "type": "procedural",
+      "author": "Cinema Studio",
+      "license": "MIT"
+    }
+  ],
+  "export": {
+    "format": "mp4",
+    "videoCodec": "avc1.640028",
+    "audioCodec": "mp4a.40.2",
+    "bitrate": 8000000
+  },
+  "licensing": {
+    "code": "MIT",
+    "media": "Original scene artwork and score, animeStudio MIT character art and motion",
+    "attribution": "animeStudio by Dener Fernandes; see productions/_shared/animestudio/UPSTREAM-LICENSE.md"
+  }
+}
