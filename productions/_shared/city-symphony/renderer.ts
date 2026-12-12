@@ -22,7 +22,9 @@ export function createSymphonyRenderer(config:{folder:string;assets:Asset[];shot
   // Do not touch the output canvas until all needed video seeks have resolved.
   const frames=new Map<string,CanvasImageSource>();
   if(s.mode==='grid'){
-   await Promise.all(config.mosaic.map(async(id,i)=>{const dur=bank!.duration(id);const tt=((dt*(.9+i*.10)+i*1.1)%Math.max(.5,dur-.1));frames.set(id,await bank!.frame(id,tt));}));
+   const phase=Math.min(3,Math.floor(dt/2)),n=[2,2,3,4][phase],rows=phase===0?1:n,tick=Math.floor(dt*8+.0001);
+   const ids=[...new Set(Array.from({length:n*rows},(_,i)=>config.mosaic[(i+(phase===3?tick:Math.floor(dt*2)))%config.mosaic.length]))];
+   await Promise.all(ids.map(async(id)=>{const i=config.mosaic.indexOf(id),dur=bank!.duration(id);const tt=((dt*(.9+i*.10)+i*1.1)%Math.max(.5,dur-.1));frames.set(id,await bank!.frame(id,tt));}));
   }else if(s.mode==='split'){
    await Promise.all([['archive',s.offset+dt],['dam',18+dt]].map(async([id,time])=>{frames.set(String(id),await bank!.frame(String(id),Number(time)));}));
   }else if(s.mode!=='credits'){frames.set(s.asset,await bank.frame(s.asset,s.offset+dt*s.rate));}
