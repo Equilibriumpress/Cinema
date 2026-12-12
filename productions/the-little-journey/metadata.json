@@ -1,0 +1,36 @@
+{
+  "publishTitle": "The Little Journey | Animated Short Film",
+  "shortDescription": "A dialogue-free cartoon about two strangers who meet at a park crossroads. The original animeStudio rigs, stride-matched walk and stock gestures provide the acting; new artwork and score provide the story.",
+  "longDescription": "A dialogue-free cartoon about two strangers who meet at a park crossroads. The original animeStudio rigs, stride-matched walk and stock gestures provide the acting; new artwork and score provide the story.\n\nCharacter animation uses animeStudio 0.6.2 by Dener Fernandes (MIT). Original background and music.",
+  "tags": [
+    "animated short film",
+    "cartoon",
+    "animeStudio",
+    "character animation",
+    "friendship"
+  ],
+  "category": "Film & Animation",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "A fork in the path"
+    },
+    {
+      "time": "00:05",
+      "title": "A stranger stops"
+    },
+    {
+      "time": "00:11",
+      "title": "A little help"
+    },
+    {
+      "time": "00:18",
+      "title": "The same way"
+    },
+    {
+      "time": "00:26",
+      "title": "Onward"
+    }
+  ]
+}
