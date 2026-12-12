@@ -2,7 +2,7 @@ import type {QualityReport} from './qualityReview';
 import {studioRegistry} from '../registry/studioRegistry';
 import {createUpstreamIframeRenderer} from '../adapters/upstreamIframeAdapter';
 import {exportProductionToMp4} from '../export/mp4Exporter';
-export const runtimeRevision='original-runtime-completion-1';
+export const runtimeRevision='original-fidelity-4';
 export const originalTargets=studioRegistry.upstream.showcaseExamples.filter(e=>e.status==='browser-adapted'&&e.demoEntryUrl);
 export type ReviewMode='samples'|'probe'|'full';
 export type Evidence={id:string;browser:string;revision:string;time:string;sampleStatus:'passed'|'review'|'failed';previewReady:boolean;frames:number;expected:number;seekMatch:boolean|null;varied:boolean|null;diagnostics:string[];error:string|null;probe:'not-run'|'encoded'|'failed';full:'not-run'|'decoded'|'failed';fullDetails?:{bytes:number;codec:string;width:number;height:number;duration:number;framesExpected:number;decodedTimes:number[];audioIncluded:boolean};fullError?:string;visual:'not-reviewed'|'matches'|'differs'};
@@ -16,7 +16,7 @@ export function fromReport(r:QualityReport,previous?:Evidence):Evidence{
  const sampleStatus=r.error||r.frames.length!==r.expectedSamples?'failed':r.seekMatch!==true||r.varied!==true||r.frames.some(f=>!f.nonUniform)||r.diagnostics.length?'review':'passed';
  // A fresh run invalidates older full/visual evidence if the sample result is not clean.
  const keep=sampleStatus==='passed'&&previous?.sampleStatus==='passed';
- return {id:r.target,browser:navigator.userAgent,revision:runtimeRevision,time:new Date().toISOString(),sampleStatus,previewReady:!!r.previewReady,frames:r.frames.length,expected:r.expectedSamples,seekMatch:r.seekMatch,varied:r.varied,diagnostics:r.diagnostics,error:r.error,probe:r.mp4.status==='passed'?'encoded':r.mp4.status==='failed'?'failed':keep?previous!.probe:'not-run',full:keep?previous!.full:'not-run',fullDetails:keep?previous!.fullDetails:undefined,fullError:keep?previous!.fullError:undefined,visual:keep?previous!.visual:'not-reviewed'};
+ return {id:r.target,browser:navigator.userAgent,revision:runtimeRevision,time:new Date().toISOString(),sampleStatus,previewReady:!!r.previewReady,frames:r.frames.length,expected:r.expectedSamples,seekMatch:r.seekMatch,varied:r.varied,diagnostics:r.diagnostics,error:r.error,probe:r.mp4.status==='passed'?'encoded':r.mp4.status==='failed'?'failed':keep?previous!.probe:'not-run',full:keep?previous!.full:'not-run',fullDetails:keep?previous!.fullDetails:undefined,fullError:keep?previous!.fullError:undefined,visual:'not-reviewed'};
 }
 function waitVideo(v:HTMLVideoElement,event:string,signal:AbortSignal,start:()=>void){
  return new Promise<void>((ok,no)=>{let timer:number;
