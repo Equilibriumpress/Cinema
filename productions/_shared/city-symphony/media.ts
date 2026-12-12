@@ -23,7 +23,7 @@ export class FootageBank{
   if(!response.ok)throw Error('City Symphony source preparation report HTTP '+response.status);
   const receipt=await response.json() as {assets?:{id:string;status:string;error?:string}[]};
   const failures=assets.filter(a=>!receipt.assets?.some(x=>x.id===a.id&&x.status==='ready'));
-  if(failures.length)throw Error('Licensed footage not prepared: '+failures.map(a=>a.id).join(', ')+'. See '+this.folder+'/asset-status.json');
+  if(failures.length){const reasons=[...new Set(failures.map(a=>receipt.assets?.find(x=>x.id===a.id)?.error).filter(Boolean))];throw Error('Licensed footage not prepared: '+failures.map(a=>a.id).join(', ')+(reasons.length?' · '+reasons.join(' · '):'')+'. See '+this.folder+'/asset-status.json');}
  }
  private ensure(id:string):Promise<Entry>{
   const loaded=this.entries.get(id);if(loaded)return Promise.resolve(loaded);
