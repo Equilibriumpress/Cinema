@@ -562,6 +562,114 @@
       "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hd-2d/demo/main.js",
       "parentId": "hd-2d",
       "license": "MIT engine; parent style media and font terms apply"
+    },
+    {
+      "id": "rubber-hose",
+      "title": "Rubber Hose / Poses & Elastic Acting",
+      "group": "Character",
+      "source": "main.js",
+      "duration": 6,
+      "controls": [
+        {
+          "key": "mode",
+          "label": "Original mode",
+          "type": "select",
+          "default": "test",
+          "options": [
+            {
+              "value": "test",
+              "label": "Animated pose and expression test"
+            },
+            {
+              "value": "sheet",
+              "label": "Character model sheet"
+            },
+            {
+              "value": "kitchen",
+              "label": "Environment sheet"
+            },
+            {
+              "value": "film",
+              "label": "Film opening"
+            }
+          ]
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "entry": "upstream/demos/rubber-hose/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/rubber-hose/demo/main.js",
+      "parentId": "rubber-hose",
+      "license": "MIT engine; parent style assets and font terms apply"
+    },
+    {
+      "id": "midcentury-toon",
+      "title": "Mid-century / Original Model Sheet",
+      "group": "Character",
+      "source": "main.js",
+      "duration": 4,
+      "controls": [],
+      "fixed": {
+        "test": "sheet"
+      },
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "entry": "upstream/demos/midcentury-toon/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/midcentury-toon/demo/main.js",
+      "parentId": "midcentury-toon",
+      "license": "MIT engine; parent style assets and font terms apply"
+    },
+    {
+      "id": "urban-sketch",
+      "title": "Urban Sketch / Original Character Sheet",
+      "group": "Character",
+      "source": "main.js",
+      "duration": 1,
+      "controls": [
+        {
+          "key": "close",
+          "label": "Close-up sheet",
+          "type": "flag",
+          "default": false
+        }
+      ],
+      "fixed": {
+        "sheet": "1"
+      },
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "entry": "upstream/demos/urban-sketch/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/urban-sketch/demo/main.js",
+      "parentId": "urban-sketch",
+      "license": "MIT engine; parent style assets and font terms apply"
+    },
+    {
+      "id": "paper-popup",
+      "title": "Paper Pop-up / Book, Camera & Lighting",
+      "group": "Storybook",
+      "source": "main.js",
+      "duration": 133,
+      "controls": [
+        {
+          "key": "yaw",
+          "label": "Environment lighting rotation",
+          "type": "number",
+          "default": 2.3,
+          "min": 0,
+          "max": 6.3,
+          "step": 0.1
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "entry": "upstream/demos/paper-popup/index.html",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/paper-popup/demo/main.js",
+      "parentId": "paper-popup",
+      "license": "MIT engine; parent style assets and font terms apply"
     }
   ]
 }

@@ -11,6 +11,7 @@ type Applied={engine:Engine;params:Params;nonce:number;time:number};
 export function EngineLabView({onNavigate}:{onNavigate:(r:StudioRoute)=>void}){
  const initial=engines[0];
  const [engine,setEngine]=useState(initial),[draft,setDraft]=useState<Params>(()=>defaults(initial)),[applied,setApplied]=useState<Applied>(()=>({engine:initial,params:defaults(initial),nonce:0,time:0}));
+ const [clipStart,setClipStart]=useState(0),[clipLength,setClipLength]=useState(6);
  const [ready,setReady]=useState(false),[playing,setPlaying]=useState(false),[time,setTime]=useState(0),[speed,setSpeed]=useState(1),[status,setStatus]=useState(''),[diagnostics,setDiagnostics]=useState<string[]>([]),[busy,setBusy]=useState(false),[enabled,setEnabled]=useState(true);
  const stage=useRef<HTMLDivElement>(null),live=useRef<{r:ProductionRenderer;c:RenderContext}|null>(null),timeRef=useRef(0),speedRef=useRef(1),playRef=useRef(false),dirty=useRef(true),lock=useRef(false),pending=useRef<Promise<void>|null>(null),abort=useRef<AbortController|null>(null),mounted=useRef(true);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;abort.current?.abort();};},[]);
@@ -18,7 +19,7 @@ export function EngineLabView({onNavigate}:{onNavigate:(r:StudioRoute)=>void}){
  function seek(t:number){const end=applied.engine.duration-1/applied.engine.fps;timeRef.current=Math.max(0,Math.min(end,t));setTime(timeRef.current);dirty.current=true;}
  function changeSpeed(v:number){speedRef.current=v;setSpeed(v);}
  function apply(e=engine,p=draft,t=0){stop();setReady(false);setApplied(a=>({engine:e,params:{...p},nonce:a.nonce+1,time:t}));}
- function choose(id:string){const e=engines.find(x=>x.id===id);if(!e)return;const p=defaults(e);setEngine(e);setDraft(p);apply(e,p);}
+ function choose(id:string){const e=engines.find(x=>x.id===id);if(!e)return;setClipStart(0);setClipLength(Math.min(6,e.duration));const p=defaults(e);setEngine(e);setDraft(p);apply(e,p);}
  function edit(k:string,v:Value){setDraft(p=>({...p,[k]:v}));}
  useEffect(()=>{
   if(!enabled||!stage.current)return;
@@ -52,11 +53,12 @@ export function EngineLabView({onNavigate}:{onNavigate:(r:StudioRoute)=>void}){
   catch(e){if(mounted.current)setStatus(String(e));}finally{lock.current=false;if(mounted.current)setBusy(false);}
  }
  function saveRecipe(){const recipe=makeRecipe(applied.engine,applied.params,timeRef.current,speedRef.current);download(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}),applied.engine.id+'-engine-recipe.json');}
- async function importRecipe(file:File){try{if(file.size>65536)throw Error('Recipe too large.');const {engine:e,recipe:r}=parseRecipe(JSON.parse(await file.text()));if(!mounted.current)return;setEngine(e);setDraft(r.params);changeSpeed(r.speed);apply(e,r.params,r.time);}catch(e){if(mounted.current)setStatus(String(e));}}
+ async function importRecipe(file:File){try{if(file.size>65536)throw Error('Recipe too large.');const {engine:e,recipe:r}=parseRecipe(JSON.parse(await file.text()));if(!mounted.current)return;setEngine(e);setDraft(r.params);setClipStart(0);setClipLength(Math.min(6,e.duration));changeSpeed(r.speed);apply(e,r.params,r.time);}catch(e){if(mounted.current)setStatus(String(e));}}
  async function exportClip(){
   if(!ready||lock.current)return;stop();lock.current=true;setBusy(true);setReady(false);const snapshot=applied,e=snapshot.engine,url=entryFor(e,snapshot.params),ctrl=new AbortController();abort.current=ctrl;
   try{await pending.current;live.current?.r.dispose();live.current=null;setEnabled(false);setStatus('Preparing silent study export…');
-   const result=await exportProductionToMp4({title:e.title,filename:e.id+'-study.mp4',width:e.width,height:e.height,fps:e.fps,duration:e.duration,bitrate:7000000,signal:ctrl.signal,createRenderer:()=>createUpstreamIframeRenderer(url,e.width,e.height),onProgress:p=>{if(mounted.current)setStatus(p.message);}});
+   const offset=Math.min(Math.max(0,clipStart),Math.max(0,e.duration-1/e.fps));const length=Math.max(1/e.fps,Math.min(clipLength,e.duration-offset));
+   const result=await exportProductionToMp4({title:e.title,filename:e.id+'-study.mp4',width:e.width,height:e.height,fps:e.fps,duration:length,bitrate:7000000,signal:ctrl.signal,createRenderer:()=>{const r=createUpstreamIframeRenderer(url,e.width,e.height);return {...r,renderFrame:(t,c)=>r.renderFrame(t+offset,c)};},onProgress:p=>{if(mounted.current)setStatus(p.message);}});
    if(mounted.current){download(result.blob,e.id+'-study.mp4');setStatus('Study MP4 saved.');}
   }catch(e){if(mounted.current)setStatus(ctrl.signal.aborted?'Export cancelled.':String(e));}
   finally{abort.current=null;lock.current=false;if(mounted.current){setBusy(false);setEnabled(true);}}
@@ -70,6 +72,7 @@ export function EngineLabView({onNavigate}:{onNavigate:(r:StudioRoute)=>void}){
     <div className="flex flex-wrap gap-2 items-center"><button className={btn} disabled={!ready||busy} onClick={()=>{playRef.current=!playRef.current;setPlaying(playRef.current);}}>{playing?'Pause':'Play'}</button><button className={btn} disabled={!ready||busy} onClick={()=>{stop();seek(0);}}>Rewind</button><button className={btn} disabled={!ready||busy} onClick={()=>{stop();seek(timeRef.current-1/p.fps);}}>−1 frame</button><button className={btn} disabled={!ready||busy} onClick={()=>{stop();seek(timeRef.current+1/p.fps);}}>+1 frame</button><select aria-label="Preview speed" value={speed} disabled={busy} onChange={e=>changeSpeed(+e.target.value)} className="rounded-md bg-[#09090B] border border-white/10 p-2 text-xs">{[.25,.5,1,1.5,2].map(n=><option key={n} value={n}>{n}×</option>)}</select><span className="ml-auto font-mono text-xs text-[#D4D4D8]">{time.toFixed(2)} / {p.duration.toFixed(2)} s</span></div>
     <input type="range" min={0} max={Math.max(0,end)} step={1/p.fps} value={Math.min(end,time)} disabled={!ready||busy} onChange={e=>{stop();seek(+e.target.value);}} aria-label="Study time" className="w-full accent-[#E5A93B]"/>
     <div className="flex flex-wrap gap-2"><button className={btn} disabled={!ready||busy} onClick={()=>void saveFrame()}>Save PNG</button><button className={btn} disabled={!ready||busy} onClick={()=>void exportClip()}>Export silent MP4</button>{busy&&abort.current&&<button className={btn} onClick={()=>abort.current?.abort()}>Cancel export</button>}<button className={btn} disabled={busy} onClick={saveRecipe}>Save applied recipe</button><label className={btn+' cursor-pointer'}>Load recipe<input type="file" accept=".json,application/json" disabled={busy} className="sr-only" onChange={e=>{const f=e.target.files?.[0];if(f)void importRecipe(f);e.target.value='';}}/></label></div>
+    <div className="flex flex-wrap items-center gap-2 text-xs"><label>Clip start (s) <input className="w-20 rounded border border-white/10 bg-[#09090B] p-1" type="number" disabled={busy} min={0} max={Math.max(0,end)} step={.1} value={clipStart} onChange={e=>setClipStart(Math.max(0,Math.min(end,Number(e.target.value)||0)))}/></label><label>Clip length (s) <input className="w-20 rounded border border-white/10 bg-[#09090B] p-1" type="number" disabled={busy} min={1/p.fps} max={p.duration} step={.1} value={clipLength} onChange={e=>setClipLength(Math.max(1/p.fps,Math.min(p.duration,Number(e.target.value)||1/p.fps)))}/></label><button className={btn} disabled={busy} onClick={()=>setClipStart(timeRef.current)}>Start at playhead</button></div>
     <p role="status" className="text-xs text-[#D4D4D8] break-words">{status}</p>{diagnostics.map((d,i)=><p key={i} className="text-xs text-[#E5A93B] break-words">{d}</p>)}
     <p className="text-[11px] text-[#A1A1AA]">Preview speed changes viewing only. MP4 uses the selected study window at its native frame rate. Some model sheets are intentionally still; capture support is not guaranteed.</p>
    </div>

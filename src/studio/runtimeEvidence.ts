@@ -1,11 +1,12 @@
 import type {QualityReport} from './qualityReview';
 import {studioRegistry} from '../registry/studioRegistry';
 import {createUpstreamIframeRenderer} from '../adapters/upstreamIframeAdapter';
-import {exportProductionToMp4} from '../export/mp4Exporter';
-export const runtimeRevision='original-runtime-completion-1';
+import {exportProductionToMp4,probeMp4ExportCapabilities} from '../export/mp4Exporter';
+import {prepareLicensedSoundtrack} from './licensedSoundtrack';
+export const runtimeRevision='original-fidelity-4';
 export const originalTargets=studioRegistry.upstream.showcaseExamples.filter(e=>e.status==='browser-adapted'&&e.demoEntryUrl);
 export type ReviewMode='samples'|'probe'|'full';
-export type Evidence={id:string;browser:string;revision:string;time:string;sampleStatus:'passed'|'review'|'failed';previewReady:boolean;frames:number;expected:number;seekMatch:boolean|null;varied:boolean|null;diagnostics:string[];error:string|null;probe:'not-run'|'encoded'|'failed';full:'not-run'|'decoded'|'failed';fullDetails?:{bytes:number;codec:string;width:number;height:number;duration:number;framesExpected:number;decodedTimes:number[];audioIncluded:boolean};fullError?:string;visual:'not-reviewed'|'matches'|'differs'};
+export type Evidence={id:string;browser:string;revision:string;time:string;sampleStatus:'passed'|'review'|'failed';previewReady:boolean;frames:number;expected:number;seekMatch:boolean|null;varied:boolean|null;diagnostics:string[];error:string|null;probe:'not-run'|'encoded'|'failed';full:'not-run'|'decoded'|'failed';fullDetails?:{bytes:number;codec:string;width:number;height:number;duration:number;framesExpected:number;decodedTimes:number[];audioIncluded:boolean;soundtrack?:{kind:'user-supplied-licensed';name:string;sha256:string;sourceDuration:number}};fullError?:string;visual:'not-reviewed'|'matches'|'differs'};
 export type EvidenceMap=Record<string,Evidence>;
 const storageKey='cinema.original.runtime.evidence.'+runtimeRevision;
 export function loadEvidence():EvidenceMap{
@@ -16,7 +17,7 @@ export function fromReport(r:QualityReport,previous?:Evidence):Evidence{
  const sampleStatus=r.error||r.frames.length!==r.expectedSamples?'failed':r.seekMatch!==true||r.varied!==true||r.frames.some(f=>!f.nonUniform)||r.diagnostics.length?'review':'passed';
  // A fresh run invalidates older full/visual evidence if the sample result is not clean.
  const keep=sampleStatus==='passed'&&previous?.sampleStatus==='passed';
- return {id:r.target,browser:navigator.userAgent,revision:runtimeRevision,time:new Date().toISOString(),sampleStatus,previewReady:!!r.previewReady,frames:r.frames.length,expected:r.expectedSamples,seekMatch:r.seekMatch,varied:r.varied,diagnostics:r.diagnostics,error:r.error,probe:r.mp4.status==='passed'?'encoded':r.mp4.status==='failed'?'failed':keep?previous!.probe:'not-run',full:keep?previous!.full:'not-run',fullDetails:keep?previous!.fullDetails:undefined,fullError:keep?previous!.fullError:undefined,visual:keep?previous!.visual:'not-reviewed'};
+ return {id:r.target,browser:navigator.userAgent,revision:runtimeRevision,time:new Date().toISOString(),sampleStatus,previewReady:!!r.previewReady,frames:r.frames.length,expected:r.expectedSamples,seekMatch:r.seekMatch,varied:r.varied,diagnostics:r.diagnostics,error:r.error,probe:r.mp4.status==='passed'?'encoded':r.mp4.status==='failed'?'failed':keep?previous!.probe:'not-run',full:keep?previous!.full:'not-run',fullDetails:keep?previous!.fullDetails:undefined,fullError:keep?previous!.fullError:undefined,visual:'not-reviewed'};
 }
 function waitVideo(v:HTMLVideoElement,event:string,signal:AbortSignal,start:()=>void){
  return new Promise<void>((ok,no)=>{let timer:number;
@@ -48,11 +49,14 @@ export async function inspectEncoded(blob:Blob,expected:{width:number;height:num
   return {width:v.videoWidth,height:v.videoHeight,duration:v.duration,decodedTimes};
  }finally{v.pause();v.removeAttribute('src');v.load();URL.revokeObjectURL(url);}
 }
-export async function fullOriginalExport(id:string,signal:AbortSignal,progress:(s:string)=>void){
+export async function fullOriginalExport(id:string,signal:AbortSignal,progress:(s:string)=>void,soundtrack?:File){
  const e=originalTargets.find(t=>t.id===id);if(!e||!e.demoEntryUrl)throw Error('No licensed live engine');
  const width=e.width-e.width%2,height=e.height-e.height%2;
- const r=await exportProductionToMp4({title:e.title,filename:e.id+'-live.mp4',width,height,fps:e.fps,duration:e.duration,bitrate:7_000_000,signal,createRenderer:()=>createUpstreamIframeRenderer(e.demoEntryUrl!,e.width,e.height),onProgress:p=>progress(p.message)});
+ const prepared=soundtrack?await prepareLicensedSoundtrack(soundtrack,e.duration,signal):undefined;
+ if(prepared&&!(await probeMp4ExportCapabilities(width,height,e.fps,7_000_000)).aacSupported)throw Error('AAC encoding is unavailable. Refusing a silent soundtrack export.');
+ const r=await exportProductionToMp4({preRenderedAudioBuffer:prepared?.audio,title:e.title,filename:e.id+'-live.mp4',width,height,fps:e.fps,duration:e.duration,bitrate:7_000_000,signal,createRenderer:()=>createUpstreamIframeRenderer(e.demoEntryUrl!,e.width,e.height),onProgress:p=>progress(p.message)});
+ if(prepared&&!r.audioIncluded)throw Error('Requested soundtrack was not included.');
  progress('Decoding the exported MP4 at start, middle and end…');
  const decoded=await inspectEncoded(r.blob,{width,height,duration:e.duration,fps:e.fps},signal);
- return {blob:r.blob,details:{...decoded,bytes:r.byteLength,codec:r.videoCodec,framesExpected:Math.max(1,Math.round(e.duration*e.fps)),audioIncluded:r.audioIncluded}};
+ return {blob:r.blob,details:{...decoded,bytes:r.byteLength,codec:r.videoCodec,framesExpected:Math.max(1,Math.round(e.duration*e.fps)),audioIncluded:r.audioIncluded,soundtrack:prepared?.provenance}};
 }
