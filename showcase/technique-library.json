@@ -47,13 +47,13 @@
     {
       "id": "science",
       "title": "Scientific Cinema",
-      "description": "Deterministic seeded flow and signal visualization",
+      "description": "Normalized synaptic input model, deterministic signal traces and threshold events. Seeded Flow Field background.",
       "status": "Shared native module",
-      "module": "productions/_shared/cinema-masters/flow-seeds.js",
-      "production": "the-architecture-of-thought",
+      "module": "productions/_shared/science/synaptic-model.ts",
+      "production": "when-a-neuron-fires",
       "upstream": "flow-field",
       "series": "The Human Mind · The Human Side",
-      "parameters": "seed, field strength, signal timing",
+      "parameters": "input time, amplitude, decay, threshold",
       "family": "Science & Technology",
       "sourceAudit": "paths-present",
       "releaseEvidence": "not-run"

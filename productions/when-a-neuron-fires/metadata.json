@@ -1,0 +1,36 @@
+{
+  "publishTitle": "When a Neuron Fires | How Brain Cells Integrate Signals",
+  "shortDescription": "A visual neuroscience explainer comparing four illustrative synaptic input patterns and threshold crossings. Original conceptual model and graphics, not measured neural data.",
+  "longDescription": "A visual neuroscience explainer comparing four illustrative synaptic input patterns and threshold crossings. Original conceptual model and graphics, not measured neural data.\n\nScientific references: OpenStax Biology 2e, 35.2; Purves et al., Neuroscience, 2nd ed., Summation of Synaptic Potentials.",
+  "tags": [
+    "neuroscience",
+    "neuron",
+    "action potential",
+    "synaptic integration",
+    "brain science"
+  ],
+  "category": "Education",
+  "language": "en",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "One input"
+    },
+    {
+      "time": "00:08",
+      "title": "Inputs combine"
+    },
+    {
+      "time": "00:16",
+      "title": "Inhibition matters"
+    },
+    {
+      "time": "00:24",
+      "title": "Timing matters"
+    },
+    {
+      "time": "00:32",
+      "title": "The balance of signals"
+    }
+  ]
+}
