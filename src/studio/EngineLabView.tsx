@@ -53,7 +53,7 @@ export function EngineLabView({onNavigate}:{onNavigate:(r:StudioRoute)=>void}){
   catch(e){if(mounted.current)setStatus(String(e));}finally{lock.current=false;if(mounted.current)setBusy(false);}
  }
  function saveRecipe(){const recipe=makeRecipe(applied.engine,applied.params,timeRef.current,speedRef.current);download(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}),applied.engine.id+'-engine-recipe.json');}
- async function importRecipe(file:File){try{if(file.size>65536)throw Error('Recipe too large.');const {engine:e,recipe:r}=parseRecipe(JSON.parse(await file.text()));if(!mounted.current)return;setEngine(e);setDraft(r.params);changeSpeed(r.speed);apply(e,r.params,r.time);}catch(e){if(mounted.current)setStatus(String(e));}}
+ async function importRecipe(file:File){try{if(file.size>65536)throw Error('Recipe too large.');const {engine:e,recipe:r}=parseRecipe(JSON.parse(await file.text()));if(!mounted.current)return;setEngine(e);setDraft(r.params);setClipStart(0);setClipLength(Math.min(6,e.duration));changeSpeed(r.speed);apply(e,r.params,r.time);}catch(e){if(mounted.current)setStatus(String(e));}}
  async function exportClip(){
   if(!ready||lock.current)return;stop();lock.current=true;setBusy(true);setReady(false);const snapshot=applied,e=snapshot.engine,url=entryFor(e,snapshot.params),ctrl=new AbortController();abort.current=ctrl;
   try{await pending.current;live.current?.r.dispose();live.current=null;setEnabled(false);setStatus('Preparing silent study export…');
